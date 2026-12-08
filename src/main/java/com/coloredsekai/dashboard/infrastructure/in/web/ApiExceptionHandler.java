@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import com.coloredsekai.dashboard.application.exception.HabitNotFoundException;
+import com.coloredsekai.dashboard.application.exception.PositionAlreadyTakenException;
 
 @RestControllerAdvice
 class ApiExceptionHandler {
@@ -14,6 +15,11 @@ class ApiExceptionHandler {
     @ExceptionHandler(IllegalArgumentException.class)
     ProblemDetail handleDomainRuleViolation(IllegalArgumentException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());
+    }
+
+    @ExceptionHandler(PositionAlreadyTakenException.class)
+    ProblemDetail handlePositionAlreadyTaken(PositionAlreadyTakenException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());
     }
 
     @ExceptionHandler(HabitNotFoundException.class)

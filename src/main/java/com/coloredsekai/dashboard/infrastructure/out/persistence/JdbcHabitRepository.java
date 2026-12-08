@@ -10,9 +10,11 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
+import com.coloredsekai.dashboard.application.exception.PositionAlreadyTakenException;
 import com.coloredsekai.dashboard.application.port.out.HabitRepository;
 import com.coloredsekai.dashboard.domain.Habit;
 import com.coloredsekai.dashboard.domain.HabitId;
@@ -29,19 +31,32 @@ class JdbcHabitRepository implements HabitRepository {
 
     @Override
     public void save(Habit habit) {
-        jdbc.sql("""
-                INSERT INTO habits (id, title, position, archived_at)
-                VALUES (:id, :title, :position, :archivedAt)
-                ON CONFLICT (id) DO UPDATE SET
-                    title = EXCLUDED.title,
-                    position = EXCLUDED.position,
-                    archived_at = EXCLUDED.archived_at
-                """)
-                .param("id", habit.id().value())
-                .param("title", habit.name().value())
-                .param("position", habit.position())
-                .param("archivedAt", toOffsetDateTime(habit.archivedAt().orElse(null)), Types.TIMESTAMP_WITH_TIMEZONE)
-                .update();
+        try {
+            jdbc.sql("""
+                    INSERT INTO habits (id, title, position, archived_at)
+                    VALUES (:id, :title, :position, :archivedAt)
+                    ON CONFLICT (id) DO UPDATE SET
+                        title = EXCLUDED.title,
+                        position = EXCLUDED.position,
+                        archived_at = EXCLUDED.archived_at
+                    """)
+                    .param("id", habit.id().value())
+                    .param("title", habit.name().value())
+                    .param("position", habit.position())
+                    .param("archivedAt", toOffsetDateTime(habit.archivedAt().orElse(null)), Types.TIMESTAMP_WITH_TIMEZONE)
+                    .update();
+        } catch (DuplicateKeyException e) {
+            // Filet de sécurité : deux créations simultanées peuvent passer la vérification du service
+            throw new PositionAlreadyTakenException(habit.position());
+        }
+    }
+
+    @Override
+    public boolean existsActiveWithPosition(int position) {
+        return jdbc.sql("SELECT EXISTS (SELECT 1 FROM habits WHERE position = :position AND archived_at IS NULL)")
+                .param("position", position)
+                .query(Boolean.class)
+                .single();
     }
 
     @Override

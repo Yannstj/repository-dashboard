@@ -31,4 +31,9 @@ class FakeHabitRepository implements HabitRepository {
                 .sorted(Comparator.comparingInt(Habit::position))
                 .toList();
     }
+
+    @Override
+    public boolean existsActiveWithPosition(int position) {
+        return findAllActive().stream().anyMatch(habit -> habit.position() == position);
+    }
 }

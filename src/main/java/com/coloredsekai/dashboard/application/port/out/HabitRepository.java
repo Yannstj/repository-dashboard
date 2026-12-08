@@ -15,4 +15,6 @@ public interface HabitRepository {
 
     // Habitudes non archivées, triées par position croissante
     List<Habit> findAllActive();
+
+    boolean existsActiveWithPosition(int position);
 }

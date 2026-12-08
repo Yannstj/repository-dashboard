@@ -3,6 +3,8 @@ package com.coloredsekai.dashboard.domain;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.time.Instant;
+
 import org.junit.jupiter.api.Test;
 
 class HabitTest {
@@ -41,6 +43,35 @@ class HabitTest {
 
         assertThat(habit.name().value()).isEqualTo("Lire");
         assertThat(habit.id()).isEqualTo(idBefore);
+    }
+
+    @Test
+    void archiveRecordsTheGivenInstant() {
+        Habit habit = Habit.create(SPORT, 1);
+        Instant at = Instant.parse("2026-12-08T10:00:00Z");
+
+        habit.archive(at);
+
+        assertThat(habit.archivedAt()).contains(at);
+    }
+
+    @Test
+    void archivingTwiceKeepsTheFirstDate() {
+        Habit habit = Habit.create(SPORT, 1);
+        Instant first = Instant.parse("2026-12-08T10:00:00Z");
+
+        habit.archive(first);
+        habit.archive(Instant.parse("2027-01-01T00:00:00Z"));
+
+        assertThat(habit.archivedAt()).contains(first);
+    }
+
+    @Test
+    void rejectsNullArchiveDate() {
+        Habit habit = Habit.create(SPORT, 1);
+
+        assertThatThrownBy(() -> habit.archive(null))
+                .isInstanceOf(NullPointerException.class);
     }
 
     @Test

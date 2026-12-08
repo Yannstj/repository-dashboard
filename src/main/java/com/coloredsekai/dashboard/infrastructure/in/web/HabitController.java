@@ -1,10 +1,13 @@
 package com.coloredsekai.dashboard.infrastructure.in.web;
 
 import java.util.List;
+import java.util.UUID;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -12,7 +15,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.coloredsekai.dashboard.application.port.in.CreateHabitUseCase;
 import com.coloredsekai.dashboard.application.port.in.CreateHabitUseCase.CreateHabitCommand;
+import com.coloredsekai.dashboard.application.port.in.ArchiveHabitUseCase;
 import com.coloredsekai.dashboard.application.port.in.ListActiveHabitsUseCase;
+import com.coloredsekai.dashboard.application.port.in.RenameHabitUseCase;
+import com.coloredsekai.dashboard.application.port.in.RenameHabitUseCase.RenameHabitCommand;
 import com.coloredsekai.dashboard.domain.HabitId;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -27,10 +33,18 @@ public class HabitController {
 
     private final CreateHabitUseCase createHabit;
     private final ListActiveHabitsUseCase listActiveHabits;
+    private final RenameHabitUseCase renameHabit;
+    private final ArchiveHabitUseCase archiveHabit;
 
-    public HabitController(CreateHabitUseCase createHabit, ListActiveHabitsUseCase listActiveHabits) {
+    public HabitController(
+            CreateHabitUseCase createHabit,
+            ListActiveHabitsUseCase listActiveHabits,
+            RenameHabitUseCase renameHabit,
+            ArchiveHabitUseCase archiveHabit) {
         this.createHabit = createHabit;
         this.listActiveHabits = listActiveHabits;
+        this.renameHabit = renameHabit;
+        this.archiveHabit = archiveHabit;
     }
 
     @GetMapping
@@ -45,8 +59,31 @@ public class HabitController {
     @Operation(summary = "Créer une habitude")
     @ApiResponse(responseCode = "201", description = "Habitude créée")
     @ApiResponse(responseCode = "400", description = "Nom ou requête invalide")
+    @ApiResponse(responseCode = "409", description = "Position déjà prise par une habitude active")
     public CreateHabitResponse create(@Valid @RequestBody CreateHabitRequest request) {
         HabitId id = createHabit.create(new CreateHabitCommand(request.name(), request.position()));
         return new CreateHabitResponse(id.value());
+    }
+
+    @PutMapping("/{habitId}/name")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Operation(summary = "Renommer une habitude")
+    @ApiResponse(responseCode = "204", description = "Habitude renommée")
+    @ApiResponse(responseCode = "400", description = "Nom ou identifiant invalide")
+    @ApiResponse(responseCode = "404", description = "Habitude inconnue")
+    public void rename(@PathVariable UUID habitId, @Valid @RequestBody RenameHabitRequest request) {
+        renameHabit.rename(new RenameHabitCommand(habitId, request.name()));
+    }
+
+    @PostMapping("/{habitId}/archive")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Operation(
+            summary = "Archiver une habitude",
+            description = "Idempotent : archiver une habitude déjà archivée garde la première date d'archivage")
+    @ApiResponse(responseCode = "204", description = "Habitude archivée")
+    @ApiResponse(responseCode = "400", description = "Identifiant invalide")
+    @ApiResponse(responseCode = "404", description = "Habitude inconnue")
+    public void archive(@PathVariable UUID habitId) {
+        archiveHabit.archive(habitId);
     }
 }
