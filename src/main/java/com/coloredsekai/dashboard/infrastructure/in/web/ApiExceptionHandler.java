@@ -1,9 +1,11 @@
-package com.coloredsekai.dashboard.infra.in.web;
+package com.coloredsekai.dashboard.infrastructure.in.web;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import com.coloredsekai.dashboard.application.exception.HabitNotFoundException;
 
 @RestControllerAdvice
 class ApiExceptionHandler {
@@ -12,5 +14,10 @@ class ApiExceptionHandler {
     @ExceptionHandler(IllegalArgumentException.class)
     ProblemDetail handleDomainRuleViolation(IllegalArgumentException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());
+    }
+
+    @ExceptionHandler(HabitNotFoundException.class)
+    ProblemDetail handleHabitNotFound(HabitNotFoundException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, e.getMessage());
     }
 }

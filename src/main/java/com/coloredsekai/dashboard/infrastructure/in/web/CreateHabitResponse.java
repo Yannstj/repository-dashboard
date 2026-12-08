@@ -1,4 +1,4 @@
-package com.coloredsekai.dashboard.infra.in.web;
+package com.coloredsekai.dashboard.infrastructure.in.web;
 
 import java.util.UUID;
 

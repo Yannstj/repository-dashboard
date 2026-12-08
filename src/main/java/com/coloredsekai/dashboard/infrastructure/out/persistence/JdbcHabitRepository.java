@@ -1,4 +1,4 @@
-package com.coloredsekai.dashboard.infra.out.persistence;
+package com.coloredsekai.dashboard.infrastructure.out.persistence;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;

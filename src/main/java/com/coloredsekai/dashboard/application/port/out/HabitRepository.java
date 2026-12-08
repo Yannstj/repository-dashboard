@@ -13,5 +13,6 @@ public interface HabitRepository {
 
     Optional<Habit> findById(HabitId id);
 
+    // Habitudes non archivées, triées par position croissante
     List<Habit> findAllActive();
 }
