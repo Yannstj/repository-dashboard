@@ -8,6 +8,7 @@ import org.springframework.context.annotation.Configuration;
 import com.coloredsekai.dashboard.application.port.in.ArchiveHabitUseCase;
 import com.coloredsekai.dashboard.application.port.in.CreateHabitUseCase;
 import com.coloredsekai.dashboard.application.port.in.ListActiveHabitsUseCase;
+import com.coloredsekai.dashboard.application.port.in.ListMonthEntriesUseCase;
 import com.coloredsekai.dashboard.application.port.in.RenameHabitUseCase;
 import com.coloredsekai.dashboard.application.port.in.SetHabitEntryUseCase;
 import com.coloredsekai.dashboard.application.port.out.HabitEntryRepository;
@@ -15,6 +16,7 @@ import com.coloredsekai.dashboard.application.port.out.HabitRepository;
 import com.coloredsekai.dashboard.application.service.ArchiveHabitService;
 import com.coloredsekai.dashboard.application.service.CreateHabitService;
 import com.coloredsekai.dashboard.application.service.ListActiveHabitsService;
+import com.coloredsekai.dashboard.application.service.ListMonthEntriesService;
 import com.coloredsekai.dashboard.application.service.RenameHabitService;
 import com.coloredsekai.dashboard.application.service.SetHabitEntryService;
 
@@ -45,6 +47,11 @@ class UseCaseConfig {
     @Bean
     ArchiveHabitUseCase archiveHabitUseCase(HabitRepository habitRepository, Clock clock) {
         return new ArchiveHabitService(habitRepository, clock);
+    }
+
+    @Bean
+    ListMonthEntriesUseCase listMonthEntriesUseCase(HabitEntryRepository habitEntryRepository) {
+        return new ListMonthEntriesService(habitEntryRepository);
     }
 
     @Bean
