@@ -1,0 +1,26 @@
+@web
+Feature: Documentation de l'API
+
+  Background:
+    * url baseUrl
+
+  Scenario: expose toutes les routes dans la spécification OpenAPI
+    Given path 'v3', 'api-docs'
+    When method get
+    Then status 200
+    And match response.openapi == '#string'
+    And match karate.keysOf(response.paths) contains only
+      """
+      [
+        '/habits',
+        '/habits/entries',
+        '/habits/{habitId}/name',
+        '/habits/{habitId}/archive',
+        '/habits/{habitId}/entries/{date}'
+      ]
+      """
+
+  Scenario: sert l'interface Swagger
+    Given path 'swagger-ui.html'
+    When method get
+    Then status 200
