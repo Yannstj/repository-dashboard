@@ -17,6 +17,7 @@ import org.springframework.stereotype.Repository;
 import com.coloredsekai.dashboard.application.exception.PositionAlreadyTakenException;
 import com.coloredsekai.dashboard.application.port.out.HabitRepository;
 import com.coloredsekai.dashboard.domain.Habit;
+import com.coloredsekai.dashboard.domain.HabitCategory;
 import com.coloredsekai.dashboard.domain.HabitId;
 import com.coloredsekai.dashboard.domain.HabitName;
 
@@ -33,16 +34,18 @@ class JdbcHabitRepository implements HabitRepository {
     public void save(Habit habit) {
         try {
             jdbc.sql("""
-                    INSERT INTO habits (id, title, position, archived_at)
-                    VALUES (:id, :title, :position, :archivedAt)
+                    INSERT INTO habits (id, title, position, category, archived_at)
+                    VALUES (:id, :title, :position, :category, :archivedAt)
                     ON CONFLICT (id) DO UPDATE SET
                         title = EXCLUDED.title,
                         position = EXCLUDED.position,
+                        category = EXCLUDED.category,
                         archived_at = EXCLUDED.archived_at
                     """)
                     .param("id", habit.id().value())
                     .param("title", habit.name().value())
                     .param("position", habit.position())
+                    .param("category", habit.category().value())
                     .param("archivedAt", toOffsetDateTime(habit.archivedAt().orElse(null)), Types.TIMESTAMP_WITH_TIMEZONE)
                     .update();
         } catch (DuplicateKeyException e) {
@@ -52,24 +55,34 @@ class JdbcHabitRepository implements HabitRepository {
     }
 
     @Override
-    public boolean existsActiveWithPosition(int position) {
-        return jdbc.sql("SELECT EXISTS (SELECT 1 FROM habits WHERE position = :position AND archived_at IS NULL)")
+    public boolean existsActiveWithPosition(int position, HabitCategory category) {
+        return jdbc.sql("""
+                SELECT EXISTS (
+                    SELECT 1 FROM habits
+                    WHERE position = :position AND category = :category AND archived_at IS NULL)
+                """)
                 .param("position", position)
+                .param("category", category.value())
                 .query(Boolean.class)
                 .single();
     }
 
     @Override
     public Optional<Habit> findById(HabitId id) {
-        return jdbc.sql("SELECT id, title, position, archived_at FROM habits WHERE id = :id")
+        return jdbc.sql("SELECT id, title, position, category, archived_at FROM habits WHERE id = :id")
                 .param("id", id.value())
                 .query(this::toHabit)
                 .optional();
     }
 
     @Override
-    public List<Habit> findAllActive() {
-        return jdbc.sql("SELECT id, title, position, archived_at FROM habits WHERE archived_at IS NULL ORDER BY position")
+    public List<Habit> findAllActive(HabitCategory category) {
+        return jdbc.sql("""
+                SELECT id, title, position, category, archived_at FROM habits
+                WHERE category = :category AND archived_at IS NULL
+                ORDER BY position
+                """)
+                .param("category", category.value())
                 .query(this::toHabit)
                 .list();
     }
@@ -80,6 +93,7 @@ class JdbcHabitRepository implements HabitRepository {
                 new HabitId(rs.getObject("id", UUID.class)),
                 new HabitName(rs.getString("title")),
                 rs.getInt("position"),
+                HabitCategory.fromValue(rs.getString("category")),
                 archivedAt == null ? null : archivedAt.toInstant());
     }
 

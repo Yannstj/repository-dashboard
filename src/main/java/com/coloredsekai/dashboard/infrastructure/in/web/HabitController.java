@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
@@ -19,6 +20,7 @@ import com.coloredsekai.dashboard.application.port.in.ArchiveHabitUseCase;
 import com.coloredsekai.dashboard.application.port.in.ListActiveHabitsUseCase;
 import com.coloredsekai.dashboard.application.port.in.RenameHabitUseCase;
 import com.coloredsekai.dashboard.application.port.in.RenameHabitUseCase.RenameHabitCommand;
+import com.coloredsekai.dashboard.domain.HabitCategory;
 import com.coloredsekai.dashboard.domain.HabitId;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -48,20 +50,24 @@ public class HabitController {
     }
 
     @GetMapping
-    @Operation(summary = "Lister les habitudes actives, triées par position")
-    @ApiResponse(responseCode = "200", description = "Liste des habitudes non archivées")
-    public List<HabitResponse> listActive() {
-        return listActiveHabits.listActive().stream().map(HabitResponse::from).toList();
+    @Operation(summary = "Lister les habitudes actives d'une catégorie, triées par position")
+    @ApiResponse(responseCode = "200", description = "Liste des habitudes non archivées de la catégorie")
+    @ApiResponse(responseCode = "400", description = "Catégorie absente ou inconnue")
+    public List<HabitResponse> listActive(@RequestParam String category) {
+        return listActiveHabits.listActive(HabitCategory.fromValue(category)).stream()
+                .map(HabitResponse::from)
+                .toList();
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Créer une habitude")
     @ApiResponse(responseCode = "201", description = "Habitude créée")
-    @ApiResponse(responseCode = "400", description = "Nom ou requête invalide")
-    @ApiResponse(responseCode = "409", description = "Position déjà prise par une habitude active")
+    @ApiResponse(responseCode = "400", description = "Nom, catégorie ou requête invalide")
+    @ApiResponse(responseCode = "409", description = "Position déjà prise par une habitude active de la catégorie")
     public CreateHabitResponse create(@Valid @RequestBody CreateHabitRequest request) {
-        HabitId id = createHabit.create(new CreateHabitCommand(request.name(), request.position()));
+        HabitId id = createHabit.create(new CreateHabitCommand(
+                request.name(), request.position(), HabitCategory.fromValue(request.category())));
         return new CreateHabitResponse(id.value());
     }
 

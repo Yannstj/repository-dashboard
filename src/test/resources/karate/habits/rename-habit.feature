@@ -13,6 +13,7 @@ Feature: Renommer une habitude
     Then status 204
 
     Given path 'habits'
+    And param category = 'tracker'
     When method get
     Then status 200
     * def ownHabits = karate.jsonPath(response, "$[?(@.id=='" + habitId + "')]")

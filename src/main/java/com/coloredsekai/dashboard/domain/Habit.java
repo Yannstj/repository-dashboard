@@ -8,23 +8,26 @@ public final class Habit {
     private final HabitId id;
     private HabitName name;
     private int position;
+    private final HabitCategory category;
     private Instant archivedAt;
 
-    private Habit(HabitId id, HabitName name, int position, Instant archivedAt) {
+    private Habit(HabitId id, HabitName name, int position, HabitCategory category, Instant archivedAt) {
         this.id = id;
         this.name = name;
         this.position = position;
+        this.category = category;
         this.archivedAt = archivedAt;
     }
 
-    public static Habit create(HabitName name, int position) {
+    public static Habit create(HabitName name, int position, HabitCategory category) {
         Objects.requireNonNull(name, "Habit name must not be null");
-        return new Habit(HabitId.generate(), name, position, null);
+        Objects.requireNonNull(category, "Habit category must not be null");
+        return new Habit(HabitId.generate(), name, position, category, null);
     }
 
     // Reconstruit une habitude déjà existante (lue en base) : garde son id, contrairement à create
-    public static Habit restore(HabitId id, HabitName name, int position, Instant archivedAt) {
-        return new Habit(id, name, position, archivedAt);
+    public static Habit restore(HabitId id, HabitName name, int position, HabitCategory category, Instant archivedAt) {
+        return new Habit(id, name, position, category, archivedAt);
     }
 
     public void rename(HabitName newName) {
@@ -49,6 +52,10 @@ public final class Habit {
 
     public int position() {
         return position;
+    }
+
+    public HabitCategory category() {
+        return category;
     }
 
     public Optional<Instant> archivedAt() {

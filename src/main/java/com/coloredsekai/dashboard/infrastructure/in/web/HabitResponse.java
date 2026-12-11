@@ -14,9 +14,13 @@ public record HabitResponse(
         String name,
 
         @Schema(description = "Place de l'habitude dans la grille", example = "1")
-        int position) {
+        int position,
+
+        @Schema(description = "Catégorie de l'habitude", example = "tracker")
+        String category) {
 
     static HabitResponse from(Habit habit) {
-        return new HabitResponse(habit.id().value(), habit.name().value(), habit.position());
+        return new HabitResponse(
+                habit.id().value(), habit.name().value(), habit.position(), habit.category().value());
     }
 }

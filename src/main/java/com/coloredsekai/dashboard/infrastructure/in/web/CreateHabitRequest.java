@@ -8,5 +8,8 @@ public record CreateHabitRequest(
         @NotNull String name,
 
         @Schema(description = "Place de l'habitude dans la grille", example = "1")
-        int position) {
+        int position,
+
+        @Schema(description = "Catégorie : tracker (grille), morning ou evening (checklists du check-in)", example = "tracker")
+        @NotNull String category) {
 }

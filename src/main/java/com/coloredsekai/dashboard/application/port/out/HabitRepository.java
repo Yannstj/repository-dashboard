@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 import com.coloredsekai.dashboard.domain.Habit;
+import com.coloredsekai.dashboard.domain.HabitCategory;
 import com.coloredsekai.dashboard.domain.HabitId;
 
 public interface HabitRepository {
@@ -13,8 +14,9 @@ public interface HabitRepository {
 
     Optional<Habit> findById(HabitId id);
 
-    // Habitudes non archivées, triées par position croissante
-    List<Habit> findAllActive();
+    // Habitudes non archivées d'une catégorie, triées par position croissante
+    List<Habit> findAllActive(HabitCategory category);
 
-    boolean existsActiveWithPosition(int position);
+    // La position est unique par catégorie parmi les habitudes actives
+    boolean existsActiveWithPosition(int position, HabitCategory category);
 }

@@ -5,6 +5,7 @@ import java.util.List;
 import com.coloredsekai.dashboard.application.port.in.ListActiveHabitsUseCase;
 import com.coloredsekai.dashboard.application.port.out.HabitRepository;
 import com.coloredsekai.dashboard.domain.Habit;
+import com.coloredsekai.dashboard.domain.HabitCategory;
 
 public class ListActiveHabitsService implements ListActiveHabitsUseCase {
 
@@ -15,7 +16,7 @@ public class ListActiveHabitsService implements ListActiveHabitsUseCase {
     }
 
     @Override
-    public List<Habit> listActive() {
-        return habitRepository.findAllActive();
+    public List<Habit> listActive(HabitCategory category) {
+        return habitRepository.findAllActive(category);
     }
 }

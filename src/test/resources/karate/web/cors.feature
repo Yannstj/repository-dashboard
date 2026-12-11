@@ -23,6 +23,7 @@ Feature: CORS
 
   Scenario: renvoie l'origine autorisée sur une vraie requête
     Given path 'habits'
+    And param category = 'tracker'
     And header Origin = 'http://localhost:5173'
     When method get
     Then status 200

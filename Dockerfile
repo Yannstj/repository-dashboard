@@ -1,17 +1,12 @@
-# Étape 1 : compilation. L'image Maven + JDK n'est pas conservée dans l'image finale
 FROM maven:3.9-eclipse-temurin-21 AS build
 WORKDIR /build
 
-# Les dépendances sont téléchargées avant de copier les sources : tant que le pom ne change pas,
-# cette couche reste en cache et les rebuilds sont rapides
 COPY pom.xml .
 RUN mvn -q dependency:go-offline
 
 COPY src ./src
-# Les tests (Karate + Testcontainers) ont besoin de Docker : ils tournent en CI, pas dans le build de l'image
 RUN mvn -q package -DskipTests
 
-# Étape 2 : image finale avec le JRE seul (plus légère, moins de surface d'attaque)
 FROM eclipse-temurin:21-jre
 WORKDIR /app
 
