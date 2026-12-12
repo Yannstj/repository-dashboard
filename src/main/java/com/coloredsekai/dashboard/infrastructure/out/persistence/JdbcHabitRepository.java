@@ -68,6 +68,13 @@ class JdbcHabitRepository implements HabitRepository {
     }
 
     @Override
+    public void delete(HabitId id) {
+        jdbc.sql("DELETE FROM habits WHERE id = :id")
+                .param("id", id.value())
+                .update();
+    }
+
+    @Override
     public Optional<Habit> findById(HabitId id) {
         return jdbc.sql("SELECT id, title, position, category, archived_at FROM habits WHERE id = :id")
                 .param("id", id.value())

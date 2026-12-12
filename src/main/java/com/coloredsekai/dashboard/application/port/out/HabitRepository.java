@@ -14,6 +14,9 @@ public interface HabitRepository {
 
     Optional<Habit> findById(HabitId id);
 
+    // Supprime l'habitude et, en cascade, toutes ses entrées
+    void delete(HabitId id);
+
     // Habitudes non archivées d'une catégorie, triées par position croissante
     List<Habit> findAllActive(HabitCategory category);
 

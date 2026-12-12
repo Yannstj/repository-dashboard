@@ -27,6 +27,11 @@ class KarateTest {
     }
 
     @Test
+    void checkIns() {
+        run("checkins");
+    }
+
+    @Test
     void web() {
         run("web");
     }

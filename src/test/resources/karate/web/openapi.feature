@@ -13,10 +13,12 @@ Feature: Documentation de l'API
       """
       [
         '/habits',
+        '/habits/{habitId}',
         '/habits/entries',
         '/habits/{habitId}/name',
         '/habits/{habitId}/archive',
-        '/habits/{habitId}/entries/{date}'
+        '/habits/{habitId}/entries/{date}',
+        '/check-ins/{date}'
       ]
       """
 

@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.UUID;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -17,6 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.coloredsekai.dashboard.application.port.in.CreateHabitUseCase;
 import com.coloredsekai.dashboard.application.port.in.CreateHabitUseCase.CreateHabitCommand;
 import com.coloredsekai.dashboard.application.port.in.ArchiveHabitUseCase;
+import com.coloredsekai.dashboard.application.port.in.DeleteHabitUseCase;
 import com.coloredsekai.dashboard.application.port.in.ListActiveHabitsUseCase;
 import com.coloredsekai.dashboard.application.port.in.RenameHabitUseCase;
 import com.coloredsekai.dashboard.application.port.in.RenameHabitUseCase.RenameHabitCommand;
@@ -37,16 +39,19 @@ public class HabitController {
     private final ListActiveHabitsUseCase listActiveHabits;
     private final RenameHabitUseCase renameHabit;
     private final ArchiveHabitUseCase archiveHabit;
+    private final DeleteHabitUseCase deleteHabit;
 
     public HabitController(
             CreateHabitUseCase createHabit,
             ListActiveHabitsUseCase listActiveHabits,
             RenameHabitUseCase renameHabit,
-            ArchiveHabitUseCase archiveHabit) {
+            ArchiveHabitUseCase archiveHabit,
+            DeleteHabitUseCase deleteHabit) {
         this.createHabit = createHabit;
         this.listActiveHabits = listActiveHabits;
         this.renameHabit = renameHabit;
         this.archiveHabit = archiveHabit;
+        this.deleteHabit = deleteHabit;
     }
 
     @GetMapping
@@ -91,5 +96,17 @@ public class HabitController {
     @ApiResponse(responseCode = "404", description = "Habitude inconnue")
     public void archive(@PathVariable UUID habitId) {
         archiveHabit.archive(habitId);
+    }
+
+    @DeleteMapping("/{habitId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Operation(
+            summary = "Supprimer définitivement une habitude",
+            description = "Irréversible : supprime aussi tout son historique. Pour la masquer en gardant les données, l'archiver.")
+    @ApiResponse(responseCode = "204", description = "Habitude supprimée")
+    @ApiResponse(responseCode = "400", description = "Identifiant invalide")
+    @ApiResponse(responseCode = "404", description = "Habitude inconnue")
+    public void delete(@PathVariable UUID habitId) {
+        deleteHabit.delete(habitId);
     }
 }
