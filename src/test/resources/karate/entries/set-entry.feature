@@ -2,6 +2,7 @@
 Feature: Cocher ou décocher une habitude pour un jour
 
   Background:
+    * call read('classpath:karate/common/config.feature')
     * url baseUrl
     * def createdHabit = call read('classpath:karate/common/create-habit.feature')
     * def habitId = createdHabit.habitId

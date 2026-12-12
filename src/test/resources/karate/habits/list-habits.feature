@@ -2,6 +2,7 @@
 Feature: Liste des habitudes actives
 
   Background:
+    * call read('classpath:karate/common/config.feature')
     * url baseUrl
 
   Scenario: trie les habitudes par position

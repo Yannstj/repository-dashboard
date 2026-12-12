@@ -2,6 +2,7 @@
 Feature: Documentation de l'API
 
   Background:
+    * call read('classpath:karate/common/config.feature')
     * url baseUrl
 
   Scenario: expose toutes les routes dans la spécification OpenAPI

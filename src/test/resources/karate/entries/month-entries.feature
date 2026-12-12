@@ -2,6 +2,7 @@
 Feature: Entrées d'un mois
 
   Background:
+    * call read('classpath:karate/common/config.feature')
     * url baseUrl
     * def entryYear = uniqueYear()
 

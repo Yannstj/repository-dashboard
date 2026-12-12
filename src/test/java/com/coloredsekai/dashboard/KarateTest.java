@@ -37,7 +37,7 @@ class KarateTest {
     }
 
     private void run(String category) {
-        // Le port est aléatoire : on le transmet à karate-config.js via une propriété système
+        // Le port est aléatoire : on le transmet aux features (common/config.feature) via une propriété système
         System.setProperty("app.baseUrl", "http://localhost:" + port);
 
         Results results = Runner.path("classpath:karate/" + category)

@@ -2,6 +2,7 @@
 Feature: Création d'une habitude
 
   Background:
+    * call read('classpath:karate/common/config.feature')
     * url baseUrl
 
   Scenario: crée une habitude et la retrouve dans la liste

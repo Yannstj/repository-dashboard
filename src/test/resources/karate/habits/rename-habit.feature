@@ -2,6 +2,7 @@
 Feature: Renommer une habitude
 
   Background:
+    * call read('classpath:karate/common/config.feature')
     * url baseUrl
     * def createdHabit = call read('classpath:karate/common/create-habit.feature') { habitName: 'Sport' }
     * def habitId = createdHabit.habitId

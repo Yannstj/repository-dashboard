@@ -2,6 +2,7 @@
 Feature: CORS
 
   Background:
+    * call read('classpath:karate/common/config.feature')
     * url baseUrl
 
   Scenario: autorise l'origine du front en pré-vérification

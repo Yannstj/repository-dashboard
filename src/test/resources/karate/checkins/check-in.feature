@@ -2,6 +2,7 @@
 Feature: Check-in quotidien
 
   Background:
+    * call read('classpath:karate/common/config.feature')
     * url baseUrl
     * def checkInDate = uniqueYear() + '-03-15'
     * def emptyCheckIn = { gratitude: '', affirmation: '', breakfast: '', lunch: '', dinner: '', snacks: '' }
