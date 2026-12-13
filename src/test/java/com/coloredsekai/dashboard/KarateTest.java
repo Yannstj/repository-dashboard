@@ -47,6 +47,11 @@ class KarateTest {
     }
 
     @Test
+    void journal() {
+        run("journal");
+    }
+
+    @Test
     void web() {
         run("web");
     }

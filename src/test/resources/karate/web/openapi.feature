@@ -28,7 +28,9 @@ Feature: Documentation de l'API
         '/planner/tasks',
         '/planner/tasks/{taskId}',
         '/planner/highlights',
-        '/planner/highlights/{highlightId}'
+        '/planner/highlights/{highlightId}',
+        '/journal-entries',
+        '/journal-entries/{entryId}'
       ]
       """
 

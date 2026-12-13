@@ -47,3 +47,4 @@ Feature: CORS
       | calendar-events/some-id  | DELETE |
       | master-todos/some-id     | PUT    |
       | planner/tasks/some-id    | DELETE |
+      | journal-entries/some-id  | PUT    |

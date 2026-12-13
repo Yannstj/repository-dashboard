@@ -10,6 +10,7 @@ import com.coloredsekai.dashboard.application.port.in.CalendarEventUseCase;
 import com.coloredsekai.dashboard.application.port.in.CreateHabitUseCase;
 import com.coloredsekai.dashboard.application.port.in.DeleteHabitUseCase;
 import com.coloredsekai.dashboard.application.port.in.GetDailyCheckInUseCase;
+import com.coloredsekai.dashboard.application.port.in.JournalUseCase;
 import com.coloredsekai.dashboard.application.port.in.ListActiveHabitsUseCase;
 import com.coloredsekai.dashboard.application.port.in.ListMonthEntriesUseCase;
 import com.coloredsekai.dashboard.application.port.in.MasterTodoUseCase;
@@ -21,6 +22,7 @@ import com.coloredsekai.dashboard.application.port.out.CalendarEventRepository;
 import com.coloredsekai.dashboard.application.port.out.DailyCheckInRepository;
 import com.coloredsekai.dashboard.application.port.out.HabitEntryRepository;
 import com.coloredsekai.dashboard.application.port.out.HabitRepository;
+import com.coloredsekai.dashboard.application.port.out.JournalEntryRepository;
 import com.coloredsekai.dashboard.application.port.out.MasterTodoRepository;
 import com.coloredsekai.dashboard.application.port.out.PlannerHighlightRepository;
 import com.coloredsekai.dashboard.application.port.out.PlannerTaskRepository;
@@ -29,6 +31,7 @@ import com.coloredsekai.dashboard.application.service.CalendarEventService;
 import com.coloredsekai.dashboard.application.service.CreateHabitService;
 import com.coloredsekai.dashboard.application.service.DeleteHabitService;
 import com.coloredsekai.dashboard.application.service.GetDailyCheckInService;
+import com.coloredsekai.dashboard.application.service.JournalService;
 import com.coloredsekai.dashboard.application.service.ListActiveHabitsService;
 import com.coloredsekai.dashboard.application.service.ListMonthEntriesService;
 import com.coloredsekai.dashboard.application.service.MasterTodoService;
@@ -106,5 +109,10 @@ class UseCaseConfig {
     PlannerUseCase plannerUseCase(
             PlannerTaskRepository plannerTaskRepository, PlannerHighlightRepository plannerHighlightRepository) {
         return new PlannerService(plannerTaskRepository, plannerHighlightRepository);
+    }
+
+    @Bean
+    JournalUseCase journalUseCase(JournalEntryRepository journalEntryRepository, Clock clock) {
+        return new JournalService(journalEntryRepository, clock);
     }
 }
