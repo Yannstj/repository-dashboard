@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
-import com.coloredsekai.dashboard.domain.Book;
+import com.coloredsekai.dashboard.domain.media.Book;
 
 public interface BookUseCase {
 

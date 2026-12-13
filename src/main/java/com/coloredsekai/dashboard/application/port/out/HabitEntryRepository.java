@@ -3,7 +3,7 @@ package com.coloredsekai.dashboard.application.port.out;
 import java.time.YearMonth;
 import java.util.List;
 
-import com.coloredsekai.dashboard.domain.HabitEntry;
+import com.coloredsekai.dashboard.domain.habit.HabitEntry;
 
 public interface HabitEntryRepository {
 

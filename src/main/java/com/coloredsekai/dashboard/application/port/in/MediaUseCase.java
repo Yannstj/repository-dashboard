@@ -4,9 +4,9 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
-import com.coloredsekai.dashboard.domain.Media;
-import com.coloredsekai.dashboard.domain.MediaKind;
-import com.coloredsekai.dashboard.domain.WatchStatus;
+import com.coloredsekai.dashboard.domain.media.Media;
+import com.coloredsekai.dashboard.domain.media.MediaKind;
+import com.coloredsekai.dashboard.domain.media.WatchStatus;
 
 public interface MediaUseCase {
 

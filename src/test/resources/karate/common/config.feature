@@ -6,6 +6,14 @@ Feature: Shared configuration, called by the Background of each feature
     * configure readTimeout = 10000
 
     * def baseUrl = karate.properties['app.baseUrl']
+    # One token per user for the whole run. `alice` and `bob` are header sets: `configure headers = bob` switches user
+    * def tokens = karate.callSingle('classpath:karate/common/tokens.feature')
+    * def aliceToken = tokens.aliceToken
+    * def bobToken = tokens.bobToken
+    * def alice = { Authorization: '#("Bearer " + aliceToken)' }
+    * def bob = { Authorization: '#("Bearer " + bobToken)' }
+    # Every feature runs as alice by default
+    * configure headers = alice
     * def unknownId = '00000000-0000-0000-0000-000000000000'
 
     # The database is shared by all scenarios: each one builds its own data

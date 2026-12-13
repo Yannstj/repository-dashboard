@@ -3,7 +3,7 @@ package com.coloredsekai.dashboard.application.port.out;
 import java.time.LocalDate;
 import java.util.Optional;
 
-import com.coloredsekai.dashboard.domain.DailyCheckIn;
+import com.coloredsekai.dashboard.domain.journal.DailyCheckIn;
 
 public interface DailyCheckInRepository {
 

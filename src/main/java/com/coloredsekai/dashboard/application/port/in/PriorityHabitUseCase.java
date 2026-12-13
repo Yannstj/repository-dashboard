@@ -3,7 +3,7 @@ package com.coloredsekai.dashboard.application.port.in;
 import java.util.List;
 import java.util.UUID;
 
-import com.coloredsekai.dashboard.domain.PriorityHabit;
+import com.coloredsekai.dashboard.domain.habit.PriorityHabit;
 
 public interface PriorityHabitUseCase {
 

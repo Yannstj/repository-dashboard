@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-import com.coloredsekai.dashboard.domain.MealIdea;
+import com.coloredsekai.dashboard.domain.food.MealIdea;
 
 public interface MealIdeaRepository {
 

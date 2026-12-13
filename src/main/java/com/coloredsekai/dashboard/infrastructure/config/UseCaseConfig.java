@@ -5,34 +5,30 @@ import java.time.Clock;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import com.coloredsekai.dashboard.application.port.in.ArchiveHabitUseCase;
 import com.coloredsekai.dashboard.application.port.in.BookUseCase;
-import com.coloredsekai.dashboard.application.port.in.BucketListUseCase;
+import com.coloredsekai.dashboard.application.port.in.BucketListItemUseCase;
 import com.coloredsekai.dashboard.application.port.in.CalendarEventUseCase;
-import com.coloredsekai.dashboard.application.port.in.CreateHabitUseCase;
-import com.coloredsekai.dashboard.application.port.in.DeleteHabitUseCase;
-import com.coloredsekai.dashboard.application.port.in.GetDailyCheckInUseCase;
+import com.coloredsekai.dashboard.application.port.in.DailyCheckInUseCase;
 import com.coloredsekai.dashboard.application.port.in.GoalUseCase;
-import com.coloredsekai.dashboard.application.port.in.GroceryUseCase;
-import com.coloredsekai.dashboard.application.port.in.JournalUseCase;
-import com.coloredsekai.dashboard.application.port.in.ListActiveHabitsUseCase;
-import com.coloredsekai.dashboard.application.port.in.ListMonthEntriesUseCase;
+import com.coloredsekai.dashboard.application.port.in.GroceryItemUseCase;
+import com.coloredsekai.dashboard.application.port.in.HabitEntryUseCase;
+import com.coloredsekai.dashboard.application.port.in.HabitUseCase;
+import com.coloredsekai.dashboard.application.port.in.JournalEntryUseCase;
 import com.coloredsekai.dashboard.application.port.in.MasterTodoUseCase;
-import com.coloredsekai.dashboard.application.port.in.MealPlanUseCase;
+import com.coloredsekai.dashboard.application.port.in.MealIdeaUseCase;
 import com.coloredsekai.dashboard.application.port.in.MediaUseCase;
 import com.coloredsekai.dashboard.application.port.in.NoteToSelfUseCase;
-import com.coloredsekai.dashboard.application.port.in.PackingListUseCase;
-import com.coloredsekai.dashboard.application.port.in.PlannerUseCase;
+import com.coloredsekai.dashboard.application.port.in.PackingItemUseCase;
+import com.coloredsekai.dashboard.application.port.in.PlannerHighlightUseCase;
+import com.coloredsekai.dashboard.application.port.in.PlannerTaskUseCase;
+import com.coloredsekai.dashboard.application.port.in.PlannerWeekUseCase;
 import com.coloredsekai.dashboard.application.port.in.PriorityHabitUseCase;
-import com.coloredsekai.dashboard.application.port.in.ReadingListUseCase;
+import com.coloredsekai.dashboard.application.port.in.ReadingListItemUseCase;
 import com.coloredsekai.dashboard.application.port.in.RecipeUseCase;
-import com.coloredsekai.dashboard.application.port.in.RenameHabitUseCase;
-import com.coloredsekai.dashboard.application.port.in.SaveDailyCheckInUseCase;
-import com.coloredsekai.dashboard.application.port.in.SetHabitEntryUseCase;
 import com.coloredsekai.dashboard.application.port.in.StatsUseCase;
 import com.coloredsekai.dashboard.application.port.in.TripUseCase;
-import com.coloredsekai.dashboard.application.port.in.VisionBoardUseCase;
-import com.coloredsekai.dashboard.application.port.in.WorkoutRoutineUseCase;
+import com.coloredsekai.dashboard.application.port.in.VisionBoardImageUseCase;
+import com.coloredsekai.dashboard.application.port.in.WorkoutDayUseCase;
 import com.coloredsekai.dashboard.application.port.out.BookRepository;
 import com.coloredsekai.dashboard.application.port.out.BucketListItemRepository;
 import com.coloredsekai.dashboard.application.port.out.CalendarEventRepository;
@@ -55,34 +51,30 @@ import com.coloredsekai.dashboard.application.port.out.RecipeRepository;
 import com.coloredsekai.dashboard.application.port.out.TripRepository;
 import com.coloredsekai.dashboard.application.port.out.VisionBoardImageRepository;
 import com.coloredsekai.dashboard.application.port.out.WorkoutDayRepository;
-import com.coloredsekai.dashboard.application.service.ArchiveHabitService;
-import com.coloredsekai.dashboard.application.service.BookService;
-import com.coloredsekai.dashboard.application.service.BucketListService;
-import com.coloredsekai.dashboard.application.service.CalendarEventService;
-import com.coloredsekai.dashboard.application.service.CreateHabitService;
-import com.coloredsekai.dashboard.application.service.DeleteHabitService;
-import com.coloredsekai.dashboard.application.service.GetDailyCheckInService;
-import com.coloredsekai.dashboard.application.service.GoalService;
-import com.coloredsekai.dashboard.application.service.GroceryService;
-import com.coloredsekai.dashboard.application.service.JournalService;
-import com.coloredsekai.dashboard.application.service.ListActiveHabitsService;
-import com.coloredsekai.dashboard.application.service.ListMonthEntriesService;
-import com.coloredsekai.dashboard.application.service.MasterTodoService;
-import com.coloredsekai.dashboard.application.service.MealPlanService;
-import com.coloredsekai.dashboard.application.service.MediaService;
-import com.coloredsekai.dashboard.application.service.NoteToSelfService;
-import com.coloredsekai.dashboard.application.service.PackingListService;
-import com.coloredsekai.dashboard.application.service.PlannerService;
-import com.coloredsekai.dashboard.application.service.PriorityHabitService;
-import com.coloredsekai.dashboard.application.service.ReadingListService;
-import com.coloredsekai.dashboard.application.service.RecipeService;
-import com.coloredsekai.dashboard.application.service.RenameHabitService;
-import com.coloredsekai.dashboard.application.service.SaveDailyCheckInService;
-import com.coloredsekai.dashboard.application.service.SetHabitEntryService;
-import com.coloredsekai.dashboard.application.service.StatsService;
-import com.coloredsekai.dashboard.application.service.TripService;
-import com.coloredsekai.dashboard.application.service.VisionBoardService;
-import com.coloredsekai.dashboard.application.service.WorkoutRoutineService;
+import com.coloredsekai.dashboard.application.service.food.GroceryItemService;
+import com.coloredsekai.dashboard.application.service.food.MealIdeaService;
+import com.coloredsekai.dashboard.application.service.food.RecipeService;
+import com.coloredsekai.dashboard.application.service.goal.GoalService;
+import com.coloredsekai.dashboard.application.service.goal.VisionBoardImageService;
+import com.coloredsekai.dashboard.application.service.habit.HabitEntryService;
+import com.coloredsekai.dashboard.application.service.habit.HabitService;
+import com.coloredsekai.dashboard.application.service.habit.PriorityHabitService;
+import com.coloredsekai.dashboard.application.service.journal.DailyCheckInService;
+import com.coloredsekai.dashboard.application.service.journal.JournalEntryService;
+import com.coloredsekai.dashboard.application.service.journal.NoteToSelfService;
+import com.coloredsekai.dashboard.application.service.media.BookService;
+import com.coloredsekai.dashboard.application.service.media.MediaService;
+import com.coloredsekai.dashboard.application.service.media.ReadingListItemService;
+import com.coloredsekai.dashboard.application.service.planner.CalendarEventService;
+import com.coloredsekai.dashboard.application.service.planner.MasterTodoService;
+import com.coloredsekai.dashboard.application.service.planner.PlannerHighlightService;
+import com.coloredsekai.dashboard.application.service.planner.PlannerTaskService;
+import com.coloredsekai.dashboard.application.service.planner.PlannerWeekService;
+import com.coloredsekai.dashboard.application.service.stats.StatsService;
+import com.coloredsekai.dashboard.application.service.travel.BucketListItemService;
+import com.coloredsekai.dashboard.application.service.travel.PackingItemService;
+import com.coloredsekai.dashboard.application.service.travel.TripService;
+import com.coloredsekai.dashboard.application.service.workout.WorkoutDayService;
 
 // Services have no Spring annotation: they are wired to their ports here
 @Configuration
@@ -94,49 +86,34 @@ class UseCaseConfig {
     }
 
     @Bean
-    CreateHabitUseCase createHabitUseCase(HabitRepository habitRepository, Clock clock) {
-        return new CreateHabitService(habitRepository, clock);
+    HabitUseCase habitUseCase(HabitRepository habitRepository, Clock clock) {
+        return new HabitService(habitRepository, clock);
     }
 
     @Bean
-    ListActiveHabitsUseCase listActiveHabitsUseCase(HabitRepository habitRepository) {
-        return new ListActiveHabitsService(habitRepository);
-    }
-
-    @Bean
-    RenameHabitUseCase renameHabitUseCase(HabitRepository habitRepository) {
-        return new RenameHabitService(habitRepository);
-    }
-
-    @Bean
-    ArchiveHabitUseCase archiveHabitUseCase(HabitRepository habitRepository, Clock clock) {
-        return new ArchiveHabitService(habitRepository, clock);
-    }
-
-    @Bean
-    DeleteHabitUseCase deleteHabitUseCase(HabitRepository habitRepository) {
-        return new DeleteHabitService(habitRepository);
-    }
-
-    @Bean
-    ListMonthEntriesUseCase listMonthEntriesUseCase(HabitEntryRepository habitEntryRepository) {
-        return new ListMonthEntriesService(habitEntryRepository);
-    }
-
-    @Bean
-    SetHabitEntryUseCase setHabitEntryUseCase(
+    HabitEntryUseCase habitEntryUseCase(
             HabitRepository habitRepository, HabitEntryRepository habitEntryRepository) {
-        return new SetHabitEntryService(habitRepository, habitEntryRepository);
+        return new HabitEntryService(habitRepository, habitEntryRepository);
     }
 
     @Bean
-    GetDailyCheckInUseCase getDailyCheckInUseCase(DailyCheckInRepository dailyCheckInRepository) {
-        return new GetDailyCheckInService(dailyCheckInRepository);
+    PriorityHabitUseCase priorityHabitUseCase(PriorityHabitRepository priorityHabitRepository) {
+        return new PriorityHabitService(priorityHabitRepository);
     }
 
     @Bean
-    SaveDailyCheckInUseCase saveDailyCheckInUseCase(DailyCheckInRepository dailyCheckInRepository) {
-        return new SaveDailyCheckInService(dailyCheckInRepository);
+    DailyCheckInUseCase dailyCheckInUseCase(DailyCheckInRepository dailyCheckInRepository) {
+        return new DailyCheckInService(dailyCheckInRepository);
+    }
+
+    @Bean
+    NoteToSelfUseCase noteToSelfUseCase(NoteToSelfRepository noteToSelfRepository) {
+        return new NoteToSelfService(noteToSelfRepository);
+    }
+
+    @Bean
+    JournalEntryUseCase journalEntryUseCase(JournalEntryRepository journalEntryRepository, Clock clock) {
+        return new JournalEntryService(journalEntryRepository, clock);
     }
 
     @Bean
@@ -150,26 +127,20 @@ class UseCaseConfig {
     }
 
     @Bean
-    PlannerUseCase plannerUseCase(
+    PlannerTaskUseCase plannerTaskUseCase(PlannerTaskRepository plannerTaskRepository, Clock clock) {
+        return new PlannerTaskService(plannerTaskRepository, clock);
+    }
+
+    @Bean
+    PlannerHighlightUseCase plannerHighlightUseCase(PlannerHighlightRepository plannerHighlightRepository) {
+        return new PlannerHighlightService(plannerHighlightRepository);
+    }
+
+    @Bean
+    PlannerWeekUseCase plannerWeekUseCase(
             PlannerTaskRepository plannerTaskRepository,
-            PlannerHighlightRepository plannerHighlightRepository,
-            Clock clock) {
-        return new PlannerService(plannerTaskRepository, plannerHighlightRepository, clock);
-    }
-
-    @Bean
-    JournalUseCase journalUseCase(JournalEntryRepository journalEntryRepository, Clock clock) {
-        return new JournalService(journalEntryRepository, clock);
-    }
-
-    @Bean
-    PriorityHabitUseCase priorityHabitUseCase(PriorityHabitRepository priorityHabitRepository) {
-        return new PriorityHabitService(priorityHabitRepository);
-    }
-
-    @Bean
-    NoteToSelfUseCase noteToSelfUseCase(NoteToSelfRepository noteToSelfRepository) {
-        return new NoteToSelfService(noteToSelfRepository);
+            PlannerHighlightRepository plannerHighlightRepository) {
+        return new PlannerWeekService(plannerTaskRepository, plannerHighlightRepository);
     }
 
     @Bean
@@ -178,23 +149,23 @@ class UseCaseConfig {
     }
 
     @Bean
-    VisionBoardUseCase visionBoardUseCase(VisionBoardImageRepository visionBoardImageRepository) {
-        return new VisionBoardService(visionBoardImageRepository);
+    VisionBoardImageUseCase visionBoardImageUseCase(VisionBoardImageRepository visionBoardImageRepository) {
+        return new VisionBoardImageService(visionBoardImageRepository);
     }
 
     @Bean
-    WorkoutRoutineUseCase workoutRoutineUseCase(WorkoutDayRepository workoutDayRepository) {
-        return new WorkoutRoutineService(workoutDayRepository);
+    WorkoutDayUseCase workoutDayUseCase(WorkoutDayRepository workoutDayRepository) {
+        return new WorkoutDayService(workoutDayRepository);
     }
 
     @Bean
-    MealPlanUseCase mealPlanUseCase(MealIdeaRepository mealIdeaRepository) {
-        return new MealPlanService(mealIdeaRepository);
+    MealIdeaUseCase mealIdeaUseCase(MealIdeaRepository mealIdeaRepository) {
+        return new MealIdeaService(mealIdeaRepository);
     }
 
     @Bean
-    GroceryUseCase groceryUseCase(GroceryItemRepository groceryItemRepository) {
-        return new GroceryService(groceryItemRepository);
+    GroceryItemUseCase groceryItemUseCase(GroceryItemRepository groceryItemRepository) {
+        return new GroceryItemService(groceryItemRepository);
     }
 
     @Bean
@@ -208,8 +179,8 @@ class UseCaseConfig {
     }
 
     @Bean
-    ReadingListUseCase readingListUseCase(ReadingListItemRepository readingListItemRepository) {
-        return new ReadingListService(readingListItemRepository);
+    ReadingListItemUseCase readingListItemUseCase(ReadingListItemRepository readingListItemRepository) {
+        return new ReadingListItemService(readingListItemRepository);
     }
 
     @Bean
@@ -235,12 +206,12 @@ class UseCaseConfig {
     }
 
     @Bean
-    BucketListUseCase bucketListUseCase(BucketListItemRepository bucketListItemRepository) {
-        return new BucketListService(bucketListItemRepository);
+    BucketListItemUseCase bucketListItemUseCase(BucketListItemRepository bucketListItemRepository) {
+        return new BucketListItemService(bucketListItemRepository);
     }
 
     @Bean
-    PackingListUseCase packingListUseCase(PackingItemRepository packingItemRepository) {
-        return new PackingListService(packingItemRepository);
+    PackingItemUseCase packingItemUseCase(PackingItemRepository packingItemRepository) {
+        return new PackingItemService(packingItemRepository);
     }
 }

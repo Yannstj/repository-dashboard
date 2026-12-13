@@ -1,5 +1,5 @@
--- Séries et films : un seul tableau, les sections de la page se déduisent du statut.
--- rating est en demi-étoiles (0 = pas de note, 10 = 5 étoiles) pour pouvoir importer les notes de Letterboxd
+-- TV shows and movies: a single table, the page sections are derived from the status.
+-- rating is in half-stars (0 = not rated, 10 = 5 stars) so Letterboxd ratings can be imported
 CREATE TABLE media (
     id UUID PRIMARY KEY,
     kind VARCHAR(5) NOT NULL CHECK (kind IN ('tv', 'movie')),

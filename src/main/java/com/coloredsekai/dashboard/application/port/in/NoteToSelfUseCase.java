@@ -1,6 +1,6 @@
 package com.coloredsekai.dashboard.application.port.in;
 
-import com.coloredsekai.dashboard.domain.NoteToSelf;
+import com.coloredsekai.dashboard.domain.journal.NoteToSelf;
 
 public interface NoteToSelfUseCase {
 

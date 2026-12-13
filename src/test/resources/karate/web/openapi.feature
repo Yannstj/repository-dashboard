@@ -4,7 +4,9 @@ Feature: API documentation
   Background:
     * call read('classpath:karate/common/config.feature')
     * url baseUrl
+    * configure headers = null
 
+  # No token: the documentation is public
   Scenario: exposes all routes in the OpenAPI specification
     Given path 'v3', 'api-docs'
     When method get

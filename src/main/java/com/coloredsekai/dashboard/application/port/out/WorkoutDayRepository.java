@@ -2,7 +2,7 @@ package com.coloredsekai.dashboard.application.port.out;
 
 import java.util.List;
 
-import com.coloredsekai.dashboard.domain.WorkoutDay;
+import com.coloredsekai.dashboard.domain.workout.WorkoutDay;
 
 public interface WorkoutDayRepository {
 

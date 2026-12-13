@@ -5,8 +5,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-import com.coloredsekai.dashboard.domain.CalendarEvent;
-import com.coloredsekai.dashboard.domain.CalendarKind;
+import com.coloredsekai.dashboard.domain.planner.CalendarEvent;
+import com.coloredsekai.dashboard.domain.planner.CalendarKind;
 
 public interface CalendarEventRepository {
 

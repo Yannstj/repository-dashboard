@@ -19,7 +19,8 @@ import org.springframework.context.annotation.Import;
             "spring.datasource.username=unused",
             "spring.datasource.password=unused",
             "app.cors.allowed-origins=http://localhost:5173"
+            // spring.security.oauth2.resourceserver.jwt.issuer-uri comes from the Keycloak container (KeycloakTestConfig)
         })
-@Import(PostgresTestConfig.class)
+@Import({PostgresTestConfig.class, KeycloakTestConfig.class})
 public @interface IntegrationTest {
 }

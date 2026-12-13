@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-import com.coloredsekai.dashboard.domain.Trip;
+import com.coloredsekai.dashboard.domain.travel.Trip;
 
 public interface TripRepository {
 

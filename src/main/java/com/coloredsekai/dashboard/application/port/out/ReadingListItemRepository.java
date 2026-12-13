@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-import com.coloredsekai.dashboard.domain.ReadingListItem;
+import com.coloredsekai.dashboard.domain.media.ReadingListItem;
 
 public interface ReadingListItemRepository {
 

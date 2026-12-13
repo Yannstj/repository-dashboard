@@ -15,6 +15,17 @@ Feature: CORS
     And match header Access-Control-Allow-Origin == 'http://localhost:5173'
     And match header Access-Control-Allow-Methods contains 'POST'
 
+  Scenario: allows the Authorization header on preflight, which carries no token
+    * configure headers = null
+    Given path 'habits'
+    And header Origin = 'http://localhost:5173'
+    And header Access-Control-Request-Method = 'GET'
+    And header Access-Control-Request-Headers = 'authorization,content-type'
+    When method options
+    Then status 200
+    And match header Access-Control-Allow-Origin == 'http://localhost:5173'
+    And match header Access-Control-Allow-Headers contains 'authorization'
+
   Scenario: rejects an unknown origin on preflight
     Given path 'habits'
     And header Origin = 'http://evil.example'

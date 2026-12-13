@@ -3,8 +3,8 @@ package com.coloredsekai.dashboard.application.port.in;
 import java.util.List;
 import java.util.UUID;
 
-import com.coloredsekai.dashboard.domain.MealType;
-import com.coloredsekai.dashboard.domain.Recipe;
+import com.coloredsekai.dashboard.domain.food.MealType;
+import com.coloredsekai.dashboard.domain.food.Recipe;
 
 public interface RecipeUseCase {
 

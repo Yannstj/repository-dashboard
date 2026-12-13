@@ -3,9 +3,9 @@ package com.coloredsekai.dashboard.application.port.out;
 import java.util.List;
 import java.util.Optional;
 
-import com.coloredsekai.dashboard.domain.Habit;
-import com.coloredsekai.dashboard.domain.HabitCategory;
-import com.coloredsekai.dashboard.domain.HabitId;
+import com.coloredsekai.dashboard.domain.habit.Habit;
+import com.coloredsekai.dashboard.domain.habit.HabitCategory;
+import com.coloredsekai.dashboard.domain.habit.HabitId;
 
 public interface HabitRepository {
 

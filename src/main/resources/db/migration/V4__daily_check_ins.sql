@@ -1,4 +1,4 @@
--- Un check-in par jour : la date est la clé primaire
+-- One check-in per day: the date is the primary key
 CREATE TABLE daily_check_ins (
     check_in_date DATE PRIMARY KEY,
     gratitude TEXT NOT NULL,

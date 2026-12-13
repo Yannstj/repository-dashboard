@@ -5,9 +5,9 @@ import java.time.YearMonth;
 import java.util.List;
 import java.util.UUID;
 
-import com.coloredsekai.dashboard.domain.CalendarEvent;
-import com.coloredsekai.dashboard.domain.CalendarKind;
-import com.coloredsekai.dashboard.domain.EventStatus;
+import com.coloredsekai.dashboard.domain.planner.CalendarEvent;
+import com.coloredsekai.dashboard.domain.planner.CalendarKind;
+import com.coloredsekai.dashboard.domain.planner.EventStatus;
 
 public interface CalendarEventUseCase {
 

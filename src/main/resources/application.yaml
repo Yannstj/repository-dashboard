@@ -7,6 +7,14 @@ spring:
     url: ${DB_URL}
     username: ${DB_USER}
     password: ${DB_PASSWORD}
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # Spring Boot resolves the signing keys lazily (first request): the API starts even if Keycloak is down
+          issuer-uri: ${KEYCLOAK_ISSUER_URI}
+          # Optional: where to fetch the signing keys when the issuer URL is not reachable from the API (docker compose)
+          jwk-set-uri: ${KEYCLOAK_JWK_SET_URI:}
 
 app:
   cors:

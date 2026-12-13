@@ -1,4 +1,4 @@
--- Les tâches et les temps forts d'une semaine sont rangés par jour ; week_start est toujours un lundi
+-- A week's tasks and highlights are grouped by day; week_start is always a Monday
 CREATE TABLE planner_tasks (
     id UUID PRIMARY KEY,
     week_start DATE NOT NULL,

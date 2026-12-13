@@ -14,13 +14,22 @@ REST API for a personal planner / life tracker: habits, daily check-in, planner,
 
 ```
 com.coloredsekai.dashboard
-├── domain/            pure model (records, enums), no dependencies
-├── application/       use cases: port/in, port/out, service, exception (no Spring)
+├── domain/<theme>/              pure model (records, enums), no dependencies
+├── application/                 use cases, no Spring
+│   ├── port/in/                 use case interfaces (flat)
+│   ├── port/out/                repository interfaces (flat)
+│   ├── service/<theme>/         use case implementations
+│   └── exception/               application exceptions (flat)
 └── infrastructure/
-    ├── in/web/        controllers, requests, responses (Swagger annotations)
-    ├── out/persistence/  JdbcClient repositories
-    └── config/        use case wiring (UseCaseConfig)
+    ├── in/web/<theme>/          controllers, requests, responses (Swagger annotations)
+    ├── out/persistence/<theme>/ JdbcClient repositories
+    ├── config/                  use case wiring (UseCaseConfig), CORS, security config
+    └── security/                CurrentUser, unauthorized entry point
 ```
+
+Themes (used by `domain`, `service`, `in/web` and `out/persistence`): `habit`, `planner`, `journal`, `goal`, `workout`, `food`, `media`, `travel`, `stats`, and `shared` (cross-cutting: `ImageUrls` in the domain, `ApiExceptionHandler` and `CreatedResponse` in `in/web`).
+
+Naming rule: every file of an entity `X` carries its name: `XUseCase` (port in), `XService`, `XController`, `XRepository` (port out), `JdbcXRepository` (adapter), `CreateXRequest` / `XRequest`, `XResponse`. One use case, one service and one controller per entity (e.g. `HabitUseCase` offers `create`, `listActive`, `rename`, `archive`, `delete`).
 
 Dependency rules are enforced by ArchUnit (`ArchitectureTest`).
 
@@ -63,6 +72,32 @@ The database is exposed on `127.0.0.1:5433`. Flyway applies the migrations at st
 
 - Swagger UI: http://localhost:8080/swagger-ui.html
 - OpenAPI spec: http://localhost:8080/v3/api-docs
+
+## Authentication (Keycloak)
+
+Accounts are handled by Keycloak: the API and the front never see a password.
+
+```bash
+docker compose up -d db keycloak mailpit
+```
+
+- Variables required in `.env`: `KEYCLOAK_ADMIN`, `KEYCLOAK_ADMIN_PASSWORD` (compose fails if missing). Keycloak reuses `COMPOSE_DB_USER` / `COMPOSE_DB_PASSWORD` for its own `keycloak` database.
+- Keycloak admin console: http://localhost:8081 (bound to `127.0.0.1`). Runs in `start-dev` mode: local development only.
+- Mailpit (captures all e-mails, nothing is sent out): http://localhost:8025, SMTP `mailpit:1025` inside the compose network.
+- Issuer URL: `http://localhost:8081/realms/dashboard` (discovery: `/.well-known/openid-configuration`).
+- Realm `dashboard` is imported from `keycloak/realm-dashboard.json` (no user, no secret). Public client `dashboard-front`: Authorization Code + PKCE (S256) only, redirect `http://localhost:5173/*`.
+- Login theme: `keycloak/themes/dashboard/login` (CSS only, extends `keycloak.v2`).
+
+Create an account locally: open the registration page of the front (or `/realms/dashboard/protocol/openid-connect/registrations?...` with a PKCE challenge), register with an e-mail and a password of at least 12 characters, then open the verification e-mail in Mailpit and click the link.
+
+The realm is imported only when it does not exist yet, and the `keycloak` database is created by `keycloak/db-init` only on a fresh Postgres volume. To re-import the realm or replay the init script, reset everything (this erases all local data, including the application database):
+
+```bash
+docker compose down -v
+docker compose up -d db keycloak mailpit
+```
+
+If the Postgres volume already exists and you only need the database, run `docker compose exec db psql -U "$COMPOSE_DB_USER" -d repository_dashboard -c "CREATE DATABASE keycloak"` once.
 
 ## Tests
 

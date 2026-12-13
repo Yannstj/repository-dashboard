@@ -3,9 +3,9 @@ package com.coloredsekai.dashboard.application.port.in;
 import java.util.List;
 import java.util.UUID;
 
-import com.coloredsekai.dashboard.domain.Goal;
-import com.coloredsekai.dashboard.domain.GoalHorizon;
-import com.coloredsekai.dashboard.domain.GoalStatus;
+import com.coloredsekai.dashboard.domain.goal.Goal;
+import com.coloredsekai.dashboard.domain.goal.GoalHorizon;
+import com.coloredsekai.dashboard.domain.goal.GoalStatus;
 
 public interface GoalUseCase {
 

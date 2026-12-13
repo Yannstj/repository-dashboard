@@ -4,8 +4,8 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
-import com.coloredsekai.dashboard.domain.Trip;
-import com.coloredsekai.dashboard.domain.TripTag;
+import com.coloredsekai.dashboard.domain.travel.Trip;
+import com.coloredsekai.dashboard.domain.travel.TripTag;
 
 public interface TripUseCase {
 

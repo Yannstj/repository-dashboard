@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-import com.coloredsekai.dashboard.domain.PriorityHabit;
+import com.coloredsekai.dashboard.domain.habit.PriorityHabit;
 
 public interface PriorityHabitRepository {
 
