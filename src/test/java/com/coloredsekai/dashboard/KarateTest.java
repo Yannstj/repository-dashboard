@@ -102,6 +102,11 @@ class KarateTest {
     }
 
     @Test
+    void media() {
+        run("media");
+    }
+
+    @Test
     void web() {
         run("web");
     }

@@ -19,6 +19,7 @@ import com.coloredsekai.dashboard.application.port.in.PlannerUseCase;
 import com.coloredsekai.dashboard.application.port.in.GoalUseCase;
 import com.coloredsekai.dashboard.application.port.in.GroceryUseCase;
 import com.coloredsekai.dashboard.application.port.in.MealPlanUseCase;
+import com.coloredsekai.dashboard.application.port.in.MediaUseCase;
 import com.coloredsekai.dashboard.application.port.in.NoteToSelfUseCase;
 import com.coloredsekai.dashboard.application.port.in.PriorityHabitUseCase;
 import com.coloredsekai.dashboard.application.port.in.ReadingListUseCase;
@@ -40,6 +41,7 @@ import com.coloredsekai.dashboard.application.port.out.PlannerTaskRepository;
 import com.coloredsekai.dashboard.application.port.out.GoalRepository;
 import com.coloredsekai.dashboard.application.port.out.GroceryItemRepository;
 import com.coloredsekai.dashboard.application.port.out.MealIdeaRepository;
+import com.coloredsekai.dashboard.application.port.out.MediaRepository;
 import com.coloredsekai.dashboard.application.port.out.NoteToSelfRepository;
 import com.coloredsekai.dashboard.application.port.out.PriorityHabitRepository;
 import com.coloredsekai.dashboard.application.port.out.ReadingListItemRepository;
@@ -60,6 +62,7 @@ import com.coloredsekai.dashboard.application.service.PlannerService;
 import com.coloredsekai.dashboard.application.service.GoalService;
 import com.coloredsekai.dashboard.application.service.GroceryService;
 import com.coloredsekai.dashboard.application.service.MealPlanService;
+import com.coloredsekai.dashboard.application.service.MediaService;
 import com.coloredsekai.dashboard.application.service.NoteToSelfService;
 import com.coloredsekai.dashboard.application.service.PriorityHabitService;
 import com.coloredsekai.dashboard.application.service.ReadingListService;
@@ -194,5 +197,10 @@ class UseCaseConfig {
     @Bean
     ReadingListUseCase readingListUseCase(ReadingListItemRepository readingListItemRepository) {
         return new ReadingListService(readingListItemRepository);
+    }
+
+    @Bean
+    MediaUseCase mediaUseCase(MediaRepository mediaRepository) {
+        return new MediaService(mediaRepository);
     }
 }

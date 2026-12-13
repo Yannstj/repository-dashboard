@@ -49,7 +49,9 @@ Feature: Documentation de l'API
         '/books',
         '/books/{bookId}',
         '/reading-list-items',
-        '/reading-list-items/{itemId}'
+        '/reading-list-items/{itemId}',
+        '/media',
+        '/media/{mediaId}'
       ]
       """
 
