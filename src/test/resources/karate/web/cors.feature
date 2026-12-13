@@ -44,3 +44,6 @@ Feature: CORS
       | resource                 | method |
       | habits/some-habit-id     | DELETE |
       | check-ins/2026-12-12     | PUT    |
+      | calendar-events/some-id  | DELETE |
+      | master-todos/some-id     | PUT    |
+      | planner/tasks/some-id    | DELETE |

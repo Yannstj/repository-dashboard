@@ -28,10 +28,10 @@ Feature: Archiver une habitude
     Then status 204
 
   Scenario: refuse une habitude inconnue
-    Given path 'habits', unknownHabitId, 'archive'
+    Given path 'habits', unknownId, 'archive'
     When method post
     Then status 404
-    And match response.detail == 'Habit not found: ' + unknownHabitId
+    And match response.detail == 'Habit not found: ' + unknownId
 
   Scenario: refuse un identifiant qui n'est pas un UUID
     Given path 'habits', 'pas-un-uuid', 'archive'

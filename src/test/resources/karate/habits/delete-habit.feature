@@ -66,7 +66,7 @@ Feature: Suppression définitive d'une habitude
     And match response[*].id contains otherHabit.habitId
 
   Scenario: renvoie 404 pour une habitude inconnue
-    Given path 'habits', unknownHabitId
+    Given path 'habits', unknownId
     When method delete
     Then status 404
 

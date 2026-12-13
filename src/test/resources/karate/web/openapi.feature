@@ -19,7 +19,16 @@ Feature: Documentation de l'API
         '/habits/{habitId}/name',
         '/habits/{habitId}/archive',
         '/habits/{habitId}/entries/{date}',
-        '/check-ins/{date}'
+        '/check-ins/{date}',
+        '/calendar-events',
+        '/calendar-events/{eventId}',
+        '/master-todos',
+        '/master-todos/{todoId}',
+        '/planner/weeks/{weekStart}',
+        '/planner/tasks',
+        '/planner/tasks/{taskId}',
+        '/planner/highlights',
+        '/planner/highlights/{highlightId}'
       ]
       """
 

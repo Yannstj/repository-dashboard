@@ -35,11 +35,11 @@ Feature: Renommer une habitude
     Then status 400
 
   Scenario: refuse une habitude inconnue
-    Given path 'habits', unknownHabitId, 'name'
+    Given path 'habits', unknownId, 'name'
     And request { name: 'Gym' }
     When method put
     Then status 404
-    And match response.detail == 'Habit not found: ' + unknownHabitId
+    And match response.detail == 'Habit not found: ' + unknownId
 
   Scenario: refuse un identifiant qui n'est pas un UUID
     Given path 'habits', 'pas-un-uuid', 'name'
