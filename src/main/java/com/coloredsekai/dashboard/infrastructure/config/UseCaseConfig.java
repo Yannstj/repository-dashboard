@@ -16,6 +16,8 @@ import com.coloredsekai.dashboard.application.port.in.ListMonthEntriesUseCase;
 import com.coloredsekai.dashboard.application.port.in.MasterTodoUseCase;
 import com.coloredsekai.dashboard.application.port.in.PlannerUseCase;
 import com.coloredsekai.dashboard.application.port.in.GoalUseCase;
+import com.coloredsekai.dashboard.application.port.in.GroceryUseCase;
+import com.coloredsekai.dashboard.application.port.in.MealPlanUseCase;
 import com.coloredsekai.dashboard.application.port.in.NoteToSelfUseCase;
 import com.coloredsekai.dashboard.application.port.in.PriorityHabitUseCase;
 import com.coloredsekai.dashboard.application.port.in.VisionBoardUseCase;
@@ -32,6 +34,8 @@ import com.coloredsekai.dashboard.application.port.out.MasterTodoRepository;
 import com.coloredsekai.dashboard.application.port.out.PlannerHighlightRepository;
 import com.coloredsekai.dashboard.application.port.out.PlannerTaskRepository;
 import com.coloredsekai.dashboard.application.port.out.GoalRepository;
+import com.coloredsekai.dashboard.application.port.out.GroceryItemRepository;
+import com.coloredsekai.dashboard.application.port.out.MealIdeaRepository;
 import com.coloredsekai.dashboard.application.port.out.NoteToSelfRepository;
 import com.coloredsekai.dashboard.application.port.out.PriorityHabitRepository;
 import com.coloredsekai.dashboard.application.port.out.VisionBoardImageRepository;
@@ -47,6 +51,8 @@ import com.coloredsekai.dashboard.application.service.ListMonthEntriesService;
 import com.coloredsekai.dashboard.application.service.MasterTodoService;
 import com.coloredsekai.dashboard.application.service.PlannerService;
 import com.coloredsekai.dashboard.application.service.GoalService;
+import com.coloredsekai.dashboard.application.service.GroceryService;
+import com.coloredsekai.dashboard.application.service.MealPlanService;
 import com.coloredsekai.dashboard.application.service.NoteToSelfService;
 import com.coloredsekai.dashboard.application.service.PriorityHabitService;
 import com.coloredsekai.dashboard.application.service.VisionBoardService;
@@ -154,5 +160,15 @@ class UseCaseConfig {
     @Bean
     WorkoutRoutineUseCase workoutRoutineUseCase(WorkoutDayRepository workoutDayRepository) {
         return new WorkoutRoutineService(workoutDayRepository);
+    }
+
+    @Bean
+    MealPlanUseCase mealPlanUseCase(MealIdeaRepository mealIdeaRepository) {
+        return new MealPlanService(mealIdeaRepository);
+    }
+
+    @Bean
+    GroceryUseCase groceryUseCase(GroceryItemRepository groceryItemRepository) {
+        return new GroceryService(groceryItemRepository);
     }
 }

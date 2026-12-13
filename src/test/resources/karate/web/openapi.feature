@@ -39,7 +39,11 @@ Feature: Documentation de l'API
         '/vision-board-images',
         '/vision-board-images/{imageId}',
         '/workout-routine',
-        '/workout-routine/{day}'
+        '/workout-routine/{day}',
+        '/meal-ideas',
+        '/meal-ideas/{mealIdeaId}',
+        '/grocery-items',
+        '/grocery-items/{itemId}'
       ]
       """
 

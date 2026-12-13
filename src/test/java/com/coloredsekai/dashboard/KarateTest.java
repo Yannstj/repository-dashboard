@@ -77,6 +77,16 @@ class KarateTest {
     }
 
     @Test
+    void mealPlan() {
+        run("meal-plan");
+    }
+
+    @Test
+    void groceries() {
+        run("groceries");
+    }
+
+    @Test
     void web() {
         run("web");
     }
