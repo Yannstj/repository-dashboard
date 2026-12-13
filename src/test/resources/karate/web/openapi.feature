@@ -37,7 +37,9 @@ Feature: Documentation de l'API
         '/goals',
         '/goals/{goalId}',
         '/vision-board-images',
-        '/vision-board-images/{imageId}'
+        '/vision-board-images/{imageId}',
+        '/workout-routine',
+        '/workout-routine/{day}'
       ]
       """
 

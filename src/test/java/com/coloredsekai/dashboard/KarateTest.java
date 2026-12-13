@@ -72,6 +72,11 @@ class KarateTest {
     }
 
     @Test
+    void workoutRoutine() {
+        run("workout-routine");
+    }
+
+    @Test
     void web() {
         run("web");
     }

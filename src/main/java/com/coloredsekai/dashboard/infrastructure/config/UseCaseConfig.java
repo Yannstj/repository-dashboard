@@ -19,6 +19,7 @@ import com.coloredsekai.dashboard.application.port.in.GoalUseCase;
 import com.coloredsekai.dashboard.application.port.in.NoteToSelfUseCase;
 import com.coloredsekai.dashboard.application.port.in.PriorityHabitUseCase;
 import com.coloredsekai.dashboard.application.port.in.VisionBoardUseCase;
+import com.coloredsekai.dashboard.application.port.in.WorkoutRoutineUseCase;
 import com.coloredsekai.dashboard.application.port.in.RenameHabitUseCase;
 import com.coloredsekai.dashboard.application.port.in.SaveDailyCheckInUseCase;
 import com.coloredsekai.dashboard.application.port.in.SetHabitEntryUseCase;
@@ -34,6 +35,7 @@ import com.coloredsekai.dashboard.application.port.out.GoalRepository;
 import com.coloredsekai.dashboard.application.port.out.NoteToSelfRepository;
 import com.coloredsekai.dashboard.application.port.out.PriorityHabitRepository;
 import com.coloredsekai.dashboard.application.port.out.VisionBoardImageRepository;
+import com.coloredsekai.dashboard.application.port.out.WorkoutDayRepository;
 import com.coloredsekai.dashboard.application.service.ArchiveHabitService;
 import com.coloredsekai.dashboard.application.service.CalendarEventService;
 import com.coloredsekai.dashboard.application.service.CreateHabitService;
@@ -48,6 +50,7 @@ import com.coloredsekai.dashboard.application.service.GoalService;
 import com.coloredsekai.dashboard.application.service.NoteToSelfService;
 import com.coloredsekai.dashboard.application.service.PriorityHabitService;
 import com.coloredsekai.dashboard.application.service.VisionBoardService;
+import com.coloredsekai.dashboard.application.service.WorkoutRoutineService;
 import com.coloredsekai.dashboard.application.service.RenameHabitService;
 import com.coloredsekai.dashboard.application.service.SaveDailyCheckInService;
 import com.coloredsekai.dashboard.application.service.SetHabitEntryService;
@@ -146,5 +149,10 @@ class UseCaseConfig {
     @Bean
     VisionBoardUseCase visionBoardUseCase(VisionBoardImageRepository visionBoardImageRepository) {
         return new VisionBoardService(visionBoardImageRepository);
+    }
+
+    @Bean
+    WorkoutRoutineUseCase workoutRoutineUseCase(WorkoutDayRepository workoutDayRepository) {
+        return new WorkoutRoutineService(workoutDayRepository);
     }
 }

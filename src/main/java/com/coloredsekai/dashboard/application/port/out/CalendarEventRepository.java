@@ -6,6 +6,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 import com.coloredsekai.dashboard.domain.CalendarEvent;
+import com.coloredsekai.dashboard.domain.CalendarKind;
 
 public interface CalendarEventRepository {
 
@@ -14,8 +15,8 @@ public interface CalendarEventRepository {
 
     Optional<CalendarEvent> findById(UUID id);
 
-    // Triés par date puis titre
-    List<CalendarEvent> findByMonth(YearMonth month);
+    // Ceux du calendrier demandé, triés par date puis titre
+    List<CalendarEvent> findByMonth(CalendarKind kind, YearMonth month);
 
     void delete(UUID id);
 }

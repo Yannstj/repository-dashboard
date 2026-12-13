@@ -6,6 +6,9 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
 
 public record CreateCalendarEventRequest(
+        @Schema(description = "general (défaut) ou workouts", example = "workouts")
+        String calendar,
+
         @Schema(description = "Jour de l'événement, format AAAA-MM-JJ", example = "2026-12-12")
         @NotNull LocalDate date,
 

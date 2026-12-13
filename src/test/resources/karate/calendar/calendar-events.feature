@@ -14,7 +14,7 @@ Feature: Événements du calendrier
     And param month = eventYear + '-05'
     When method get
     Then status 200
-    And match response == [{ id: '#(createdEvent.eventId)', date: '#(eventDate)', title: 'Dentiste', status: 'in_progress', comment: 'Apporter la carte' }]
+    And match response == [{ id: '#(createdEvent.eventId)', calendar: 'general', date: '#(eventDate)', title: 'Dentiste', status: 'in_progress', comment: 'Apporter la carte' }]
 
   Scenario: utilise le statut planned et un commentaire vide par défaut
     Given path 'calendar-events'
@@ -27,7 +27,7 @@ Feature: Événements du calendrier
     And param month = eventYear + '-05'
     When method get
     Then status 200
-    And match response == [{ id: '#(eventId)', date: '#(eventDate)', title: 'Sans détail', status: 'planned', comment: '' }]
+    And match response == [{ id: '#(eventId)', calendar: 'general', date: '#(eventDate)', title: 'Sans détail', status: 'planned', comment: '' }]
 
   Scenario: ne liste que les événements du mois demandé, triés par date puis titre
     * call read('classpath:karate/common/create-calendar-event.feature') { eventDate: '#(eventYear + "-05-31")', eventTitle: 'Fin de mois' }
@@ -60,7 +60,7 @@ Feature: Événements du calendrier
     And param month = eventYear + '-05'
     When method get
     Then status 200
-    And match response == [{ id: '#(createdEvent.eventId)', date: '#(eventDate)', title: 'Dentiste annulé', status: 'not_started', comment: 'À replanifier' }]
+    And match response == [{ id: '#(createdEvent.eventId)', calendar: 'general', date: '#(eventDate)', title: 'Dentiste annulé', status: 'not_started', comment: 'À replanifier' }]
 
   Scenario: supprime un événement
     * def createdEvent = call read('classpath:karate/common/create-calendar-event.feature') { eventDate: '#(eventDate)' }
@@ -136,3 +136,49 @@ Feature: Événements du calendrier
     Given path 'calendar-events', 'pas-un-uuid'
     When method delete
     Then status 400
+
+  Scenario: sépare le calendrier général et celui des workouts
+    * def generalEvent = call read('classpath:karate/common/create-calendar-event.feature') { eventDate: '#(eventDate)', eventTitle: 'Dentiste' }
+    * def workoutEvent = call read('classpath:karate/common/create-calendar-event.feature') { eventDate: '#(eventDate)', eventTitle: 'Course', eventCalendar: 'workouts' }
+
+    Given path 'calendar-events'
+    And param month = eventYear + '-05'
+    When method get
+    Then status 200
+    And match response[*].id == ['#(generalEvent.eventId)']
+
+    Given path 'calendar-events'
+    And param month = eventYear + '-05'
+    And param calendar = 'workouts'
+    When method get
+    Then status 200
+    And match response == [{ id: '#(workoutEvent.eventId)', calendar: 'workouts', date: '#(eventDate)', title: 'Course', status: 'planned', comment: '' }]
+
+  Scenario: garde le calendrier d'un événement modifié
+    * def workoutEvent = call read('classpath:karate/common/create-calendar-event.feature') { eventDate: '#(eventDate)', eventCalendar: 'workouts' }
+
+    Given path 'calendar-events', workoutEvent.eventId
+    And request { title: 'Natation' }
+    When method put
+    Then status 204
+
+    Given path 'calendar-events'
+    And param month = eventYear + '-05'
+    And param calendar = 'workouts'
+    When method get
+    Then status 200
+    And match response[*].title == ['Natation']
+
+  Scenario: refuse un calendrier inconnu
+    Given path 'calendar-events'
+    And param month = eventYear + '-05'
+    And param calendar = 'family'
+    When method get
+    Then status 400
+    And match response.detail == 'Unknown calendar: family'
+
+    Given path 'calendar-events'
+    And request { calendar: 'family', date: '#(eventDate)', title: 'Dentiste' }
+    When method post
+    Then status 400
+    And match response.detail == 'Unknown calendar: family'

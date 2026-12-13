@@ -9,6 +9,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 
 public record CalendarEventResponse(
         @Schema(description = "Identifiant de l'événement") UUID id,
+        @Schema(description = "general ou workouts") String calendar,
         @Schema(description = "Jour de l'événement", example = "2026-12-12") LocalDate date,
         @Schema(description = "Titre") String title,
         @Schema(description = "planned, in_progress, done ou not_started") String status,
@@ -16,6 +17,6 @@ public record CalendarEventResponse(
 
     static CalendarEventResponse from(CalendarEvent event) {
         return new CalendarEventResponse(
-                event.id(), event.date(), event.title(), event.status().value(), event.comment());
+                event.id(), event.kind().value(), event.date(), event.title(), event.status().value(), event.comment());
     }
 }

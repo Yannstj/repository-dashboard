@@ -9,6 +9,7 @@ import com.coloredsekai.dashboard.application.exception.ResourceNotFoundExceptio
 import com.coloredsekai.dashboard.application.port.in.CalendarEventUseCase;
 import com.coloredsekai.dashboard.application.port.out.CalendarEventRepository;
 import com.coloredsekai.dashboard.domain.CalendarEvent;
+import com.coloredsekai.dashboard.domain.CalendarKind;
 import com.coloredsekai.dashboard.domain.EventStatus;
 
 public class CalendarEventService implements CalendarEventUseCase {
@@ -20,13 +21,13 @@ public class CalendarEventService implements CalendarEventUseCase {
     }
 
     @Override
-    public List<CalendarEvent> listForMonth(YearMonth month) {
-        return calendarEventRepository.findByMonth(month);
+    public List<CalendarEvent> listForMonth(CalendarKind kind, YearMonth month) {
+        return calendarEventRepository.findByMonth(kind, month);
     }
 
     @Override
-    public UUID create(LocalDate date, String title, EventStatus status, String comment) {
-        CalendarEvent event = new CalendarEvent(UUID.randomUUID(), date, title, status, comment);
+    public UUID create(CalendarKind kind, LocalDate date, String title, EventStatus status, String comment) {
+        CalendarEvent event = new CalendarEvent(UUID.randomUUID(), kind, date, title, status, comment);
         calendarEventRepository.save(event);
         return event.id();
     }
@@ -34,7 +35,7 @@ public class CalendarEventService implements CalendarEventUseCase {
     @Override
     public void update(UUID id, String title, EventStatus status, String comment) {
         CalendarEvent existing = find(id);
-        calendarEventRepository.save(new CalendarEvent(id, existing.date(), title, status, comment));
+        calendarEventRepository.save(new CalendarEvent(id, existing.kind(), existing.date(), title, status, comment));
     }
 
     @Override

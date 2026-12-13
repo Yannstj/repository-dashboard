@@ -13,6 +13,7 @@ import org.springframework.stereotype.Repository;
 
 import com.coloredsekai.dashboard.application.port.out.CalendarEventRepository;
 import com.coloredsekai.dashboard.domain.CalendarEvent;
+import com.coloredsekai.dashboard.domain.CalendarKind;
 import com.coloredsekai.dashboard.domain.EventStatus;
 
 @Repository
@@ -27,15 +28,17 @@ class JdbcCalendarEventRepository implements CalendarEventRepository {
     @Override
     public void save(CalendarEvent event) {
         jdbc.sql("""
-                INSERT INTO calendar_events (id, event_date, title, status, comment)
-                VALUES (:id, :date, :title, :status, :comment)
+                INSERT INTO calendar_events (id, calendar, event_date, title, status, comment)
+                VALUES (:id, :calendar, :date, :title, :status, :comment)
                 ON CONFLICT (id) DO UPDATE SET
+                    calendar = EXCLUDED.calendar,
                     event_date = EXCLUDED.event_date,
                     title = EXCLUDED.title,
                     status = EXCLUDED.status,
                     comment = EXCLUDED.comment
                 """)
                 .param("id", event.id())
+                .param("calendar", event.kind().value())
                 .param("date", event.date())
                 .param("title", event.title())
                 .param("status", event.status().value())
@@ -45,20 +48,21 @@ class JdbcCalendarEventRepository implements CalendarEventRepository {
 
     @Override
     public Optional<CalendarEvent> findById(UUID id) {
-        return jdbc.sql("SELECT id, event_date, title, status, comment FROM calendar_events WHERE id = :id")
+        return jdbc.sql("SELECT id, calendar, event_date, title, status, comment FROM calendar_events WHERE id = :id")
                 .param("id", id)
                 .query(JdbcCalendarEventRepository::toEvent)
                 .optional();
     }
 
     @Override
-    public List<CalendarEvent> findByMonth(YearMonth month) {
+    public List<CalendarEvent> findByMonth(CalendarKind kind, YearMonth month) {
         return jdbc.sql("""
-                SELECT id, event_date, title, status, comment
+                SELECT id, calendar, event_date, title, status, comment
                 FROM calendar_events
-                WHERE event_date BETWEEN :from AND :to
+                WHERE calendar = :calendar AND event_date BETWEEN :from AND :to
                 ORDER BY event_date, title
                 """)
+                .param("calendar", kind.value())
                 .param("from", month.atDay(1))
                 .param("to", month.atEndOfMonth())
                 .query(JdbcCalendarEventRepository::toEvent)
@@ -73,6 +77,7 @@ class JdbcCalendarEventRepository implements CalendarEventRepository {
     private static CalendarEvent toEvent(ResultSet rs, int rowNum) throws SQLException {
         return new CalendarEvent(
                 rs.getObject("id", UUID.class),
+                CalendarKind.fromValue(rs.getString("calendar")),
                 rs.getObject("event_date", LocalDate.class),
                 rs.getString("title"),
                 EventStatus.fromValue(rs.getString("status")),
