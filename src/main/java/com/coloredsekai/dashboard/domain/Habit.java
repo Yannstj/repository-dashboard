@@ -34,7 +34,7 @@ public final class Habit {
         this.name = Objects.requireNonNull(newName, "Habit name must not be null");
     }
 
-    // Idempotent : une habitude déjà archivée garde sa date d'origine (le purge se base dessus)
+    // Idempotent : une habitude déjà archivée garde sa date d'origine
     public void archive(Instant at) {
         Objects.requireNonNull(at, "Archive date must not be null");
         if (archivedAt == null) {
@@ -56,6 +56,10 @@ public final class Habit {
 
     public HabitCategory category() {
         return category;
+    }
+
+    public boolean isArchived() {
+        return archivedAt != null;
     }
 
     public Optional<Instant> archivedAt() {

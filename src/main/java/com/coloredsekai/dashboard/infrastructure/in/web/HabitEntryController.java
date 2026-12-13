@@ -40,6 +40,7 @@ public class HabitEntryController {
     @ApiResponse(responseCode = "204", description = "État du jour enregistré")
     @ApiResponse(responseCode = "400", description = "Requête invalide (date, identifiant ou champ manquant)")
     @ApiResponse(responseCode = "404", description = "Habitude inconnue")
+    @ApiResponse(responseCode = "409", description = "Habitude archivée")
     public void set(
             @PathVariable UUID habitId,
             @Parameter(description = "Jour concerné, format AAAA-MM-JJ", example = "2026-12-08")

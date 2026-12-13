@@ -132,3 +132,20 @@ Feature: Création d'une habitude
     And request { name: 'Soir', position: '#(sharedPosition)', category: 'evening' }
     When method post
     Then status 201
+
+  Scenario Outline: refuse une position <position>
+    Given path 'habits'
+    And request { name: 'Sport', position: <position>, category: 'tracker' }
+    When method post
+    Then status 400
+
+    Examples:
+      | position |
+      | 0        |
+      | -1       |
+
+  Scenario: refuse une requête sans position
+    Given path 'habits'
+    And request { name: 'Sport', category: 'tracker' }
+    When method post
+    Then status 400

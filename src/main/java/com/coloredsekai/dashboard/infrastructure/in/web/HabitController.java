@@ -57,7 +57,7 @@ public class HabitController {
     @GetMapping
     @Operation(summary = "Lister les habitudes actives d'une catégorie, triées par position")
     @ApiResponse(responseCode = "200", description = "Liste des habitudes non archivées de la catégorie")
-    @ApiResponse(responseCode = "400", description = "Catégorie absente ou inconnue")
+    @ApiResponse(responseCode = "400", description = "Catégorie absente ou inconnue (tracker, morning, afternoon, evening, self_care ou supplement)")
     public List<HabitResponse> listActive(@RequestParam String category) {
         return listActiveHabits.listActive(HabitCategory.fromValue(category)).stream()
                 .map(HabitResponse::from)
@@ -70,10 +70,10 @@ public class HabitController {
     @ApiResponse(responseCode = "201", description = "Habitude créée")
     @ApiResponse(responseCode = "400", description = "Nom, catégorie ou requête invalide")
     @ApiResponse(responseCode = "409", description = "Position déjà prise par une habitude active de la catégorie")
-    public CreateHabitResponse create(@Valid @RequestBody CreateHabitRequest request) {
+    public CreatedResponse create(@Valid @RequestBody CreateHabitRequest request) {
         HabitId id = createHabit.create(new CreateHabitCommand(
                 request.name(), request.position(), HabitCategory.fromValue(request.category())));
-        return new CreateHabitResponse(id.value());
+        return new CreatedResponse(id.value());
     }
 
     @PutMapping("/{habitId}/name")
@@ -82,6 +82,7 @@ public class HabitController {
     @ApiResponse(responseCode = "204", description = "Habitude renommée")
     @ApiResponse(responseCode = "400", description = "Nom ou identifiant invalide")
     @ApiResponse(responseCode = "404", description = "Habitude inconnue")
+    @ApiResponse(responseCode = "409", description = "Habitude archivée")
     public void rename(@PathVariable UUID habitId, @Valid @RequestBody RenameHabitRequest request) {
         renameHabit.rename(new RenameHabitCommand(habitId, request.name()));
     }

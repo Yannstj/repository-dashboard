@@ -43,7 +43,7 @@ public class VisionBoardController {
     @Operation(summary = "Ajouter une image en fin de liste")
     @ApiResponse(responseCode = "201", description = "Image ajoutée")
     @ApiResponse(responseCode = "400", description = "Adresse manquante ou invalide")
-    public CreatedResponse add(@Valid @RequestBody VisionBoardImageRequest request) {
+    public CreatedResponse create(@Valid @RequestBody VisionBoardImageRequest request) {
         return new CreatedResponse(visionBoard.add(request.imageUrl()));
     }
 
@@ -53,7 +53,7 @@ public class VisionBoardController {
     @ApiResponse(responseCode = "204", description = "Image retirée")
     @ApiResponse(responseCode = "400", description = "Identifiant invalide")
     @ApiResponse(responseCode = "404", description = "Image inconnue")
-    public void remove(@PathVariable UUID imageId) {
+    public void delete(@PathVariable UUID imageId) {
         visionBoard.remove(imageId);
     }
 }

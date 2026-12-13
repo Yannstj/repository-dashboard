@@ -46,3 +46,14 @@ Feature: Renommer une habitude
     And request { name: 'Gym' }
     When method put
     Then status 400
+
+  Scenario: refuse de renommer une habitude archivée
+    Given path 'habits', habitId, 'archive'
+    When method post
+    Then status 204
+
+    Given path 'habits', habitId, 'name'
+    And request { name: 'Gym' }
+    When method put
+    Then status 409
+    And match response.detail == 'Habit is archived: ' + habitId

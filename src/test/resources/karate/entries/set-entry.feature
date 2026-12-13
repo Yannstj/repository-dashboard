@@ -75,3 +75,14 @@ Feature: Cocher ou décocher une habitude pour un jour
     And request {}
     When method put
     Then status 400
+
+  Scenario: refuse de cocher une habitude archivée
+    Given path 'habits', habitId, 'archive'
+    When method post
+    Then status 204
+
+    Given path 'habits', habitId, 'entries', entryDate
+    And request { done: true }
+    When method put
+    Then status 409
+    And match response.detail == 'Habit is archived: ' + habitId

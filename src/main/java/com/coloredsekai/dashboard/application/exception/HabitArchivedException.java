@@ -1,0 +1,10 @@
+package com.coloredsekai.dashboard.application.exception;
+
+import com.coloredsekai.dashboard.domain.HabitId;
+
+public class HabitArchivedException extends RuntimeException {
+
+    public HabitArchivedException(HabitId id) {
+        super("Habit is archived: " + id.value());
+    }
+}

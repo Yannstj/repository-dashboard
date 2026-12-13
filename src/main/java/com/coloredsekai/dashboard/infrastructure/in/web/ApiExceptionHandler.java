@@ -5,7 +5,7 @@ import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import com.coloredsekai.dashboard.application.exception.HabitNotFoundException;
+import com.coloredsekai.dashboard.application.exception.HabitArchivedException;
 import com.coloredsekai.dashboard.application.exception.PositionAlreadyTakenException;
 import com.coloredsekai.dashboard.application.exception.ResourceNotFoundException;
 
@@ -23,9 +23,9 @@ class ApiExceptionHandler {
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());
     }
 
-    @ExceptionHandler(HabitNotFoundException.class)
-    ProblemDetail handleHabitNotFound(HabitNotFoundException e) {
-        return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, e.getMessage());
+    @ExceptionHandler(HabitArchivedException.class)
+    ProblemDetail handleHabitArchived(HabitArchivedException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());
     }
 
     @ExceptionHandler(ResourceNotFoundException.class)

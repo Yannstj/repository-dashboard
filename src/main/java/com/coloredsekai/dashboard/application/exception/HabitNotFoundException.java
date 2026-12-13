@@ -2,9 +2,9 @@ package com.coloredsekai.dashboard.application.exception;
 
 import com.coloredsekai.dashboard.domain.HabitId;
 
-public class HabitNotFoundException extends RuntimeException {
+public class HabitNotFoundException extends ResourceNotFoundException {
 
     public HabitNotFoundException(HabitId id) {
-        super("Habit not found: " + id.value());
+        super("Habit", id.value());
     }
 }

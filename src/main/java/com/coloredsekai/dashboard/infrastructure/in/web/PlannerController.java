@@ -52,7 +52,7 @@ public class PlannerController {
     @Operation(summary = "Ajouter une tâche en fin de journée")
     @ApiResponse(responseCode = "201", description = "Tâche créée")
     @ApiResponse(responseCode = "400", description = "Semaine, jour ou libellé invalide")
-    public CreatedResponse addTask(@Valid @RequestBody PlannerTaskRequests.Create request) {
+    public CreatedResponse createTask(@Valid @RequestBody PlannerTaskRequests.Create request) {
         return new CreatedResponse(
                 planner.addTask(request.weekStart(), PlannerDay.fromValue(request.day()), request.label()));
     }
@@ -82,7 +82,7 @@ public class PlannerController {
     @Operation(summary = "Ajouter un temps fort en fin de journée")
     @ApiResponse(responseCode = "201", description = "Temps fort créé")
     @ApiResponse(responseCode = "400", description = "Semaine, jour, emoji ou texte invalide")
-    public CreatedResponse addHighlight(@Valid @RequestBody PlannerHighlightRequests.Create request) {
+    public CreatedResponse createHighlight(@Valid @RequestBody PlannerHighlightRequests.Create request) {
         return new CreatedResponse(planner.addHighlight(
                 request.weekStart(), PlannerDay.fromValue(request.day()), request.emoji(), request.text()));
     }

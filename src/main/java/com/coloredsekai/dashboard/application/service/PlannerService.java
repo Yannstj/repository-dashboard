@@ -31,6 +31,7 @@ public class PlannerService implements PlannerUseCase {
 
     @Override
     public UUID addTask(LocalDate weekStart, PlannerDay day, String label) {
+        PlannerWeek.requireMonday(weekStart);
         int position = taskRepository.nextPosition(weekStart, day);
         PlannerTask task = new PlannerTask(UUID.randomUUID(), weekStart, day, label, false, position);
         taskRepository.save(task);
@@ -52,6 +53,7 @@ public class PlannerService implements PlannerUseCase {
 
     @Override
     public UUID addHighlight(LocalDate weekStart, PlannerDay day, String emoji, String text) {
+        PlannerWeek.requireMonday(weekStart);
         int position = highlightRepository.nextPosition(weekStart, day);
         PlannerHighlight highlight = new PlannerHighlight(UUID.randomUUID(), weekStart, day, emoji, text, position);
         highlightRepository.save(highlight);
