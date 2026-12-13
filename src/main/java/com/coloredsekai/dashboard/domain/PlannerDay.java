@@ -2,7 +2,7 @@ package com.coloredsekai.dashboard.domain;
 
 import java.util.Locale;
 
-// Les cases du Planner : du lundi au vendredi, puis le week-end regroupé
+// The Planner boxes: Monday to Friday, then the weekend grouped
 public enum PlannerDay {
     MONDAY,
     TUESDAY,

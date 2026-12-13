@@ -9,7 +9,7 @@ public interface VisionBoardUseCase {
 
     List<VisionBoardImage> list();
 
-    // Ajoutée en fin de liste
+    // Added at the end of the list
     UUID add(String imageUrl);
 
     void remove(UUID id);

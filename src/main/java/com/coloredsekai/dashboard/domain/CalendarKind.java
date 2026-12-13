@@ -3,11 +3,11 @@ package com.coloredsekai.dashboard.domain;
 import java.util.Locale;
 
 public enum CalendarKind {
-    // GENERAL : le calendrier mensuel de l'accueil et du planner ; WORKOUTS : celui de la page Workouts
+    // GENERAL: the monthly calendar of the home page and the planner; WORKOUTS: the one of the Workouts page
     GENERAL,
     WORKOUTS;
 
-    // Forme utilisée par l'API et la base : "general", "workouts"
+    // Form used by the API and the database: "general", "workouts"
     public String value() {
         return name().toLowerCase(Locale.ROOT);
     }

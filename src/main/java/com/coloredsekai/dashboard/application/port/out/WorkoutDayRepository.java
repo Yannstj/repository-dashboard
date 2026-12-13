@@ -6,9 +6,9 @@ import com.coloredsekai.dashboard.domain.WorkoutDay;
 
 public interface WorkoutDayRepository {
 
-    // Seulement les jours déjà enregistrés
+    // Only the days already saved
     List<WorkoutDay> findAll();
 
-    // Crée le jour s'il n'existe pas, le remplace sinon (upsert)
+    // Creates the day if it does not exist, replaces it otherwise (upsert)
     void save(WorkoutDay workoutDay);
 }

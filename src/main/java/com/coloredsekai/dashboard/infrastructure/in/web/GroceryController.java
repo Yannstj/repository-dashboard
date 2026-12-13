@@ -34,37 +34,37 @@ public class GroceryController {
     }
 
     @GetMapping
-    @Operation(summary = "Lister les articles de courses", description = "Tous rayons confondus, triés par position")
-    @ApiResponse(responseCode = "200", description = "Articles")
+    @Operation(summary = "List grocery items", description = "All aisles, sorted by position")
+    @ApiResponse(responseCode = "200", description = "Items")
     public List<GroceryItemResponse> list() {
         return groceries.list().stream().map(GroceryItemResponse::from).toList();
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @Operation(summary = "Ajouter un article en fin de liste")
-    @ApiResponse(responseCode = "201", description = "Article créé, non coché")
-    @ApiResponse(responseCode = "400", description = "Catégorie ou libellé invalide")
+    @Operation(summary = "Add an item to the end of the list")
+    @ApiResponse(responseCode = "201", description = "Item created, unchecked")
+    @ApiResponse(responseCode = "400", description = "Invalid category or label")
     public CreatedResponse create(@Valid @RequestBody CreateGroceryItemRequest request) {
         return new CreatedResponse(groceries.create(GroceryCategory.fromValue(request.category()), request.label()));
     }
 
     @PutMapping("/{itemId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Modifier un article", description = "Remplace le libellé et l'état coché")
-    @ApiResponse(responseCode = "204", description = "Article modifié")
-    @ApiResponse(responseCode = "400", description = "Identifiant, libellé ou état invalide")
-    @ApiResponse(responseCode = "404", description = "Article inconnu")
+    @Operation(summary = "Update an item", description = "Replaces the label and the checked state")
+    @ApiResponse(responseCode = "204", description = "Item updated")
+    @ApiResponse(responseCode = "400", description = "Invalid ID, label or state")
+    @ApiResponse(responseCode = "404", description = "Item not found")
     public void update(@PathVariable UUID itemId, @Valid @RequestBody GroceryItemRequest request) {
         groceries.update(itemId, request.label(), request.done());
     }
 
     @DeleteMapping("/{itemId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Supprimer un article")
-    @ApiResponse(responseCode = "204", description = "Article supprimé")
-    @ApiResponse(responseCode = "400", description = "Identifiant invalide")
-    @ApiResponse(responseCode = "404", description = "Article inconnu")
+    @Operation(summary = "Delete an item")
+    @ApiResponse(responseCode = "204", description = "Item deleted")
+    @ApiResponse(responseCode = "400", description = "Invalid ID")
+    @ApiResponse(responseCode = "404", description = "Item not found")
     public void delete(@PathVariable UUID itemId) {
         groceries.delete(itemId);
     }

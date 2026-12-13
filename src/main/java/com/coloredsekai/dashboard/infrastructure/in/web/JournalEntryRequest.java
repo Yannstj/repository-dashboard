@@ -4,9 +4,9 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
 
 public record JournalEntryRequest(
-        @Schema(description = "Titre (200 caractères max, peut être vide)", example = "Une bonne journée")
+        @Schema(description = "Title (200 characters max, may be empty)", example = "Une bonne journée")
         @NotNull String title,
 
-        @Schema(description = "Texte de la page (100 000 caractères max, peut être vide)")
+        @Schema(description = "Page text (100000 characters max, may be empty)")
         @NotNull String content) {
 }

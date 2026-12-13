@@ -8,8 +8,8 @@ import org.springframework.boot.test.web.server.LocalServerPort;
 import com.intuit.karate.Results;
 import com.intuit.karate.Runner;
 
-// Démarre l'application réelle (Postgres jetable inclus) puis déroule tous les scénarios Karate dessus.
-// Karate tourne dans la même JVM que l'application : c'est ce qui permet de mesurer la couverture Java.
+// Starts the real application (disposable Postgres included) then runs all Karate scenarios against it.
+// Karate runs in the same JVM as the application: this is what allows measuring Java coverage.
 @IntegrationTest
 class KarateTest {
 
@@ -18,14 +18,14 @@ class KarateTest {
 
     @Test
     void allFeatures() {
-        // Le port est aléatoire : on le transmet aux features (common/config.feature) via une propriété système
+        // The port is random: it is passed to the features (common/config.feature) via a system property
         System.setProperty("app.baseUrl", "http://localhost:" + port);
 
         Results results = Runner.path("classpath:karate")
-                // @ignore marque les features utilitaires (common/), appelées par les autres mais jamais lancées seules
+                // @ignore marks the utility features (common/), called by the others but never run on their own
                 .tags("~@ignore")
                 .reportDir("target/karate-reports")
-                // Un seul thread : les scénarios partagent la même base
+                // Single thread: scenarios share the same database
                 .parallel(1);
 
         assertThat(results.getFailCount()).as(results.getErrorMessages()).isZero();

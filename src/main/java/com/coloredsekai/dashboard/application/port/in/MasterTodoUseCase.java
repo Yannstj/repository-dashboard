@@ -9,7 +9,7 @@ public interface MasterTodoUseCase {
 
     List<MasterTodo> list();
 
-    // Ajoutée en fin de liste
+    // Added at the end of the list
     UUID create(String label);
 
     void update(UUID id, String label, boolean done);

@@ -1,4 +1,4 @@
-# Les valeurs viennent du .env (non versionné) : compose échoue explicitement si l'une manque
+# Values come from .env (not versioned): compose fails explicitly if one is missing
 services:
   db:
     image: postgres:17-alpine
@@ -6,8 +6,8 @@ services:
       POSTGRES_DB: repository_dashboard
       POSTGRES_USER: ${COMPOSE_DB_USER:?COMPOSE_DB_USER manquant dans .env}
       POSTGRES_PASSWORD: ${COMPOSE_DB_PASSWORD:?COMPOSE_DB_PASSWORD manquant dans .env}
-    # 127.0.0.1 : accessible depuis DBeaver ou autre
-    # 5433 côté machine pour ne pas entrer en conflit avec un Postgres local sur 5432
+    # 127.0.0.1: reachable from DBeaver or another client
+    # 5433 on the host to avoid clashing with a local Postgres on 5432
     ports:
       - "127.0.0.1:5433:5432"
     volumes:
@@ -26,7 +26,7 @@ services:
     ports:
       - "8080:8080"
     environment:
-      # Dans le réseau compose, la base se joint par le nom du service ("db"), pas par localhost
+      # Inside the compose network, the database is reached by service name ("db"), not localhost
       DB_URL: jdbc:postgresql://db:5432/repository_dashboard
       DB_USER: ${COMPOSE_DB_USER}
       DB_PASSWORD: ${COMPOSE_DB_PASSWORD}

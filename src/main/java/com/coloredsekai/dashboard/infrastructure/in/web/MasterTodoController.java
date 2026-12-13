@@ -33,37 +33,37 @@ public class MasterTodoController {
     }
 
     @GetMapping
-    @Operation(summary = "Lister la Master To Do List")
-    @ApiResponse(responseCode = "200", description = "Tâches triées par position")
+    @Operation(summary = "List the Master To Do List")
+    @ApiResponse(responseCode = "200", description = "Tasks sorted by position")
     public List<MasterTodoResponse> list() {
         return masterTodos.list().stream().map(MasterTodoResponse::from).toList();
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @Operation(summary = "Ajouter une tâche en fin de liste")
-    @ApiResponse(responseCode = "201", description = "Tâche créée")
-    @ApiResponse(responseCode = "400", description = "Libellé manquant ou trop long")
+    @Operation(summary = "Add a task to the end of the list")
+    @ApiResponse(responseCode = "201", description = "Task created")
+    @ApiResponse(responseCode = "400", description = "Missing or too long label")
     public CreatedResponse create(@Valid @RequestBody CreateMasterTodoRequest request) {
         return new CreatedResponse(masterTodos.create(request.label()));
     }
 
     @PutMapping("/{todoId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Modifier une tâche", description = "Remplace le libellé et l'état coché")
-    @ApiResponse(responseCode = "204", description = "Tâche modifiée")
-    @ApiResponse(responseCode = "400", description = "Identifiant, libellé ou état invalide")
-    @ApiResponse(responseCode = "404", description = "Tâche inconnue")
+    @Operation(summary = "Update a task", description = "Replaces the label and the checked state")
+    @ApiResponse(responseCode = "204", description = "Task updated")
+    @ApiResponse(responseCode = "400", description = "Invalid ID, label or state")
+    @ApiResponse(responseCode = "404", description = "Task not found")
     public void update(@PathVariable UUID todoId, @Valid @RequestBody MasterTodoRequest request) {
         masterTodos.update(todoId, request.label(), request.done());
     }
 
     @DeleteMapping("/{todoId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Supprimer une tâche")
-    @ApiResponse(responseCode = "204", description = "Tâche supprimée")
-    @ApiResponse(responseCode = "400", description = "Identifiant invalide")
-    @ApiResponse(responseCode = "404", description = "Tâche inconnue")
+    @Operation(summary = "Delete a task")
+    @ApiResponse(responseCode = "204", description = "Task deleted")
+    @ApiResponse(responseCode = "400", description = "Invalid ID")
+    @ApiResponse(responseCode = "404", description = "Task not found")
     public void delete(@PathVariable UUID todoId) {
         masterTodos.delete(todoId);
     }

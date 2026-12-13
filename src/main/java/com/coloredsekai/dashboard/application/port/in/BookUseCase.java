@@ -10,7 +10,7 @@ public interface BookUseCase {
 
     List<Book> list();
 
-    // Ajouté en fin de liste
+    // Added at the end of the list
     UUID create(
             String title, String author, String coverUrl, String genre, int rating, LocalDate finishedOn, String review);
 

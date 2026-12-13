@@ -13,7 +13,7 @@ public enum GroceryCategory {
     SAUCES_DRESSING_CONDIMENTS,
     MISC;
 
-    // Forme utilisée par l'API et la base : "produce", "meat_seafood"...
+    // Form used by the API and the database: "produce", "meat_seafood"...
     public String value() {
         return name().toLowerCase(Locale.ROOT);
     }

@@ -2,7 +2,7 @@ package com.coloredsekai.dashboard.domain;
 
 import java.util.Objects;
 
-// Règle commune aux images référencées par URL : une adresse http(s) de taille raisonnable
+// Rule shared by images referenced by URL: an http(s) address of reasonable size
 final class ImageUrls {
 
     static final int MAX_LENGTH = 2000;
@@ -10,7 +10,7 @@ final class ImageUrls {
     private ImageUrls() {
     }
 
-    // Une chaîne vide reste valide : elle signifie « pas d'image »
+    // An empty string stays valid: it means "no image"
     static String checked(String imageUrl) {
         Objects.requireNonNull(imageUrl, "Image URL must not be null");
         String url = imageUrl.strip();

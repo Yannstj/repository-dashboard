@@ -8,15 +8,15 @@ import com.coloredsekai.dashboard.domain.PriorityHabit;
 
 public interface PriorityHabitRepository {
 
-    // Crée l'habitude prioritaire si son id est inconnu, la met à jour sinon (upsert)
+    // Creates the priority habit if its id is unknown, updates it otherwise (upsert)
     void save(PriorityHabit habit);
 
     Optional<PriorityHabit> findById(UUID id);
 
-    // Triées par position croissante
+    // Sorted by ascending position
     List<PriorityHabit> findAll();
 
-    // Position qui place une nouvelle habitude en fin de liste
+    // Position that places a new habit at the end of the list
     int nextPosition();
 
     void delete(UUID id);

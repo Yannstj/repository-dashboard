@@ -6,7 +6,7 @@ public enum GoalHorizon {
     SHORT_TERM,
     LONG_TERM;
 
-    // Forme utilisée par l'API et la base : "short_term", "long_term"
+    // Form used by the API and the database: "short_term", "long_term"
     public String value() {
         return name().toLowerCase(Locale.ROOT);
     }

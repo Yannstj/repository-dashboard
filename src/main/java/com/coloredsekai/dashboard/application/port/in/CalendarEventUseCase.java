@@ -15,7 +15,7 @@ public interface CalendarEventUseCase {
 
     UUID create(CalendarKind kind, LocalDate date, String title, EventStatus status, String comment);
 
-    // La date et le calendrier d'un événement ne changent pas : on le supprime et on en crée un autre
+    // An event's date and calendar do not change: delete it and create another
     void update(UUID id, String title, EventStatus status, String comment);
 
     void delete(UUID id);

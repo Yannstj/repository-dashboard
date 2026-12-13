@@ -3,7 +3,7 @@ package com.coloredsekai.dashboard.domain;
 import java.util.Objects;
 import java.util.UUID;
 
-// Le libellé peut être vide : on crée la case d'abord, on écrit ensuite
+// The label may be empty: the box is created first, then written
 public record MasterTodo(UUID id, String label, boolean done, int position) {
 
     public static final int MAX_LABEL_LENGTH = 200;

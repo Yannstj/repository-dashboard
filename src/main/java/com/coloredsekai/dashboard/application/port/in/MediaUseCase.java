@@ -12,7 +12,7 @@ public interface MediaUseCase {
 
     List<Media> list();
 
-    // Ajouté en fin de liste
+    // Added at the end of the list
     UUID create(
             MediaKind kind,
             String title,
@@ -23,7 +23,7 @@ public interface MediaUseCase {
             LocalDate watchedOn,
             String review);
 
-    // Le type (série ou film) ne change pas : on supprime et on recrée
+    // The type (show or movie) does not change: delete and recreate
     void update(
             UUID id,
             String title,

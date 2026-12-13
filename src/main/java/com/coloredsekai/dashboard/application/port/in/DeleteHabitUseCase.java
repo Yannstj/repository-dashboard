@@ -4,6 +4,6 @@ import java.util.UUID;
 
 public interface DeleteHabitUseCase {
 
-    // Suppression définitive, historique compris (contrairement à l'archivage, qui garde les données)
+    // Permanent deletion, history included (unlike archiving, which keeps the data)
     void delete(UUID habitId);
 }

@@ -7,7 +7,7 @@ import com.coloredsekai.dashboard.domain.JournalEntry;
 
 public interface JournalUseCase {
 
-    // Les plus récentes d'abord
+    // Newest first
     List<JournalEntry> list();
 
     JournalEntry get(UUID id);

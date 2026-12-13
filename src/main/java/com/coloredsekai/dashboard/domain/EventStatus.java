@@ -8,7 +8,7 @@ public enum EventStatus {
     DONE,
     NOT_STARTED;
 
-    // Forme utilisée par l'API et la base : "planned", "in_progress", "done", "not_started"
+    // Form used by the API and the database: "planned", "in_progress", "done", "not_started"
     public String value() {
         return name().toLowerCase(Locale.ROOT);
     }

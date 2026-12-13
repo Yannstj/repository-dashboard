@@ -33,37 +33,37 @@ public class PriorityHabitController {
     }
 
     @GetMapping
-    @Operation(summary = "Lister les habitudes prioritaires")
-    @ApiResponse(responseCode = "200", description = "Habitudes triées par position")
+    @Operation(summary = "List priority habits")
+    @ApiResponse(responseCode = "200", description = "Habits sorted by position")
     public List<PriorityHabitResponse> list() {
         return priorityHabits.list().stream().map(PriorityHabitResponse::from).toList();
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @Operation(summary = "Ajouter une habitude prioritaire en fin de liste")
-    @ApiResponse(responseCode = "201", description = "Habitude créée")
-    @ApiResponse(responseCode = "400", description = "Emoji ou texte invalide")
+    @Operation(summary = "Add a priority habit to the end of the list")
+    @ApiResponse(responseCode = "201", description = "Habit created")
+    @ApiResponse(responseCode = "400", description = "Invalid emoji or text")
     public CreatedResponse create(@Valid @RequestBody PriorityHabitRequest request) {
         return new CreatedResponse(priorityHabits.create(request.emoji(), request.text()));
     }
 
     @PutMapping("/{habitId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Modifier une habitude prioritaire", description = "Remplace l'emoji et le texte")
-    @ApiResponse(responseCode = "204", description = "Habitude modifiée")
-    @ApiResponse(responseCode = "400", description = "Identifiant, emoji ou texte invalide")
-    @ApiResponse(responseCode = "404", description = "Habitude inconnue")
+    @Operation(summary = "Update a priority habit", description = "Replaces the emoji and text")
+    @ApiResponse(responseCode = "204", description = "Habit updated")
+    @ApiResponse(responseCode = "400", description = "Invalid ID, emoji or text")
+    @ApiResponse(responseCode = "404", description = "Habit not found")
     public void update(@PathVariable UUID habitId, @Valid @RequestBody PriorityHabitRequest request) {
         priorityHabits.update(habitId, request.emoji(), request.text());
     }
 
     @DeleteMapping("/{habitId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Supprimer une habitude prioritaire")
-    @ApiResponse(responseCode = "204", description = "Habitude supprimée")
-    @ApiResponse(responseCode = "400", description = "Identifiant invalide")
-    @ApiResponse(responseCode = "404", description = "Habitude inconnue")
+    @Operation(summary = "Delete a priority habit")
+    @ApiResponse(responseCode = "204", description = "Habit deleted")
+    @ApiResponse(responseCode = "400", description = "Invalid ID")
+    @ApiResponse(responseCode = "404", description = "Habit not found")
     public void delete(@PathVariable UUID habitId) {
         priorityHabits.delete(habitId);
     }

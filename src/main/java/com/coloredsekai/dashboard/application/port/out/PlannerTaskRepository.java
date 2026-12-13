@@ -10,15 +10,15 @@ import com.coloredsekai.dashboard.domain.PlannerTask;
 
 public interface PlannerTaskRepository {
 
-    // Crée la tâche si son id est inconnu, la met à jour sinon (upsert)
+    // Creates the task if its id is unknown, updates it otherwise (upsert)
     void save(PlannerTask task);
 
     Optional<PlannerTask> findById(UUID id);
 
-    // Toutes les tâches de la semaine, triées par jour puis position
+    // All the week's tasks, sorted by day then position
     List<PlannerTask> findByWeek(LocalDate weekStart);
 
-    // Position qui place une nouvelle tâche en fin de journée
+    // Position that places a new task at the end of the day
     int nextPosition(LocalDate weekStart, PlannerDay day);
 
     void delete(UUID id);

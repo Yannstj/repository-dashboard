@@ -51,7 +51,13 @@ Feature: Documentation de l'API
         '/reading-list-items',
         '/reading-list-items/{itemId}',
         '/media',
-        '/media/{mediaId}'
+        '/media/{mediaId}',
+        '/trips',
+        '/trips/{tripId}',
+        '/bucket-list-items',
+        '/bucket-list-items/{itemId}',
+        '/packing-items',
+        '/packing-items/{itemId}'
       ]
       """
 

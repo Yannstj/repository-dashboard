@@ -1,37 +1,37 @@
 # repository-dashboard
 
-API REST du planner / life tracker personnel (habitudes, check-in quotidien, planner, journal, objectifs, workouts, repas, recettes, livres, séries et films). Front associé : [app-dashboard](https://github.com/Yannstj/app-dashboard).
+REST API for a personal planner / life tracker: habits, daily check-in, planner, journal, goals, workouts, meals, recipes, books, TV/movies and travel plans. Companion front end: [app-dashboard](https://github.com/Yannstj/app-dashboard).
 
 ## Stack
 
 - Java 21, Spring Boot 4.1
-- PostgreSQL 17, Flyway (migrations dans `src/main/resources/db/migration`, jamais modifiées une fois commitées)
+- PostgreSQL 17, Flyway (migrations in `src/main/resources/db/migration`, never edited once committed)
 - springdoc-openapi (Swagger UI)
-- Tests : Karate 1.4 (tests d'intégration sur l'API réelle) + ArchUnit, Testcontainers, JaCoCo (≥ 80 %)
+- Tests: Karate 1.4 (integration tests against the real API) + ArchUnit, Testcontainers, JaCoCo (≥ 80 %)
 - Docker / Docker Compose, GitHub Actions + SonarQube Cloud
 
-## Architecture hexagonale
+## Hexagonal architecture
 
 ```
 com.coloredsekai.dashboard
-├── domain/            modèle pur (records, enums), aucune dépendance
-├── application/       use cases : port/in, port/out, service, exception (sans Spring)
+├── domain/            pure model (records, enums), no dependencies
+├── application/       use cases: port/in, port/out, service, exception (no Spring)
 └── infrastructure/
-    ├── in/web/        controllers, requests, responses (annotations Swagger)
-    ├── out/persistence/  repositories JdbcClient
-    └── config/        câblage des use cases (UseCaseConfig)
+    ├── in/web/        controllers, requests, responses (Swagger annotations)
+    ├── out/persistence/  JdbcClient repositories
+    └── config/        use case wiring (UseCaseConfig)
 ```
 
-Les règles de dépendance sont vérifiées par ArchUnit (`ArchitectureTest`).
+Dependency rules are enforced by ArchUnit (`ArchitectureTest`).
 
-## Prérequis
+## Prerequisites
 
-- Java 21 et Maven (pour lancer hors Docker)
-- Docker (OrbStack ou Docker Desktop)
+- Java 21 and Maven (to run outside Docker)
+- Docker (OrbStack or Docker Desktop)
 
 ## Configuration
 
-Créer un fichier `.env` à la racine (ignoré par git) :
+Create a `.env` file at the root (ignored by git):
 
 ```properties
 DB_URL=jdbc:postgresql://localhost:5433/dashboard
@@ -42,27 +42,27 @@ COMPOSE_DB_USER=dashboard
 COMPOSE_DB_PASSWORD=change-me
 ```
 
-`COMPOSE_DB_*` servent à `compose.yaml` ; `DB_*` et `CORS_ALLOWED_ORIGINS` à l'application.
+`COMPOSE_DB_*` are used by `compose.yaml`; `DB_*` and `CORS_ALLOWED_ORIGINS` by the application.
 
-## Lancer
+## Run
 
-Tout en Docker (base + API sur le port 8080) :
+Everything in Docker (database + API on port 8080):
 
 ```bash
 docker compose up --build -d
 ```
 
-Ou la base seule en Docker et l'API en local :
+Or only the database in Docker and the API locally:
 
 ```bash
 docker compose up -d db
 mvn spring-boot:run
 ```
 
-La base est exposée sur `127.0.0.1:5433`. Flyway applique les migrations au démarrage.
+The database is exposed on `127.0.0.1:5433`. Flyway applies the migrations at startup.
 
-- Swagger UI : http://localhost:8080/swagger-ui.html
-- Spec OpenAPI : http://localhost:8080/v3/api-docs
+- Swagger UI: http://localhost:8080/swagger-ui.html
+- OpenAPI spec: http://localhost:8080/v3/api-docs
 
 ## Tests
 
@@ -70,10 +70,10 @@ La base est exposée sur `127.0.0.1:5433`. Flyway applique les migrations au dé
 mvn clean verify -Dorg.slf4j.simpleLogger.defaultLogLevel=error
 ```
 
-- Les tests démarrent l'application sur un port aléatoire avec un Postgres Testcontainers : Docker doit tourner. Avec OrbStack : `export DOCKER_HOST=unix://$HOME/.orbstack/run/docker.sock`.
-- Les scénarios Karate sont dans `src/test/resources/karate`, un dossier par ressource, lancés par `KarateTest`.
-- Rapport de couverture : `target/site/jacoco/index.html`.
+- The tests start the application on a random port with a Testcontainers Postgres, so Docker must be running. With OrbStack: `export DOCKER_HOST=unix://$HOME/.orbstack/run/docker.sock`.
+- Karate scenarios live in `src/test/resources/karate`, one folder per resource, all run by `KarateTest`.
+- Coverage report: `target/site/jacoco/index.html`.
 
 ## CI
 
-`.github/workflows/ci.yml` : `mvn verify` puis analyse SonarQube Cloud (secret `SONAR_TOKEN`).
+`.github/workflows/ci.yml`: `mvn verify`, then SonarQube Cloud analysis (`SONAR_TOKEN` secret).

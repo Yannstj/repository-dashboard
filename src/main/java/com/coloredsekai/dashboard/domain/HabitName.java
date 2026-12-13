@@ -4,7 +4,7 @@ import java.util.Objects;
 
 public record HabitName(String value) {
 
-    // Doit rester aligné sur title VARCHAR(50) dans V1__init.sql
+    // Must stay aligned with title VARCHAR(50) in V1__init.sql
     public static final int MAX_LENGTH = 50;
 
     public HabitName {

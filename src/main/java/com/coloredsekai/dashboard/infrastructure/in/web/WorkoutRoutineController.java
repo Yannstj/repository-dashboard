@@ -32,19 +32,19 @@ public class WorkoutRoutineController {
     }
 
     @GetMapping
-    @Operation(summary = "Lire le programme de la semaine", description = "Toujours sept jours, du lundi au dimanche")
-    @ApiResponse(responseCode = "200", description = "Programme de chaque jour, vide si jamais rempli")
+    @Operation(summary = "Read the week's program", description = "Always seven days, Monday to Sunday")
+    @ApiResponse(responseCode = "200", description = "Each day's program, empty if never filled in")
     public List<WorkoutDayResponse> get() {
         return workoutRoutine.get().stream().map(WorkoutDayResponse::from).toList();
     }
 
     @PutMapping("/{day}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Enregistrer le programme d'un jour", description = "Remplace l'emoji et le texte du jour")
-    @ApiResponse(responseCode = "204", description = "Programme enregistré")
-    @ApiResponse(responseCode = "400", description = "Jour inconnu, emoji ou texte invalide")
+    @Operation(summary = "Save a day's program", description = "Replaces the day's emoji and text")
+    @ApiResponse(responseCode = "204", description = "Program saved")
+    @ApiResponse(responseCode = "400", description = "Unknown day, invalid emoji or text")
     public void save(
-            @Parameter(description = "monday à sunday", example = "monday") @PathVariable String day,
+            @Parameter(description = "monday to sunday", example = "monday") @PathVariable String day,
             @Valid @RequestBody WorkoutDayRequest request) {
         workoutRoutine.save(WeekDay.fromValue(day), request.emoji(), request.text());
     }

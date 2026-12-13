@@ -10,12 +10,12 @@ import com.coloredsekai.dashboard.domain.CalendarKind;
 
 public interface CalendarEventRepository {
 
-    // Crée l'événement si son id est inconnu, le met à jour sinon (upsert)
+    // Creates the event if its id is unknown, updates it otherwise (upsert)
     void save(CalendarEvent event);
 
     Optional<CalendarEvent> findById(UUID id);
 
-    // Ceux du calendrier demandé, triés par date puis titre
+    // Those of the requested calendar, sorted by date then title
     List<CalendarEvent> findByMonth(CalendarKind kind, YearMonth month);
 
     void delete(UUID id);

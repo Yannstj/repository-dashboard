@@ -37,21 +37,21 @@ public class PlannerController {
 
     @GetMapping("/weeks/{weekStart}")
     @Operation(
-            summary = "Lire la semaine du Planner",
-            description = "Une semaine sans contenu renvoie deux listes vides")
-    @ApiResponse(responseCode = "200", description = "Tâches et temps forts de la semaine, triés par jour puis position")
-    @ApiResponse(responseCode = "400", description = "Date invalide ou qui n'est pas un lundi")
+            summary = "Read the Planner week",
+            description = "A week with no content returns two empty lists")
+    @ApiResponse(responseCode = "200", description = "Week's tasks and highlights, sorted by day then position")
+    @ApiResponse(responseCode = "400", description = "Invalid date or not a Monday")
     public WeekPlanResponse week(
-            @Parameter(description = "Lundi de la semaine, format AAAA-MM-JJ", example = "2026-12-07")
+            @Parameter(description = "Monday of the week, format YYYY-MM-DD", example = "2026-12-07")
             @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate weekStart) {
         return WeekPlanResponse.from(planner.week(weekStart));
     }
 
     @PostMapping("/tasks")
     @ResponseStatus(HttpStatus.CREATED)
-    @Operation(summary = "Ajouter une tâche en fin de journée")
-    @ApiResponse(responseCode = "201", description = "Tâche créée")
-    @ApiResponse(responseCode = "400", description = "Semaine, jour ou libellé invalide")
+    @Operation(summary = "Add a task at the end of the day")
+    @ApiResponse(responseCode = "201", description = "Task created")
+    @ApiResponse(responseCode = "400", description = "Invalid week, day or label")
     public CreatedResponse createTask(@Valid @RequestBody PlannerTaskRequests.Create request) {
         return new CreatedResponse(
                 planner.addTask(request.weekStart(), PlannerDay.fromValue(request.day()), request.label()));
@@ -59,29 +59,29 @@ public class PlannerController {
 
     @PutMapping("/tasks/{taskId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Modifier une tâche", description = "Remplace le libellé et l'état coché")
-    @ApiResponse(responseCode = "204", description = "Tâche modifiée")
-    @ApiResponse(responseCode = "400", description = "Identifiant, libellé ou état invalide")
-    @ApiResponse(responseCode = "404", description = "Tâche inconnue")
+    @Operation(summary = "Update a task", description = "Replaces the label and the checked state")
+    @ApiResponse(responseCode = "204", description = "Task updated")
+    @ApiResponse(responseCode = "400", description = "Invalid ID, label or state")
+    @ApiResponse(responseCode = "404", description = "Task not found")
     public void updateTask(@PathVariable UUID taskId, @Valid @RequestBody PlannerTaskRequests.Update request) {
         planner.updateTask(taskId, request.label(), request.done());
     }
 
     @DeleteMapping("/tasks/{taskId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Supprimer une tâche")
-    @ApiResponse(responseCode = "204", description = "Tâche supprimée")
-    @ApiResponse(responseCode = "400", description = "Identifiant invalide")
-    @ApiResponse(responseCode = "404", description = "Tâche inconnue")
+    @Operation(summary = "Delete a task")
+    @ApiResponse(responseCode = "204", description = "Task deleted")
+    @ApiResponse(responseCode = "400", description = "Invalid ID")
+    @ApiResponse(responseCode = "404", description = "Task not found")
     public void deleteTask(@PathVariable UUID taskId) {
         planner.deleteTask(taskId);
     }
 
     @PostMapping("/highlights")
     @ResponseStatus(HttpStatus.CREATED)
-    @Operation(summary = "Ajouter un temps fort en fin de journée")
-    @ApiResponse(responseCode = "201", description = "Temps fort créé")
-    @ApiResponse(responseCode = "400", description = "Semaine, jour, emoji ou texte invalide")
+    @Operation(summary = "Add a highlight at the end of the day")
+    @ApiResponse(responseCode = "201", description = "Highlight created")
+    @ApiResponse(responseCode = "400", description = "Invalid week, day, emoji or text")
     public CreatedResponse createHighlight(@Valid @RequestBody PlannerHighlightRequests.Create request) {
         return new CreatedResponse(planner.addHighlight(
                 request.weekStart(), PlannerDay.fromValue(request.day()), request.emoji(), request.text()));
@@ -89,10 +89,10 @@ public class PlannerController {
 
     @PutMapping("/highlights/{highlightId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Modifier un temps fort", description = "Remplace l'emoji et le texte")
-    @ApiResponse(responseCode = "204", description = "Temps fort modifié")
-    @ApiResponse(responseCode = "400", description = "Identifiant, emoji ou texte invalide")
-    @ApiResponse(responseCode = "404", description = "Temps fort inconnu")
+    @Operation(summary = "Update a highlight", description = "Replaces the emoji and text")
+    @ApiResponse(responseCode = "204", description = "Highlight updated")
+    @ApiResponse(responseCode = "400", description = "Invalid ID, emoji or text")
+    @ApiResponse(responseCode = "404", description = "Highlight not found")
     public void updateHighlight(
             @PathVariable UUID highlightId, @Valid @RequestBody PlannerHighlightRequests.Update request) {
         planner.updateHighlight(highlightId, request.emoji(), request.text());
@@ -100,10 +100,10 @@ public class PlannerController {
 
     @DeleteMapping("/highlights/{highlightId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Supprimer un temps fort")
-    @ApiResponse(responseCode = "204", description = "Temps fort supprimé")
-    @ApiResponse(responseCode = "400", description = "Identifiant invalide")
-    @ApiResponse(responseCode = "404", description = "Temps fort inconnu")
+    @Operation(summary = "Delete a highlight")
+    @ApiResponse(responseCode = "204", description = "Highlight deleted")
+    @ApiResponse(responseCode = "400", description = "Invalid ID")
+    @ApiResponse(responseCode = "404", description = "Highlight not found")
     public void deleteHighlight(@PathVariable UUID highlightId) {
         planner.deleteHighlight(highlightId);
     }

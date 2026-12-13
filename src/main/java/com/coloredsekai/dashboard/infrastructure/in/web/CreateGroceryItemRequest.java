@@ -8,6 +8,6 @@ public record CreateGroceryItemRequest(
                 + "sauces_dressing_condiments ou misc", example = "produce")
         @NotNull String category,
 
-        @Schema(description = "Libellé de l'article (200 caractères max, peut être vide)", example = "Tomates")
+        @Schema(description = "Item label (200 characters max, may be empty)", example = "Tomates")
         @NotNull String label) {
 }

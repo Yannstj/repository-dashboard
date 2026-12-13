@@ -3,23 +3,23 @@ package com.coloredsekai.dashboard.infrastructure.in.web;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
 
-// PUT remplace le document entier : tous les champs sont attendus (chaîne vide = champ vide)
+// PUT replaces the whole document: all fields are expected (empty string = empty field)
 public record SaveCheckInRequest(
-        @Schema(description = "Gratitude du jour (2000 caractères max)", example = "Un bon café")
+        @Schema(description = "Gratitude of the day (2000 characters max)", example = "Un bon café")
         @NotNull String gratitude,
 
-        @Schema(description = "Affirmation du jour (2000 caractères max)", example = "J'ai le temps")
+        @Schema(description = "Affirmation of the day (2000 characters max)", example = "J'ai le temps")
         @NotNull String affirmation,
 
-        @Schema(description = "Petit-déjeuner", example = "Porridge")
+        @Schema(description = "Breakfast", example = "Porridge")
         @NotNull String breakfast,
 
-        @Schema(description = "Déjeuner", example = "Salade")
+        @Schema(description = "Lunch", example = "Salade")
         @NotNull String lunch,
 
-        @Schema(description = "Dîner", example = "Pâtes")
+        @Schema(description = "Dinner", example = "Pâtes")
         @NotNull String dinner,
 
-        @Schema(description = "Collations", example = "Fruits")
+        @Schema(description = "Snacks", example = "Fruits")
         @NotNull String snacks) {
 }

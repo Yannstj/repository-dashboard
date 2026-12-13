@@ -3,7 +3,7 @@ package com.coloredsekai.dashboard.domain;
 import java.util.Objects;
 import java.util.UUID;
 
-// Une habitude prioritaire : un emoji et une phrase libre, sans suivi quotidien (c'est le rôle des habitudes du tracker)
+// A priority habit: an emoji and a free sentence, without daily tracking (that is the role of tracker habits)
 public record PriorityHabit(UUID id, String emoji, String text, int position) {
 
     public static final int MAX_EMOJI_LENGTH = 16;

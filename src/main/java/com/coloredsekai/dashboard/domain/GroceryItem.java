@@ -3,7 +3,7 @@ package com.coloredsekai.dashboard.domain;
 import java.util.Objects;
 import java.util.UUID;
 
-// Un article de la liste de courses : le nom peut être vide, on crée la ligne d'abord, on écrit ensuite
+// A grocery list item: the name may be empty, the row is created first, then written
 public record GroceryItem(UUID id, GroceryCategory category, String label, boolean done, int position) {
 
     public static final int MAX_LABEL_LENGTH = 200;

@@ -7,12 +7,12 @@ import com.coloredsekai.dashboard.domain.Goal;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 public record GoalResponse(
-        @Schema(description = "Identifiant de l'objectif") UUID id,
-        @Schema(description = "short_term ou long_term") String horizon,
-        @Schema(description = "Emoji (vide si aucun)") String emoji,
-        @Schema(description = "Titre") String title,
-        @Schema(description = "Adresse de l'image (vide si aucune)") String imageUrl,
-        @Schema(description = "not_started, getting_started, in_process, gaining_momentum, on_hold ou accomplished")
+        @Schema(description = "Goal ID") UUID id,
+        @Schema(description = "short_term or long_term") String horizon,
+        @Schema(description = "Emoji (empty if none)") String emoji,
+        @Schema(description = "Title") String title,
+        @Schema(description = "Image URL (empty if none)") String imageUrl,
+        @Schema(description = "not_started, getting_started, in_process, gaining_momentum, on_hold or accomplished")
         String status) {
 
     static GoalResponse from(Goal goal) {

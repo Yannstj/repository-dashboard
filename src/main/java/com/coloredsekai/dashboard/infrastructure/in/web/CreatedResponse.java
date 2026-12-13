@@ -5,6 +5,6 @@ import java.util.UUID;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 public record CreatedResponse(
-        @Schema(description = "Identifiant de la ressource créée")
+        @Schema(description = "ID of the created resource")
         UUID id) {
 }

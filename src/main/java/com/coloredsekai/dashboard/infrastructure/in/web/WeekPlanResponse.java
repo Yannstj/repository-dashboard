@@ -12,17 +12,17 @@ import io.swagger.v3.oas.annotations.media.Schema;
 public record WeekPlanResponse(List<Task> tasks, List<Highlight> highlights) {
 
     public record Task(
-            @Schema(description = "Identifiant de la tâche") UUID id,
-            @Schema(description = "monday, tuesday, wednesday, thursday, friday ou weekend") String day,
-            @Schema(description = "Libellé") String label,
-            @Schema(description = "Tâche cochée ou non") boolean done) {
+            @Schema(description = "Task ID") UUID id,
+            @Schema(description = "monday, tuesday, wednesday, thursday, friday or weekend") String day,
+            @Schema(description = "Label") String label,
+            @Schema(description = "Task checked or not") boolean done) {
     }
 
     public record Highlight(
-            @Schema(description = "Identifiant du temps fort") UUID id,
-            @Schema(description = "monday, tuesday, wednesday, thursday, friday ou weekend") String day,
+            @Schema(description = "Highlight ID") UUID id,
+            @Schema(description = "monday, tuesday, wednesday, thursday, friday or weekend") String day,
             @Schema(description = "Emoji") String emoji,
-            @Schema(description = "Texte") String text) {
+            @Schema(description = "Text") String text) {
     }
 
     static WeekPlanResponse from(WeekPlan plan) {

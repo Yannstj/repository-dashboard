@@ -33,47 +33,47 @@ public class JournalController {
     }
 
     @GetMapping
-    @Operation(summary = "Lister les pages du journal, sans leur texte")
-    @ApiResponse(responseCode = "200", description = "Pages triées de la plus récente à la plus ancienne")
+    @Operation(summary = "List journal pages, without their text")
+    @ApiResponse(responseCode = "200", description = "Pages sorted from newest to oldest")
     public List<JournalEntrySummaryResponse> list() {
         return journal.list().stream().map(JournalEntrySummaryResponse::from).toList();
     }
 
     @GetMapping("/{entryId}")
-    @Operation(summary = "Lire une page du journal")
-    @ApiResponse(responseCode = "200", description = "Page avec son texte")
-    @ApiResponse(responseCode = "400", description = "Identifiant invalide")
-    @ApiResponse(responseCode = "404", description = "Page inconnue")
+    @Operation(summary = "Read a journal page")
+    @ApiResponse(responseCode = "200", description = "Page with its text")
+    @ApiResponse(responseCode = "400", description = "Invalid ID")
+    @ApiResponse(responseCode = "404", description = "Page not found")
     public JournalEntryResponse get(@PathVariable UUID entryId) {
         return JournalEntryResponse.from(journal.get(entryId));
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @Operation(summary = "Créer une page du journal")
-    @ApiResponse(responseCode = "201", description = "Page créée")
-    @ApiResponse(responseCode = "400", description = "Titre ou texte manquant ou trop long")
+    @Operation(summary = "Create a journal page")
+    @ApiResponse(responseCode = "201", description = "Page created")
+    @ApiResponse(responseCode = "400", description = "Missing or too long title or text")
     public CreatedResponse create(@Valid @RequestBody JournalEntryRequest request) {
         return new CreatedResponse(journal.create(request.title(), request.content()));
     }
 
-    // PUT : on remplace la page, rejouer la requête donne le même résultat
+    // PUT: the page is replaced, so replaying the request gives the same result
     @PutMapping("/{entryId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Enregistrer une page du journal", description = "Remplace le titre et le texte")
-    @ApiResponse(responseCode = "204", description = "Page enregistrée")
-    @ApiResponse(responseCode = "400", description = "Identifiant, titre ou texte invalide")
-    @ApiResponse(responseCode = "404", description = "Page inconnue")
+    @Operation(summary = "Save a journal page", description = "Replaces the title and text")
+    @ApiResponse(responseCode = "204", description = "Page saved")
+    @ApiResponse(responseCode = "400", description = "Invalid ID, title or text")
+    @ApiResponse(responseCode = "404", description = "Page not found")
     public void update(@PathVariable UUID entryId, @Valid @RequestBody JournalEntryRequest request) {
         journal.update(entryId, request.title(), request.content());
     }
 
     @DeleteMapping("/{entryId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Supprimer une page du journal")
-    @ApiResponse(responseCode = "204", description = "Page supprimée")
-    @ApiResponse(responseCode = "400", description = "Identifiant invalide")
-    @ApiResponse(responseCode = "404", description = "Page inconnue")
+    @Operation(summary = "Delete a journal page")
+    @ApiResponse(responseCode = "204", description = "Page deleted")
+    @ApiResponse(responseCode = "400", description = "Invalid ID")
+    @ApiResponse(responseCode = "404", description = "Page not found")
     public void delete(@PathVariable UUID entryId) {
         journal.delete(entryId);
     }

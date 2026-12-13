@@ -11,21 +11,21 @@ public final class PlannerTaskRequests {
     }
 
     public record Create(
-            @Schema(description = "Lundi de la semaine, format AAAA-MM-JJ", example = "2026-12-07")
+            @Schema(description = "Monday of the week, format YYYY-MM-DD", example = "2026-12-07")
             @NotNull LocalDate weekStart,
 
-            @Schema(description = "monday, tuesday, wednesday, thursday, friday ou weekend", example = "monday")
+            @Schema(description = "monday, tuesday, wednesday, thursday, friday or weekend", example = "monday")
             @NotNull String day,
 
-            @Schema(description = "Libellé (200 caractères max, peut être vide)", example = "Lire 20 min")
+            @Schema(description = "Label (200 characters max, may be empty)", example = "Lire 20 min")
             @NotNull String label) {
     }
 
     public record Update(
-            @Schema(description = "Libellé (200 caractères max, peut être vide)", example = "Lire 20 min")
+            @Schema(description = "Label (200 characters max, may be empty)", example = "Lire 20 min")
             @NotNull String label,
 
-            @Schema(description = "Tâche cochée ou non", example = "false")
+            @Schema(description = "Task checked or not", example = "false")
             @NotNull Boolean done) {
     }
 }

@@ -3,7 +3,7 @@ package com.coloredsekai.dashboard.domain;
 import java.util.Objects;
 import java.util.UUID;
 
-// Une ligne d'une liste de lecture : un emoji et une phrase libre
+// A row of a reading list: an emoji and a free sentence
 public record ReadingListItem(UUID id, ReadingList list, String emoji, String text, int position) {
 
     public static final int MAX_EMOJI_LENGTH = 16;

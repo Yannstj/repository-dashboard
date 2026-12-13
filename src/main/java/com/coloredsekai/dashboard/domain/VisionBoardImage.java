@@ -3,7 +3,7 @@ package com.coloredsekai.dashboard.domain;
 import java.util.Objects;
 import java.util.UUID;
 
-// Une image du vision board : elle n'a pas de sens sans adresse
+// A vision board image: it makes no sense without a URL
 public record VisionBoardImage(UUID id, String imageUrl, int position) {
 
     public VisionBoardImage {

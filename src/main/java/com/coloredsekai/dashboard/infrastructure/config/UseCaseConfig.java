@@ -7,6 +7,7 @@ import org.springframework.context.annotation.Configuration;
 
 import com.coloredsekai.dashboard.application.port.in.ArchiveHabitUseCase;
 import com.coloredsekai.dashboard.application.port.in.BookUseCase;
+import com.coloredsekai.dashboard.application.port.in.BucketListUseCase;
 import com.coloredsekai.dashboard.application.port.in.CalendarEventUseCase;
 import com.coloredsekai.dashboard.application.port.in.CreateHabitUseCase;
 import com.coloredsekai.dashboard.application.port.in.DeleteHabitUseCase;
@@ -20,6 +21,7 @@ import com.coloredsekai.dashboard.application.port.in.MasterTodoUseCase;
 import com.coloredsekai.dashboard.application.port.in.MealPlanUseCase;
 import com.coloredsekai.dashboard.application.port.in.MediaUseCase;
 import com.coloredsekai.dashboard.application.port.in.NoteToSelfUseCase;
+import com.coloredsekai.dashboard.application.port.in.PackingListUseCase;
 import com.coloredsekai.dashboard.application.port.in.PlannerUseCase;
 import com.coloredsekai.dashboard.application.port.in.PriorityHabitUseCase;
 import com.coloredsekai.dashboard.application.port.in.ReadingListUseCase;
@@ -27,9 +29,11 @@ import com.coloredsekai.dashboard.application.port.in.RecipeUseCase;
 import com.coloredsekai.dashboard.application.port.in.RenameHabitUseCase;
 import com.coloredsekai.dashboard.application.port.in.SaveDailyCheckInUseCase;
 import com.coloredsekai.dashboard.application.port.in.SetHabitEntryUseCase;
+import com.coloredsekai.dashboard.application.port.in.TripUseCase;
 import com.coloredsekai.dashboard.application.port.in.VisionBoardUseCase;
 import com.coloredsekai.dashboard.application.port.in.WorkoutRoutineUseCase;
 import com.coloredsekai.dashboard.application.port.out.BookRepository;
+import com.coloredsekai.dashboard.application.port.out.BucketListItemRepository;
 import com.coloredsekai.dashboard.application.port.out.CalendarEventRepository;
 import com.coloredsekai.dashboard.application.port.out.DailyCheckInRepository;
 import com.coloredsekai.dashboard.application.port.out.GoalRepository;
@@ -41,15 +45,18 @@ import com.coloredsekai.dashboard.application.port.out.MasterTodoRepository;
 import com.coloredsekai.dashboard.application.port.out.MealIdeaRepository;
 import com.coloredsekai.dashboard.application.port.out.MediaRepository;
 import com.coloredsekai.dashboard.application.port.out.NoteToSelfRepository;
+import com.coloredsekai.dashboard.application.port.out.PackingItemRepository;
 import com.coloredsekai.dashboard.application.port.out.PlannerHighlightRepository;
 import com.coloredsekai.dashboard.application.port.out.PlannerTaskRepository;
 import com.coloredsekai.dashboard.application.port.out.PriorityHabitRepository;
 import com.coloredsekai.dashboard.application.port.out.ReadingListItemRepository;
 import com.coloredsekai.dashboard.application.port.out.RecipeRepository;
+import com.coloredsekai.dashboard.application.port.out.TripRepository;
 import com.coloredsekai.dashboard.application.port.out.VisionBoardImageRepository;
 import com.coloredsekai.dashboard.application.port.out.WorkoutDayRepository;
 import com.coloredsekai.dashboard.application.service.ArchiveHabitService;
 import com.coloredsekai.dashboard.application.service.BookService;
+import com.coloredsekai.dashboard.application.service.BucketListService;
 import com.coloredsekai.dashboard.application.service.CalendarEventService;
 import com.coloredsekai.dashboard.application.service.CreateHabitService;
 import com.coloredsekai.dashboard.application.service.DeleteHabitService;
@@ -63,6 +70,7 @@ import com.coloredsekai.dashboard.application.service.MasterTodoService;
 import com.coloredsekai.dashboard.application.service.MealPlanService;
 import com.coloredsekai.dashboard.application.service.MediaService;
 import com.coloredsekai.dashboard.application.service.NoteToSelfService;
+import com.coloredsekai.dashboard.application.service.PackingListService;
 import com.coloredsekai.dashboard.application.service.PlannerService;
 import com.coloredsekai.dashboard.application.service.PriorityHabitService;
 import com.coloredsekai.dashboard.application.service.ReadingListService;
@@ -70,10 +78,11 @@ import com.coloredsekai.dashboard.application.service.RecipeService;
 import com.coloredsekai.dashboard.application.service.RenameHabitService;
 import com.coloredsekai.dashboard.application.service.SaveDailyCheckInService;
 import com.coloredsekai.dashboard.application.service.SetHabitEntryService;
+import com.coloredsekai.dashboard.application.service.TripService;
 import com.coloredsekai.dashboard.application.service.VisionBoardService;
 import com.coloredsekai.dashboard.application.service.WorkoutRoutineService;
 
-// Les services n'ont pas d'annotation Spring : c'est ici qu'on les branche à leurs ports
+// Services have no Spring annotation: they are wired to their ports here
 @Configuration
 class UseCaseConfig {
 
@@ -202,5 +211,20 @@ class UseCaseConfig {
     @Bean
     MediaUseCase mediaUseCase(MediaRepository mediaRepository) {
         return new MediaService(mediaRepository);
+    }
+
+    @Bean
+    TripUseCase tripUseCase(TripRepository tripRepository) {
+        return new TripService(tripRepository);
+    }
+
+    @Bean
+    BucketListUseCase bucketListUseCase(BucketListItemRepository bucketListItemRepository) {
+        return new BucketListService(bucketListItemRepository);
+    }
+
+    @Bean
+    PackingListUseCase packingListUseCase(PackingItemRepository packingItemRepository) {
+        return new PackingListService(packingItemRepository);
     }
 }

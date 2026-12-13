@@ -4,7 +4,7 @@ import java.time.LocalDate;
 
 public interface SaveDailyCheckInUseCase {
 
-    // Remplace le check-in du jour (le crée s'il n'existe pas)
+    // Replaces the day's check-in (creates it if missing)
     void save(SaveDailyCheckInCommand command);
 
     record SaveDailyCheckInCommand(

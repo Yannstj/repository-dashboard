@@ -11,24 +11,24 @@ public final class PlannerHighlightRequests {
     }
 
     public record Create(
-            @Schema(description = "Lundi de la semaine, format AAAA-MM-JJ", example = "2026-12-07")
+            @Schema(description = "Monday of the week, format YYYY-MM-DD", example = "2026-12-07")
             @NotNull LocalDate weekStart,
 
-            @Schema(description = "monday, tuesday, wednesday, thursday, friday ou weekend", example = "monday")
+            @Schema(description = "monday, tuesday, wednesday, thursday, friday or weekend", example = "monday")
             @NotNull String day,
 
-            @Schema(description = "Emoji (1 à 16 caractères)", example = "✨")
+            @Schema(description = "Emoji (1 to 16 characters)", example = "✨")
             @NotNull String emoji,
 
-            @Schema(description = "Texte (500 caractères max, peut être vide)", example = "Aller à la salle")
+            @Schema(description = "Text (500 characters max, may be empty)", example = "Aller à la salle")
             @NotNull String text) {
     }
 
     public record Update(
-            @Schema(description = "Emoji (1 à 16 caractères)", example = "✨")
+            @Schema(description = "Emoji (1 to 16 characters)", example = "✨")
             @NotNull String emoji,
 
-            @Schema(description = "Texte (500 caractères max, peut être vide)", example = "Aller à la salle")
+            @Schema(description = "Text (500 characters max, may be empty)", example = "Aller à la salle")
             @NotNull String text) {
     }
 }

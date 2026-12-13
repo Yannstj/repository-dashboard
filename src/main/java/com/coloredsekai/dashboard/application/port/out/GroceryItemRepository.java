@@ -8,12 +8,12 @@ import com.coloredsekai.dashboard.domain.GroceryItem;
 
 public interface GroceryItemRepository {
 
-    // Crée l'article si son id est inconnu, le met à jour sinon (upsert)
+    // Creates the item if its id is unknown, updates it otherwise (upsert)
     void save(GroceryItem item);
 
     Optional<GroceryItem> findById(UUID id);
 
-    // Triés par position
+    // Sorted by position
     List<GroceryItem> findAll();
 
     int nextPosition();

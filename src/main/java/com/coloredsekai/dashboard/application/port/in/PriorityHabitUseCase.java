@@ -9,7 +9,7 @@ public interface PriorityHabitUseCase {
 
     List<PriorityHabit> list();
 
-    // Ajoutée en fin de liste
+    // Added at the end of the list
     UUID create(String emoji, String text);
 
     void update(UUID id, String emoji, String text);

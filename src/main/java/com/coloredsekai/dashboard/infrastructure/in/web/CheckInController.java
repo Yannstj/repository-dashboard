@@ -36,23 +36,23 @@ public class CheckInController {
     }
 
     @GetMapping
-    @Operation(summary = "Lire le check-in d'un jour", description = "Un jour sans check-in renvoie des champs vides")
-    @ApiResponse(responseCode = "200", description = "Check-in du jour")
-    @ApiResponse(responseCode = "400", description = "Date invalide")
+    @Operation(summary = "Read a day's check-in", description = "A day without a check-in returns empty fields")
+    @ApiResponse(responseCode = "200", description = "Day's check-in")
+    @ApiResponse(responseCode = "400", description = "Invalid date")
     public CheckInResponse get(
-            @Parameter(description = "Jour concerné, format AAAA-MM-JJ", example = "2026-12-12")
+            @Parameter(description = "Day, format YYYY-MM-DD", example = "2026-12-12")
             @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
         return CheckInResponse.from(getDailyCheckIn.get(date));
     }
 
-    // PUT : on remplace le document du jour, rejouer la requête donne le même résultat
+    // PUT: the day's document is replaced, so replaying the request gives the same result
     @PutMapping
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Enregistrer le check-in d'un jour", description = "Remplace le check-in existant")
-    @ApiResponse(responseCode = "204", description = "Check-in enregistré")
-    @ApiResponse(responseCode = "400", description = "Date invalide, champ manquant ou texte trop long")
+    @Operation(summary = "Save a day's check-in", description = "Replaces the existing check-in")
+    @ApiResponse(responseCode = "204", description = "Check-in saved")
+    @ApiResponse(responseCode = "400", description = "Invalid date, missing field or text too long")
     public void save(
-            @Parameter(description = "Jour concerné, format AAAA-MM-JJ", example = "2026-12-12")
+            @Parameter(description = "Day, format YYYY-MM-DD", example = "2026-12-12")
             @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,
             @Valid @RequestBody SaveCheckInRequest request) {
         saveDailyCheckIn.save(new SaveDailyCheckInCommand(

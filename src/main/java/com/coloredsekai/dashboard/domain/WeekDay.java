@@ -11,7 +11,7 @@ public enum WeekDay {
     SATURDAY,
     SUNDAY;
 
-    // Forme utilisée par l'API et la base : "monday"... "sunday"
+    // Form used by the API and the database: "monday"... "sunday"
     public String value() {
         return name().toLowerCase(Locale.ROOT);
     }

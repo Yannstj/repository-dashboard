@@ -8,12 +8,12 @@ import com.coloredsekai.dashboard.domain.Recipe;
 
 public interface RecipeRepository {
 
-    // Crée la recette si son id est inconnu, la met à jour sinon (upsert)
+    // Creates the recipe if its id is unknown, updates it otherwise (upsert)
     void save(Recipe recipe);
 
     Optional<Recipe> findById(UUID id);
 
-    // Triées par position
+    // Sorted by position
     List<Recipe> findAll();
 
     int nextPosition();

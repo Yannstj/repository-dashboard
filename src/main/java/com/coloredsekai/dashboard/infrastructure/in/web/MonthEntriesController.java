@@ -28,11 +28,11 @@ public class MonthEntriesController {
     }
 
     @GetMapping
-    @Operation(summary = "Lister les entrées de tous les jours d'un mois")
-    @ApiResponse(responseCode = "200", description = "Entrées du mois, triées par date")
-    @ApiResponse(responseCode = "400", description = "Mois manquant ou invalide")
+    @Operation(summary = "List the entries for every day of a month")
+    @ApiResponse(responseCode = "200", description = "Month entries, sorted by date")
+    @ApiResponse(responseCode = "400", description = "Missing or invalid month")
     public List<HabitEntryResponse> listForMonth(
-            @Parameter(description = "Mois concerné, format AAAA-MM", example = "2026-12")
+            @Parameter(description = "Month, format YYYY-MM", example = "2026-12")
             @RequestParam @DateTimeFormat(pattern = "yyyy-MM") YearMonth month) {
         return listMonthEntries.listForMonth(month).stream().map(HabitEntryResponse::from).toList();
     }

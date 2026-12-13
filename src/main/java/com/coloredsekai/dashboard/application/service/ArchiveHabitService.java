@@ -15,7 +15,7 @@ public class ArchiveHabitService implements ArchiveHabitUseCase {
     private final HabitRepository habitRepository;
     private final Clock clock;
 
-    // L'horloge est injectée pour que les tests puissent fixer « maintenant »
+    // The clock is injected so that tests can fix "now"
     public ArchiveHabitService(HabitRepository habitRepository, Clock clock) {
         this.habitRepository = habitRepository;
         this.clock = clock;

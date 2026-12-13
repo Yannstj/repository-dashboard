@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.util.Objects;
 import java.util.UUID;
 
-// Une série ou un film avec sa fiche de visionnage. La note est en demi-étoiles : 0 = pas de note, 10 = 5 étoiles
+// A show or a movie with its viewing sheet. The rating is in half stars: 0 = no rating, 10 = 5 stars
 public record Media(
         UUID id,
         MediaKind kind,

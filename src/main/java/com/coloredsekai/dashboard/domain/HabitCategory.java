@@ -3,7 +3,7 @@ package com.coloredsekai.dashboard.domain;
 import java.util.Locale;
 
 public enum HabitCategory {
-    // TRACKER : la grille des habitudes ; les autres : les routines (MORNING et EVENING alimentent aussi le check-in quotidien)
+    // TRACKER: the habit grid; the others: routines (MORNING and EVENING also feed the daily check-in)
     TRACKER,
     MORNING,
     AFTERNOON,
@@ -11,7 +11,7 @@ public enum HabitCategory {
     SELF_CARE,
     SUPPLEMENT;
 
-    // Forme utilisée par l'API et la base : "tracker", "self_care"...
+    // Form used by the API and the database: "tracker", "self_care"...
     public String value() {
         return name().toLowerCase(Locale.ROOT);
     }

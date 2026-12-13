@@ -8,12 +8,12 @@ import com.coloredsekai.dashboard.domain.CalendarEvent;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 public record CalendarEventResponse(
-        @Schema(description = "Identifiant de l'événement") UUID id,
-        @Schema(description = "general ou workouts") String calendar,
-        @Schema(description = "Jour de l'événement", example = "2026-12-12") LocalDate date,
-        @Schema(description = "Titre") String title,
-        @Schema(description = "planned, in_progress, done ou not_started") String status,
-        @Schema(description = "Commentaire (vide si aucun)") String comment) {
+        @Schema(description = "Event ID") UUID id,
+        @Schema(description = "general or workouts") String calendar,
+        @Schema(description = "Event day", example = "2026-12-12") LocalDate date,
+        @Schema(description = "Title") String title,
+        @Schema(description = "planned, in_progress, done or not_started") String status,
+        @Schema(description = "Comment (empty if none)") String comment) {
 
     static CalendarEventResponse from(CalendarEvent event) {
         return new CalendarEventResponse(

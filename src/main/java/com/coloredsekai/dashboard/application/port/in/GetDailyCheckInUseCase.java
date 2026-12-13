@@ -6,6 +6,6 @@ import com.coloredsekai.dashboard.domain.DailyCheckIn;
 
 public interface GetDailyCheckInUseCase {
 
-    // Un jour sans check-in renvoie un check-in vide, pas une erreur
+    // A day without a check-in returns an empty check-in, not an error
     DailyCheckIn get(LocalDate date);
 }

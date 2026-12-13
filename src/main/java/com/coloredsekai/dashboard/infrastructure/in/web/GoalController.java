@@ -35,17 +35,17 @@ public class GoalController {
     }
 
     @GetMapping
-    @Operation(summary = "Lister les objectifs", description = "Court et long terme, triés par position")
-    @ApiResponse(responseCode = "200", description = "Objectifs")
+    @Operation(summary = "List goals", description = "Short and long term, sorted by position")
+    @ApiResponse(responseCode = "200", description = "Goals")
     public List<GoalResponse> list() {
         return goals.list().stream().map(GoalResponse::from).toList();
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @Operation(summary = "Ajouter un objectif en fin de liste")
-    @ApiResponse(responseCode = "201", description = "Objectif créé")
-    @ApiResponse(responseCode = "400", description = "Horizon, emoji, titre, image ou statut invalide")
+    @Operation(summary = "Add a goal to the end of the list")
+    @ApiResponse(responseCode = "201", description = "Goal created")
+    @ApiResponse(responseCode = "400", description = "Invalid horizon, emoji, title, image or status")
     public CreatedResponse create(@Valid @RequestBody GoalRequest request) {
         return new CreatedResponse(goals.create(
                 GoalHorizon.fromValue(request.horizon()),
@@ -57,10 +57,10 @@ public class GoalController {
 
     @PutMapping("/{goalId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Modifier un objectif", description = "Remplace tous ses champs")
-    @ApiResponse(responseCode = "204", description = "Objectif modifié")
-    @ApiResponse(responseCode = "400", description = "Identifiant, horizon, emoji, titre, image ou statut invalide")
-    @ApiResponse(responseCode = "404", description = "Objectif inconnu")
+    @Operation(summary = "Update a goal", description = "Replaces all its fields")
+    @ApiResponse(responseCode = "204", description = "Goal updated")
+    @ApiResponse(responseCode = "400", description = "Invalid ID, horizon, emoji, title, image or status")
+    @ApiResponse(responseCode = "404", description = "Goal not found")
     public void update(@PathVariable UUID goalId, @Valid @RequestBody GoalRequest request) {
         goals.update(
                 goalId,
@@ -73,10 +73,10 @@ public class GoalController {
 
     @DeleteMapping("/{goalId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Supprimer un objectif")
-    @ApiResponse(responseCode = "204", description = "Objectif supprimé")
-    @ApiResponse(responseCode = "400", description = "Identifiant invalide")
-    @ApiResponse(responseCode = "404", description = "Objectif inconnu")
+    @Operation(summary = "Delete a goal")
+    @ApiResponse(responseCode = "204", description = "Goal deleted")
+    @ApiResponse(responseCode = "400", description = "Invalid ID")
+    @ApiResponse(responseCode = "404", description = "Goal not found")
     public void delete(@PathVariable UUID goalId) {
         goals.delete(goalId);
     }

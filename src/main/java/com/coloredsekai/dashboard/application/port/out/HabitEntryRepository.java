@@ -7,9 +7,9 @@ import com.coloredsekai.dashboard.domain.HabitEntry;
 
 public interface HabitEntryRepository {
 
-    // Une seule entrée par habitude et par jour : crée la ligne ou remplace celle qui existe (upsert)
+    // One entry per habit per day: creates the row or replaces the existing one (upsert)
     void save(HabitEntry entry);
 
-    // Entrées de tous les jours du mois, triées par date
+    // Entries for every day of the month, sorted by date
     List<HabitEntry> findByMonth(YearMonth month);
 }

@@ -34,17 +34,17 @@ public class ReadingListController {
     }
 
     @GetMapping
-    @Operation(summary = "Lister les lignes de lecture", description = "Current Reads et Up Next, triées par position")
-    @ApiResponse(responseCode = "200", description = "Lignes de lecture")
+    @Operation(summary = "List reading rows", description = "Current Reads and Up Next, sorted by position")
+    @ApiResponse(responseCode = "200", description = "Reading rows")
     public List<ReadingListItemResponse> list() {
         return readingLists.list().stream().map(ReadingListItemResponse::from).toList();
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @Operation(summary = "Ajouter une ligne en fin de liste")
-    @ApiResponse(responseCode = "201", description = "Ligne créée")
-    @ApiResponse(responseCode = "400", description = "Liste, emoji ou texte invalide")
+    @Operation(summary = "Add a row to the end of the list")
+    @ApiResponse(responseCode = "201", description = "Row created")
+    @ApiResponse(responseCode = "400", description = "Invalid list, emoji or text")
     public CreatedResponse create(@Valid @RequestBody CreateReadingListItemRequest request) {
         return new CreatedResponse(
                 readingLists.create(ReadingList.fromValue(request.list()), request.emoji(), request.text()));
@@ -52,20 +52,20 @@ public class ReadingListController {
 
     @PutMapping("/{itemId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Modifier une ligne", description = "Remplace l'emoji et le texte")
-    @ApiResponse(responseCode = "204", description = "Ligne modifiée")
-    @ApiResponse(responseCode = "400", description = "Identifiant, emoji ou texte invalide")
-    @ApiResponse(responseCode = "404", description = "Ligne inconnue")
+    @Operation(summary = "Update a row", description = "Replaces the emoji and text")
+    @ApiResponse(responseCode = "204", description = "Row updated")
+    @ApiResponse(responseCode = "400", description = "Invalid ID, emoji or text")
+    @ApiResponse(responseCode = "404", description = "Row not found")
     public void update(@PathVariable UUID itemId, @Valid @RequestBody ReadingListItemRequest request) {
         readingLists.update(itemId, request.emoji(), request.text());
     }
 
     @DeleteMapping("/{itemId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Supprimer une ligne")
-    @ApiResponse(responseCode = "204", description = "Ligne supprimée")
-    @ApiResponse(responseCode = "400", description = "Identifiant invalide")
-    @ApiResponse(responseCode = "404", description = "Ligne inconnue")
+    @Operation(summary = "Delete a row")
+    @ApiResponse(responseCode = "204", description = "Row deleted")
+    @ApiResponse(responseCode = "400", description = "Invalid ID")
+    @ApiResponse(responseCode = "404", description = "Row not found")
     public void delete(@PathVariable UUID itemId) {
         readingLists.delete(itemId);
     }

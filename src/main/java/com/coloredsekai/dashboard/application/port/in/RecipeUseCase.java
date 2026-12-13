@@ -12,7 +12,7 @@ public interface RecipeUseCase {
 
     Recipe get(UUID id);
 
-    // Ajoutée en fin de liste
+    // Added at the end of the list
     UUID create(String title, MealType mealType, String imageUrl, String ingredients, String instructions);
 
     void update(UUID id, String title, MealType mealType, String imageUrl, String ingredients, String instructions);

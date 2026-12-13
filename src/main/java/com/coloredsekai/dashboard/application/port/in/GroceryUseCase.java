@@ -10,10 +10,10 @@ public interface GroceryUseCase {
 
     List<GroceryItem> list();
 
-    // Ajouté en fin de liste, non coché
+    // Added at the end of the list, unchecked
     UUID create(GroceryCategory category, String label);
 
-    // La catégorie d'un article ne change pas : on le supprime et on en crée un autre
+    // An item's category does not change: delete it and create another
     void update(UUID id, String label, boolean done);
 
     void delete(UUID id);

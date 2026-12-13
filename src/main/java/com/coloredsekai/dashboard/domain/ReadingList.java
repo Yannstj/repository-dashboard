@@ -3,11 +3,11 @@ package com.coloredsekai.dashboard.domain;
 import java.util.Locale;
 
 public enum ReadingList {
-    // CURRENT : « Current Reads » ; UP_NEXT : « Up Next »
+    // CURRENT: "Current Reads"; UP_NEXT: "Up Next"
     CURRENT,
     UP_NEXT;
 
-    // Forme utilisée par l'API et la base : "current", "up_next"
+    // Form used by the API and the database: "current", "up_next"
     public String value() {
         return name().toLowerCase(Locale.ROOT);
     }

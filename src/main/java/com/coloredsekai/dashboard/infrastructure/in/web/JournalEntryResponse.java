@@ -8,11 +8,11 @@ import com.coloredsekai.dashboard.domain.JournalEntry;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 public record JournalEntryResponse(
-        @Schema(description = "Identifiant de la page") UUID id,
-        @Schema(description = "Titre (vide si pas encore renseigné)") String title,
-        @Schema(description = "Texte de la page") String content,
-        @Schema(description = "Date de création") Instant createdAt,
-        @Schema(description = "Date de dernière modification") Instant updatedAt) {
+        @Schema(description = "Page ID") UUID id,
+        @Schema(description = "Title (empty if not filled in yet)") String title,
+        @Schema(description = "Page text") String content,
+        @Schema(description = "Creation date") Instant createdAt,
+        @Schema(description = "Last modification date") Instant updatedAt) {
 
     static JournalEntryResponse from(JournalEntry entry) {
         return new JournalEntryResponse(

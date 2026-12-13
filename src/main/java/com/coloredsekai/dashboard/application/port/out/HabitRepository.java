@@ -9,17 +9,17 @@ import com.coloredsekai.dashboard.domain.HabitId;
 
 public interface HabitRepository {
 
-    // Crée l'habitude si son id est inconnu, la met à jour sinon (upsert)
+    // Creates the habit if its id is unknown, updates it otherwise (upsert)
     void save(Habit habit);
 
     Optional<Habit> findById(HabitId id);
 
-    // Supprime l'habitude et, en cascade, toutes ses entrées
+    // Deletes the habit and, by cascade, all its entries
     void delete(HabitId id);
 
-    // Habitudes non archivées d'une catégorie, triées par position croissante
+    // Non-archived habits of a category, sorted by ascending position
     List<Habit> findAllActive(HabitCategory category);
 
-    // La position est unique par catégorie parmi les habitudes actives
+    // Position is unique per category among active habits
     boolean existsActiveWithPosition(int position, HabitCategory category);
 }

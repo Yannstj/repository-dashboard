@@ -2,7 +2,7 @@ package com.coloredsekai.dashboard.domain;
 
 import java.util.Objects;
 
-// Le programme d'entraînement d'un jour de la semaine : un emoji et une phrase libre, jamais null
+// The workout program of a weekday: an emoji and a free sentence, never null
 public record WorkoutDay(WeekDay day, String emoji, String text) {
 
     public static final int MAX_EMOJI_LENGTH = 16;

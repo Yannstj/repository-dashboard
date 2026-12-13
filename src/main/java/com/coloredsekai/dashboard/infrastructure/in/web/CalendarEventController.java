@@ -39,22 +39,22 @@ public class CalendarEventController {
     }
 
     @GetMapping
-    @Operation(summary = "Lister les événements d'un mois")
-    @ApiResponse(responseCode = "200", description = "Événements du mois, triés par date puis titre")
-    @ApiResponse(responseCode = "400", description = "Mois manquant ou invalide, calendrier inconnu")
+    @Operation(summary = "List the events of a month")
+    @ApiResponse(responseCode = "200", description = "Month events, sorted by date then title")
+    @ApiResponse(responseCode = "400", description = "Missing or invalid month, unknown calendar")
     public List<CalendarEventResponse> listForMonth(
-            @Parameter(description = "Mois concerné, format AAAA-MM", example = "2026-12")
+            @Parameter(description = "Month, format YYYY-MM", example = "2026-12")
             @RequestParam @DateTimeFormat(pattern = "yyyy-MM") YearMonth month,
-            @Parameter(description = "general (défaut) ou workouts", example = "general")
+            @Parameter(description = "general (default) or workouts", example = "general")
             @RequestParam(required = false) String calendar) {
         return calendarEvents.listForMonth(kind(calendar), month).stream().map(CalendarEventResponse::from).toList();
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @Operation(summary = "Créer un événement")
-    @ApiResponse(responseCode = "201", description = "Événement créé")
-    @ApiResponse(responseCode = "400", description = "Date, titre, statut ou commentaire invalide")
+    @Operation(summary = "Create an event")
+    @ApiResponse(responseCode = "201", description = "Event created")
+    @ApiResponse(responseCode = "400", description = "Invalid date, title, status or comment")
     public CreatedResponse create(@Valid @RequestBody CreateCalendarEventRequest request) {
         UUID id = calendarEvents.create(
                 kind(request.calendar()), request.date(), request.title(), status(request.status()), request.comment());
@@ -63,20 +63,20 @@ public class CalendarEventController {
 
     @PutMapping("/{eventId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Modifier un événement", description = "Remplace le titre, le statut et le commentaire")
-    @ApiResponse(responseCode = "204", description = "Événement modifié")
-    @ApiResponse(responseCode = "400", description = "Identifiant, titre, statut ou commentaire invalide")
-    @ApiResponse(responseCode = "404", description = "Événement inconnu")
+    @Operation(summary = "Update an event", description = "Replaces the title, status and comment")
+    @ApiResponse(responseCode = "204", description = "Event updated")
+    @ApiResponse(responseCode = "400", description = "Invalid ID, title, status or comment")
+    @ApiResponse(responseCode = "404", description = "Event not found")
     public void update(@PathVariable UUID eventId, @Valid @RequestBody CalendarEventRequest request) {
         calendarEvents.update(eventId, request.title(), status(request.status()), request.comment());
     }
 
     @DeleteMapping("/{eventId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Supprimer un événement")
-    @ApiResponse(responseCode = "204", description = "Événement supprimé")
-    @ApiResponse(responseCode = "400", description = "Identifiant invalide")
-    @ApiResponse(responseCode = "404", description = "Événement inconnu")
+    @Operation(summary = "Delete an event")
+    @ApiResponse(responseCode = "204", description = "Event deleted")
+    @ApiResponse(responseCode = "400", description = "Invalid ID")
+    @ApiResponse(responseCode = "404", description = "Event not found")
     public void delete(@PathVariable UUID eventId) {
         calendarEvents.delete(eventId);
     }

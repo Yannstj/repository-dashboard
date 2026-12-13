@@ -4,6 +4,6 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
 
 public record SetHabitEntryRequest(
-        @Schema(description = "true = habitude faite ce jour-là, false = non faite", example = "true")
+        @Schema(description = "true = habit done that day, false = not done", example = "true")
         @NotNull Boolean done) {
 }

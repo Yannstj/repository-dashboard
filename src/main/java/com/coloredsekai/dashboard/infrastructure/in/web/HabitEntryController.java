@@ -32,18 +32,18 @@ public class HabitEntryController {
         this.setHabitEntry = setHabitEntry;
     }
 
-    // PUT et non POST : on fixe l'état du jour, donc rejouer la requête donne le même résultat
-    // (une bascule « cocher/décocher » ne le garantirait pas)
+    // PUT rather than POST: the day's state is set, so replaying the request gives the same result
+    // (a "check/uncheck" toggle would not guarantee it)
     @PutMapping("/{date}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Cocher ou décocher une habitude pour un jour")
-    @ApiResponse(responseCode = "204", description = "État du jour enregistré")
-    @ApiResponse(responseCode = "400", description = "Requête invalide (date, identifiant ou champ manquant)")
-    @ApiResponse(responseCode = "404", description = "Habitude inconnue")
-    @ApiResponse(responseCode = "409", description = "Habitude archivée")
+    @Operation(summary = "Check or uncheck a habit for a day")
+    @ApiResponse(responseCode = "204", description = "Day state saved")
+    @ApiResponse(responseCode = "400", description = "Invalid request (date, ID or missing field)")
+    @ApiResponse(responseCode = "404", description = "Habit not found")
+    @ApiResponse(responseCode = "409", description = "Habit archived")
     public void set(
             @PathVariable UUID habitId,
-            @Parameter(description = "Jour concerné, format AAAA-MM-JJ", example = "2026-12-08")
+            @Parameter(description = "Day, format YYYY-MM-DD", example = "2026-12-08")
             @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,
             @Valid @RequestBody SetHabitEntryRequest request) {
         setHabitEntry.set(new SetHabitEntryCommand(habitId, date, request.done()));

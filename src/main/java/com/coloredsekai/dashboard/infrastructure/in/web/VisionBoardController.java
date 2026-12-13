@@ -32,27 +32,27 @@ public class VisionBoardController {
     }
 
     @GetMapping
-    @Operation(summary = "Lister les images du vision board")
-    @ApiResponse(responseCode = "200", description = "Images triées par position")
+    @Operation(summary = "List vision board images")
+    @ApiResponse(responseCode = "200", description = "Images sorted by position")
     public List<VisionBoardImageResponse> list() {
         return visionBoard.list().stream().map(VisionBoardImageResponse::from).toList();
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @Operation(summary = "Ajouter une image en fin de liste")
-    @ApiResponse(responseCode = "201", description = "Image ajoutée")
-    @ApiResponse(responseCode = "400", description = "Adresse manquante ou invalide")
+    @Operation(summary = "Add an image to the end of the list")
+    @ApiResponse(responseCode = "201", description = "Image added")
+    @ApiResponse(responseCode = "400", description = "Missing or invalid URL")
     public CreatedResponse create(@Valid @RequestBody VisionBoardImageRequest request) {
         return new CreatedResponse(visionBoard.add(request.imageUrl()));
     }
 
     @DeleteMapping("/{imageId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Retirer une image")
-    @ApiResponse(responseCode = "204", description = "Image retirée")
-    @ApiResponse(responseCode = "400", description = "Identifiant invalide")
-    @ApiResponse(responseCode = "404", description = "Image inconnue")
+    @Operation(summary = "Remove an image")
+    @ApiResponse(responseCode = "204", description = "Image removed")
+    @ApiResponse(responseCode = "400", description = "Invalid ID")
+    @ApiResponse(responseCode = "404", description = "Image not found")
     public void delete(@PathVariable UUID imageId) {
         visionBoard.remove(imageId);
     }

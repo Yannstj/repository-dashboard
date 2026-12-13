@@ -4,7 +4,7 @@ import com.coloredsekai.dashboard.domain.NoteToSelf;
 
 public interface NoteToSelfUseCase {
 
-    // Une note jamais écrite est vide
+    // A note never written is empty
     NoteToSelf get();
 
     void save(String content);

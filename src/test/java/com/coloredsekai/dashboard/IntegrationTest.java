@@ -13,8 +13,8 @@ import org.springframework.context.annotation.Import;
 @SpringBootTest(
         webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
         properties = {
-            // Valeurs fournies ici pour que les tests n'aient besoin d'aucun fichier .env (utile en CI) ;
-            // la datasource réelle vient du conteneur (PostgresTestConfig)
+            // Values provided here so tests need no .env file (useful in CI);
+            // the actual datasource comes from the container (PostgresTestConfig)
             "spring.datasource.url=jdbc:postgresql://unused",
             "spring.datasource.username=unused",
             "spring.datasource.password=unused",

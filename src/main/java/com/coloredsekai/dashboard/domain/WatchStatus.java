@@ -3,13 +3,13 @@ package com.coloredsekai.dashboard.domain;
 import java.util.Locale;
 
 public enum WatchStatus {
-    // WATCHLIST : à voir un jour ; UP_NEXT : prochain à regarder ; WATCHING : en cours ; WATCHED : vu (il a alors sa critique)
+    // WATCHLIST: to watch someday; UP_NEXT: next to watch; WATCHING: in progress; WATCHED: watched (it then has its review)
     WATCHLIST,
     UP_NEXT,
     WATCHING,
     WATCHED;
 
-    // Forme utilisée par l'API et la base : "watchlist", "up_next", "watching", "watched"
+    // Form used by the API and the database: "watchlist", "up_next", "watching", "watched"
     public String value() {
         return name().toLowerCase(Locale.ROOT);
     }

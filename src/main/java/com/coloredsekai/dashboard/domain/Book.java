@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.util.Objects;
 import java.util.UUID;
 
-// Un livre avec sa fiche de lecture. Sans date de fin, il n'est pas encore lu ; la note 0 signifie « pas de note »
+// A book with its reading sheet. Without an end date it is not read yet; rating 0 means "no rating"
 public record Book(
         UUID id,
         String title,

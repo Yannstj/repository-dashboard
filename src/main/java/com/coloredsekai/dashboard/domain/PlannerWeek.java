@@ -4,7 +4,7 @@ import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.util.Objects;
 
-// Une semaine du Planner est identifiée par son lundi
+// A Planner week is identified by its Monday
 public final class PlannerWeek {
 
     private PlannerWeek() {

@@ -27,17 +27,17 @@ public class NoteToSelfController {
     }
 
     @GetMapping
-    @Operation(summary = "Lire la note", description = "Une note jamais écrite renvoie un texte vide")
-    @ApiResponse(responseCode = "200", description = "Note actuelle")
+    @Operation(summary = "Read the note", description = "A note never written returns an empty text")
+    @ApiResponse(responseCode = "200", description = "Current note")
     public NoteToSelfResponse get() {
         return NoteToSelfResponse.from(noteToSelf.get());
     }
 
     @PutMapping
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Enregistrer la note", description = "Remplace le texte existant")
-    @ApiResponse(responseCode = "204", description = "Note enregistrée")
-    @ApiResponse(responseCode = "400", description = "Texte manquant ou trop long")
+    @Operation(summary = "Save the note", description = "Replaces the existing text")
+    @ApiResponse(responseCode = "204", description = "Note saved")
+    @ApiResponse(responseCode = "400", description = "Missing or too long text")
     public void save(@Valid @RequestBody NoteToSelfRequest request) {
         noteToSelf.save(request.content());
     }

@@ -6,7 +6,7 @@ public enum MediaKind {
     TV,
     MOVIE;
 
-    // Forme utilisée par l'API et la base : "tv", "movie"
+    // Form used by the API and the database: "tv", "movie"
     public String value() {
         return name().toLowerCase(Locale.ROOT);
     }

@@ -10,7 +10,7 @@ RUN mvn -q package -DskipTests
 FROM eclipse-temurin:21-jre
 WORKDIR /app
 
-# Un conteneur ne doit pas tourner en root
+# A container must not run as root
 RUN useradd --system --no-create-home appuser
 USER appuser
 

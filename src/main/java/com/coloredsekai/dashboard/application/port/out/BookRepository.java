@@ -8,12 +8,12 @@ import com.coloredsekai.dashboard.domain.Book;
 
 public interface BookRepository {
 
-    // Crée le livre si son id est inconnu, le met à jour sinon (upsert)
+    // Creates the book if its id is unknown, updates it otherwise (upsert)
     void save(Book book);
 
     Optional<Book> findById(UUID id);
 
-    // Triés par position
+    // Sorted by position
     List<Book> findAll();
 
     int nextPosition();

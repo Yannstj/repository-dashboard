@@ -72,7 +72,7 @@ class JdbcJournalEntryRepository implements JournalEntryRepository {
                 rs.getObject("updated_at", OffsetDateTime.class).toInstant());
     }
 
-    // Le driver JDBC lit et écrit un TIMESTAMPTZ via OffsetDateTime, pas via Instant
+    // The JDBC driver reads and writes a TIMESTAMPTZ via OffsetDateTime, not Instant
     private static OffsetDateTime toOffsetDateTime(Instant instant) {
         return instant.atOffset(ZoneOffset.UTC);
     }

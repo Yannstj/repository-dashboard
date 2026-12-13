@@ -55,9 +55,9 @@ public class HabitController {
     }
 
     @GetMapping
-    @Operation(summary = "Lister les habitudes actives d'une catégorie, triées par position")
-    @ApiResponse(responseCode = "200", description = "Liste des habitudes non archivées de la catégorie")
-    @ApiResponse(responseCode = "400", description = "Catégorie absente ou inconnue (tracker, morning, afternoon, evening, self_care ou supplement)")
+    @Operation(summary = "List the active habits of a category, sorted by position")
+    @ApiResponse(responseCode = "200", description = "Non-archived habits of the category")
+    @ApiResponse(responseCode = "400", description = "Missing or unknown category (tracker, morning, afternoon, evening, self_care or supplement)")
     public List<HabitResponse> listActive(@RequestParam String category) {
         return listActiveHabits.listActive(HabitCategory.fromValue(category)).stream()
                 .map(HabitResponse::from)
@@ -66,10 +66,10 @@ public class HabitController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @Operation(summary = "Créer une habitude")
-    @ApiResponse(responseCode = "201", description = "Habitude créée")
-    @ApiResponse(responseCode = "400", description = "Nom, catégorie ou requête invalide")
-    @ApiResponse(responseCode = "409", description = "Position déjà prise par une habitude active de la catégorie")
+    @Operation(summary = "Create a habit")
+    @ApiResponse(responseCode = "201", description = "Habit created")
+    @ApiResponse(responseCode = "400", description = "Invalid name, category or request")
+    @ApiResponse(responseCode = "409", description = "Position already taken by an active habit in the category")
     public CreatedResponse create(@Valid @RequestBody CreateHabitRequest request) {
         HabitId id = createHabit.create(new CreateHabitCommand(
                 request.name(), request.position(), HabitCategory.fromValue(request.category())));
@@ -78,11 +78,11 @@ public class HabitController {
 
     @PutMapping("/{habitId}/name")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Renommer une habitude")
-    @ApiResponse(responseCode = "204", description = "Habitude renommée")
-    @ApiResponse(responseCode = "400", description = "Nom ou identifiant invalide")
-    @ApiResponse(responseCode = "404", description = "Habitude inconnue")
-    @ApiResponse(responseCode = "409", description = "Habitude archivée")
+    @Operation(summary = "Rename a habit")
+    @ApiResponse(responseCode = "204", description = "Habit renamed")
+    @ApiResponse(responseCode = "400", description = "Invalid name or ID")
+    @ApiResponse(responseCode = "404", description = "Habit not found")
+    @ApiResponse(responseCode = "409", description = "Habit archived")
     public void rename(@PathVariable UUID habitId, @Valid @RequestBody RenameHabitRequest request) {
         renameHabit.rename(new RenameHabitCommand(habitId, request.name()));
     }
@@ -90,11 +90,11 @@ public class HabitController {
     @PostMapping("/{habitId}/archive")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @Operation(
-            summary = "Archiver une habitude",
-            description = "Idempotent : archiver une habitude déjà archivée garde la première date d'archivage")
-    @ApiResponse(responseCode = "204", description = "Habitude archivée")
-    @ApiResponse(responseCode = "400", description = "Identifiant invalide")
-    @ApiResponse(responseCode = "404", description = "Habitude inconnue")
+            summary = "Archive a habit",
+            description = "Idempotent: archiving an already archived habit keeps the first archive date")
+    @ApiResponse(responseCode = "204", description = "Habit archived")
+    @ApiResponse(responseCode = "400", description = "Invalid ID")
+    @ApiResponse(responseCode = "404", description = "Habit not found")
     public void archive(@PathVariable UUID habitId) {
         archiveHabit.archive(habitId);
     }
@@ -102,11 +102,11 @@ public class HabitController {
     @DeleteMapping("/{habitId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @Operation(
-            summary = "Supprimer définitivement une habitude",
-            description = "Irréversible : supprime aussi tout son historique. Pour la masquer en gardant les données, l'archiver.")
-    @ApiResponse(responseCode = "204", description = "Habitude supprimée")
-    @ApiResponse(responseCode = "400", description = "Identifiant invalide")
-    @ApiResponse(responseCode = "404", description = "Habitude inconnue")
+            summary = "Permanently delete a habit",
+            description = "Irreversible: also deletes its whole history. To hide it while keeping the data, archive it.")
+    @ApiResponse(responseCode = "204", description = "Habit deleted")
+    @ApiResponse(responseCode = "400", description = "Invalid ID")
+    @ApiResponse(responseCode = "404", description = "Habit not found")
     public void delete(@PathVariable UUID habitId) {
         deleteHabit.delete(habitId);
     }

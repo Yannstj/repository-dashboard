@@ -10,10 +10,10 @@ public interface ReadingListUseCase {
 
     List<ReadingListItem> list();
 
-    // Ajoutée en fin de liste
+    // Added at the end of the list
     UUID create(ReadingList list, String emoji, String text);
 
-    // La liste d'une ligne ne change pas : on la supprime et on en crée une autre
+    // A row's list does not change: delete it and create another
     void update(UUID id, String emoji, String text);
 
     void delete(UUID id);

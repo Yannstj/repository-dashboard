@@ -8,15 +8,15 @@ import com.coloredsekai.dashboard.domain.MasterTodo;
 
 public interface MasterTodoRepository {
 
-    // Crée la tâche si son id est inconnu, la met à jour sinon (upsert)
+    // Creates the task if its id is unknown, updates it otherwise (upsert)
     void save(MasterTodo todo);
 
     Optional<MasterTodo> findById(UUID id);
 
-    // Triées par position croissante
+    // Sorted by ascending position
     List<MasterTodo> findAll();
 
-    // Position qui place une nouvelle tâche en fin de liste
+    // Position that places a new task at the end of the list
     int nextPosition();
 
     void delete(UUID id);

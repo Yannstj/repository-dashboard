@@ -8,12 +8,12 @@ import com.coloredsekai.dashboard.domain.Goal;
 
 public interface GoalRepository {
 
-    // Crée l'objectif si son id est inconnu, le met à jour sinon (upsert)
+    // Creates the goal if its id is unknown, updates it otherwise (upsert)
     void save(Goal goal);
 
     Optional<Goal> findById(UUID id);
 
-    // Triés par position
+    // Sorted by position
     List<Goal> findAll();
 
     int nextPosition();

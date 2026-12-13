@@ -12,7 +12,7 @@ public interface VisionBoardImageRepository {
 
     Optional<VisionBoardImage> findById(UUID id);
 
-    // Triées par position
+    // Sorted by position
     List<VisionBoardImage> findAll();
 
     int nextPosition();

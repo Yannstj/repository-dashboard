@@ -3,7 +3,7 @@ package com.coloredsekai.dashboard.domain;
 import java.util.Objects;
 import java.util.UUID;
 
-// Une recette : le titre peut rester vide le temps d'écrire ; les ingrédients sont un texte à raison d'un par ligne
+// A recipe: the title may stay empty while writing; ingredients are a text with one per line
 public record Recipe(
         UUID id,
         String title,

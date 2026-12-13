@@ -8,7 +8,7 @@ public enum MealType {
     DINNER,
     SNACK;
 
-    // Forme utilisée par l'API et la base : "breakfast", "lunch", "dinner", "snack"
+    // Form used by the API and the database: "breakfast", "lunch", "dinner", "snack"
     public String value() {
         return name().toLowerCase(Locale.ROOT);
     }

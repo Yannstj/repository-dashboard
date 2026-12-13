@@ -48,7 +48,7 @@ class JdbcPlannerTaskRepository implements PlannerTaskRepository {
                 .optional();
     }
 
-    // L'ordre alphabétique des jours n'est pas celui de la semaine : on trie sur l'ordre de l'énumération
+    // Alphabetical order of days is not the week order: sort on the enum order
     @Override
     public List<PlannerTask> findByWeek(LocalDate weekStart) {
         return jdbc.sql("""

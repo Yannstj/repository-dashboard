@@ -4,7 +4,7 @@ import java.time.Instant;
 import java.util.Objects;
 import java.util.UUID;
 
-// Une page du journal : le titre peut rester vide le temps d'écrire, le texte est libre
+// A journal page: the title may stay empty while writing, the text is free
 public record JournalEntry(UUID id, String title, String content, Instant createdAt, Instant updatedAt) {
 
     public static final int MAX_TITLE_LENGTH = 200;

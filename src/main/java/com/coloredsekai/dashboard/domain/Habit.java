@@ -25,7 +25,7 @@ public final class Habit {
         return new Habit(HabitId.generate(), name, position, category, null);
     }
 
-    // Reconstruit une habitude déjà existante (lue en base) : garde son id, contrairement à create
+    // Rebuilds an existing habit (read from the database): keeps its id, unlike create
     public static Habit restore(HabitId id, HabitName name, int position, HabitCategory category, Instant archivedAt) {
         return new Habit(id, name, position, category, archivedAt);
     }
@@ -34,7 +34,7 @@ public final class Habit {
         this.name = Objects.requireNonNull(newName, "Habit name must not be null");
     }
 
-    // Idempotent : une habitude déjà archivée garde sa date d'origine
+    // Idempotent: an already archived habit keeps its original date
     public void archive(Instant at) {
         Objects.requireNonNull(at, "Archive date must not be null");
         if (archivedAt == null) {

@@ -5,12 +5,12 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
 public record CreateHabitRequest(
-        @Schema(description = "Nom de l'habitude (1 à 50 caractères)", example = "Sport")
+        @Schema(description = "Habit name (1 to 50 characters)", example = "Sport")
         @NotNull String name,
 
-        @Schema(description = "Place de l'habitude dans la grille", example = "1")
+        @Schema(description = "Habit position in the grid", example = "1")
         @NotNull @Positive Integer position,
 
-        @Schema(description = "Catégorie : tracker, morning, afternoon, evening, self_care ou supplement", example = "tracker")
+        @Schema(description = "Category: tracker, morning, afternoon, evening, self_care or supplement", example = "tracker")
         @NotNull String category) {
 }

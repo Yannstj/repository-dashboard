@@ -7,10 +7,10 @@ import com.coloredsekai.dashboard.domain.Recipe;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 public record RecipeSummaryResponse(
-        @Schema(description = "Identifiant de la recette") UUID id,
-        @Schema(description = "Titre (vide si pas encore écrit)") String title,
-        @Schema(description = "breakfast, lunch, dinner ou snack") String mealType,
-        @Schema(description = "Adresse de l'image (vide si aucune)") String imageUrl) {
+        @Schema(description = "Recipe ID") UUID id,
+        @Schema(description = "Title (empty if not written yet)") String title,
+        @Schema(description = "breakfast, lunch, dinner or snack") String mealType,
+        @Schema(description = "Image URL (empty if none)") String imageUrl) {
 
     static RecipeSummaryResponse from(Recipe recipe) {
         return new RecipeSummaryResponse(

@@ -7,8 +7,8 @@ import com.coloredsekai.dashboard.domain.VisionBoardImage;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 public record VisionBoardImageResponse(
-        @Schema(description = "Identifiant de l'image") UUID id,
-        @Schema(description = "Adresse de l'image") String imageUrl) {
+        @Schema(description = "Image ID") UUID id,
+        @Schema(description = "Image URL") String imageUrl) {
 
     static VisionBoardImageResponse from(VisionBoardImage image) {
         return new VisionBoardImageResponse(image.id(), image.imageUrl());

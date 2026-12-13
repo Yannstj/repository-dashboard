@@ -12,7 +12,7 @@ import com.coloredsekai.dashboard.application.exception.ResourceNotFoundExceptio
 @RestControllerAdvice
 class ApiExceptionHandler {
 
-    // Une règle du domaine refusée (ex. nom vide) devient une erreur 400 côté client
+    // A rejected domain rule (e.g. empty name) becomes a 400 error on the client side
     @ExceptionHandler(IllegalArgumentException.class)
     ProblemDetail handleDomainRuleViolation(IllegalArgumentException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());

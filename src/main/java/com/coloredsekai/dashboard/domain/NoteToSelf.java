@@ -2,7 +2,7 @@ package com.coloredsekai.dashboard.domain;
 
 import java.util.Objects;
 
-// La note personnelle unique (« your why ») : texte libre, jamais null
+// The single personal note ("your why"): free text, never null
 public record NoteToSelf(String content) {
 
     public static final int MAX_CONTENT_LENGTH = 10_000;

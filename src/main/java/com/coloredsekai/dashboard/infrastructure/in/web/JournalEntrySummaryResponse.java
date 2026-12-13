@@ -7,12 +7,12 @@ import com.coloredsekai.dashboard.domain.JournalEntry;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 
-// La liste n'embarque pas le texte : on ne le charge qu'à l'ouverture d'une page
+// The list does not carry the text: it is only loaded when a page is opened
 public record JournalEntrySummaryResponse(
-        @Schema(description = "Identifiant de la page") UUID id,
-        @Schema(description = "Titre (vide si pas encore renseigné)") String title,
-        @Schema(description = "Date de création") Instant createdAt,
-        @Schema(description = "Date de dernière modification") Instant updatedAt) {
+        @Schema(description = "Page ID") UUID id,
+        @Schema(description = "Title (empty if not filled in yet)") String title,
+        @Schema(description = "Creation date") Instant createdAt,
+        @Schema(description = "Last modification date") Instant updatedAt) {
 
     static JournalEntrySummaryResponse from(JournalEntry entry) {
         return new JournalEntrySummaryResponse(entry.id(), entry.title(), entry.createdAt(), entry.updatedAt());

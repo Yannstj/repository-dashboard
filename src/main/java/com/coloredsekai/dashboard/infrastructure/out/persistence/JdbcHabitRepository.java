@@ -49,7 +49,7 @@ class JdbcHabitRepository implements HabitRepository {
                     .param("archivedAt", toOffsetDateTime(habit.archivedAt().orElse(null)), Types.TIMESTAMP_WITH_TIMEZONE)
                     .update();
         } catch (DuplicateKeyException e) {
-            // Filet de sécurité : deux créations simultanées peuvent passer la vérification du service
+            // Safety net: two simultaneous creations can both pass the service check
             throw new PositionAlreadyTakenException(habit.position());
         }
     }
@@ -104,7 +104,7 @@ class JdbcHabitRepository implements HabitRepository {
                 archivedAt == null ? null : archivedAt.toInstant());
     }
 
-    // Le driver JDBC lit et écrit un TIMESTAMPTZ via OffsetDateTime, pas via Instant
+    // The JDBC driver reads and writes a TIMESTAMPTZ via OffsetDateTime, not Instant
     private static OffsetDateTime toOffsetDateTime(Instant instant) {
         return instant == null ? null : instant.atOffset(ZoneOffset.UTC);
     }

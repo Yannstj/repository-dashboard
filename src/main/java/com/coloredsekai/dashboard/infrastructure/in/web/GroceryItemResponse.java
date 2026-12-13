@@ -7,10 +7,10 @@ import com.coloredsekai.dashboard.domain.GroceryItem;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 public record GroceryItemResponse(
-        @Schema(description = "Identifiant de l'article") UUID id,
-        @Schema(description = "Catégorie du rayon") String category,
-        @Schema(description = "Libellé de l'article (vide si pas encore écrit)") String label,
-        @Schema(description = "Article coché") boolean done) {
+        @Schema(description = "Item ID") UUID id,
+        @Schema(description = "Aisle category") String category,
+        @Schema(description = "Item label (empty if not written yet)") String label,
+        @Schema(description = "Item checked") boolean done) {
 
     static GroceryItemResponse from(GroceryItem item) {
         return new GroceryItemResponse(item.id(), item.category().value(), item.label(), item.done());

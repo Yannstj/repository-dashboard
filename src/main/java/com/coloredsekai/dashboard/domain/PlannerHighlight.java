@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.util.Objects;
 import java.util.UUID;
 
-// Un temps fort du jour : un emoji et une phrase, affichés en carte au-dessus des tâches
+// A highlight of the day: an emoji and a sentence, displayed as a card above the tasks
 public record PlannerHighlight(
         UUID id, LocalDate weekStart, PlannerDay day, String emoji, String text, int position) {
 

@@ -35,17 +35,17 @@ public class MediaController {
     }
 
     @GetMapping
-    @Operation(summary = "Lister les séries et films", description = "Tous statuts confondus, triés par position")
-    @ApiResponse(responseCode = "200", description = "Séries et films avec leur fiche")
+    @Operation(summary = "List shows and movies", description = "All statuses, sorted by position")
+    @ApiResponse(responseCode = "200", description = "Shows and movies with their sheet")
     public List<MediaResponse> list() {
         return media.list().stream().map(MediaResponse::from).toList();
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @Operation(summary = "Ajouter une série ou un film en fin de liste")
-    @ApiResponse(responseCode = "201", description = "Titre créé")
-    @ApiResponse(responseCode = "400", description = "Type, titre, affiche, genre, note, statut ou critique invalide")
+    @Operation(summary = "Add a show or movie to the end of the list")
+    @ApiResponse(responseCode = "201", description = "Title created")
+    @ApiResponse(responseCode = "400", description = "Invalid type, title, poster, genre, rating, status or review")
     public CreatedResponse create(@Valid @RequestBody CreateMediaRequest request) {
         return new CreatedResponse(media.create(
                 MediaKind.fromValue(request.kind()),
@@ -60,10 +60,10 @@ public class MediaController {
 
     @PutMapping("/{mediaId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Modifier une série ou un film", description = "Remplace tous ses champs sauf son type")
-    @ApiResponse(responseCode = "204", description = "Titre modifié")
-    @ApiResponse(responseCode = "400", description = "Identifiant, titre, affiche, genre, note, statut ou critique invalide")
-    @ApiResponse(responseCode = "404", description = "Titre inconnu")
+    @Operation(summary = "Update a show or movie", description = "Replaces all its fields except its type")
+    @ApiResponse(responseCode = "204", description = "Title updated")
+    @ApiResponse(responseCode = "400", description = "Invalid ID, title, poster, genre, rating, status or review")
+    @ApiResponse(responseCode = "404", description = "Title not found")
     public void update(@PathVariable UUID mediaId, @Valid @RequestBody MediaRequest request) {
         media.update(
                 mediaId,
@@ -78,10 +78,10 @@ public class MediaController {
 
     @DeleteMapping("/{mediaId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Supprimer une série ou un film")
-    @ApiResponse(responseCode = "204", description = "Titre supprimé")
-    @ApiResponse(responseCode = "400", description = "Identifiant invalide")
-    @ApiResponse(responseCode = "404", description = "Titre inconnu")
+    @Operation(summary = "Delete a show or movie")
+    @ApiResponse(responseCode = "204", description = "Title deleted")
+    @ApiResponse(responseCode = "400", description = "Invalid ID")
+    @ApiResponse(responseCode = "404", description = "Title not found")
     public void delete(@PathVariable UUID mediaId) {
         media.delete(mediaId);
     }

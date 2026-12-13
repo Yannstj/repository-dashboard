@@ -34,37 +34,37 @@ public class MealPlanController {
     }
 
     @GetMapping
-    @Operation(summary = "Lister les idées de repas", description = "Tous types confondus, triées par position")
-    @ApiResponse(responseCode = "200", description = "Idées de repas")
+    @Operation(summary = "List meal ideas", description = "All types, sorted by position")
+    @ApiResponse(responseCode = "200", description = "Meal ideas")
     public List<MealIdeaResponse> list() {
         return mealPlan.list().stream().map(MealIdeaResponse::from).toList();
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @Operation(summary = "Ajouter une idée de repas en fin de liste")
-    @ApiResponse(responseCode = "201", description = "Idée créée")
-    @ApiResponse(responseCode = "400", description = "Type ou nom invalide")
+    @Operation(summary = "Add a meal idea to the end of the list")
+    @ApiResponse(responseCode = "201", description = "Idea created")
+    @ApiResponse(responseCode = "400", description = "Invalid type or name")
     public CreatedResponse create(@Valid @RequestBody CreateMealIdeaRequest request) {
         return new CreatedResponse(mealPlan.create(MealType.fromValue(request.mealType()), request.name()));
     }
 
     @PutMapping("/{mealIdeaId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Renommer une idée de repas")
-    @ApiResponse(responseCode = "204", description = "Idée modifiée")
-    @ApiResponse(responseCode = "400", description = "Identifiant ou nom invalide")
-    @ApiResponse(responseCode = "404", description = "Idée inconnue")
+    @Operation(summary = "Rename a meal idea")
+    @ApiResponse(responseCode = "204", description = "Idea updated")
+    @ApiResponse(responseCode = "400", description = "Invalid ID or name")
+    @ApiResponse(responseCode = "404", description = "Idea not found")
     public void update(@PathVariable UUID mealIdeaId, @Valid @RequestBody MealIdeaRequest request) {
         mealPlan.update(mealIdeaId, request.name());
     }
 
     @DeleteMapping("/{mealIdeaId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Supprimer une idée de repas")
-    @ApiResponse(responseCode = "204", description = "Idée supprimée")
-    @ApiResponse(responseCode = "400", description = "Identifiant invalide")
-    @ApiResponse(responseCode = "404", description = "Idée inconnue")
+    @Operation(summary = "Delete a meal idea")
+    @ApiResponse(responseCode = "204", description = "Idea deleted")
+    @ApiResponse(responseCode = "400", description = "Invalid ID")
+    @ApiResponse(responseCode = "404", description = "Idea not found")
     public void delete(@PathVariable UUID mealIdeaId) {
         mealPlan.delete(mealIdeaId);
     }

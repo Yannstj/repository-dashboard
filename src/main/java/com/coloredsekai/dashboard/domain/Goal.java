@@ -3,7 +3,7 @@ package com.coloredsekai.dashboard.domain;
 import java.util.Objects;
 import java.util.UUID;
 
-// Un objectif court ou long terme, affiché comme une carte (image, emoji, titre, statut)
+// A short or long term goal, displayed as a card (image, emoji, title, status)
 public record Goal(
         UUID id, GoalHorizon horizon, String emoji, String title, String imageUrl, GoalStatus status, int position) {
 

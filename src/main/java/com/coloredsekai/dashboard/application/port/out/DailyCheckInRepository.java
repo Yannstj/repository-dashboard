@@ -9,6 +9,6 @@ public interface DailyCheckInRepository {
 
     Optional<DailyCheckIn> findByDate(LocalDate date);
 
-    // Crée le check-in de ce jour s'il n'existe pas, le remplace sinon (upsert)
+    // Creates this day's check-in if it does not exist, replaces it otherwise (upsert)
     void save(DailyCheckIn checkIn);
 }

@@ -10,7 +10,7 @@ public enum GoalStatus {
     ON_HOLD,
     ACCOMPLISHED;
 
-    // Forme utilisée par l'API et la base : "not_started", "getting_started"...
+    // Form used by the API and the database: "not_started", "getting_started"...
     public String value() {
         return name().toLowerCase(Locale.ROOT);
     }

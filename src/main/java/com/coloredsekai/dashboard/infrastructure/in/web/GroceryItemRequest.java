@@ -4,9 +4,9 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
 
 public record GroceryItemRequest(
-        @Schema(description = "Libellé de l'article (200 caractères max, peut être vide)", example = "Tomates")
+        @Schema(description = "Item label (200 characters max, may be empty)", example = "Tomates")
         @NotNull String label,
 
-        @Schema(description = "Article coché (déjà acheté)", example = "false")
+        @Schema(description = "Item checked (already bought)", example = "false")
         @NotNull Boolean done) {
 }

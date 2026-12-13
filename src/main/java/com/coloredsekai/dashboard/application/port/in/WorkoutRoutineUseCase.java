@@ -7,7 +7,7 @@ import com.coloredsekai.dashboard.domain.WorkoutDay;
 
 public interface WorkoutRoutineUseCase {
 
-    // Toujours les sept jours, du lundi au dimanche ; un jour jamais rempli est vide
+    // Always the seven days, Monday to Sunday; a day never filled in is empty
     List<WorkoutDay> get();
 
     void save(WeekDay day, String emoji, String text);

@@ -3,7 +3,7 @@ package com.coloredsekai.dashboard.domain;
 import java.util.Objects;
 import java.util.UUID;
 
-// Une idée de repas du plan : le nom peut être vide, on crée la ligne d'abord, on écrit ensuite
+// A meal idea of the plan: the name may be empty, the row is created first, then written
 public record MealIdea(UUID id, MealType type, String name, int position) {
 
     public static final int MAX_NAME_LENGTH = 200;

@@ -6,24 +6,24 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
 
 public record MediaRequest(
-        @Schema(description = "Titre (1 à 200 caractères)", example = "Ted Lasso")
+        @Schema(description = "Title (1 to 200 characters)", example = "Ted Lasso")
         @NotNull String title,
 
-        @Schema(description = "Adresse http(s) de l'affiche, vide par défaut", example = "https://exemple.fr/affiche.jpg")
+        @Schema(description = "http(s) poster URL, empty by default", example = "https://exemple.fr/affiche.jpg")
         String posterUrl,
 
-        @Schema(description = "Genre (50 caractères max), vide par défaut", example = "Comedy")
+        @Schema(description = "Genre (50 characters max), empty by default", example = "Comedy")
         String genre,
 
-        @Schema(description = "Note en demi-étoiles de 0 (pas de note) à 10, 0 par défaut", example = "8")
+        @Schema(description = "Rating in half stars from 0 (no rating) to 10, 0 by default", example = "8")
         Integer rating,
 
-        @Schema(description = "watchlist (défaut), up_next, watching ou watched", example = "watched")
+        @Schema(description = "watchlist (default), up_next, watching or watched", example = "watched")
         String status,
 
-        @Schema(description = "Jour où le titre a été vu, absent sinon", example = "2026-12-12")
+        @Schema(description = "Day the title was watched, absent otherwise", example = "2026-12-12")
         LocalDate watchedOn,
 
-        @Schema(description = "Critique (5 000 caractères max), vide par défaut")
+        @Schema(description = "Review (5000 characters max), empty by default")
         String review) {
 }

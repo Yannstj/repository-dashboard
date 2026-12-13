@@ -8,13 +8,13 @@ import com.coloredsekai.dashboard.domain.HabitEntry;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 public record HabitEntryResponse(
-        @Schema(description = "Identifiant de l'habitude")
+        @Schema(description = "Habit ID")
         UUID habitId,
 
-        @Schema(description = "Jour concerné", example = "2026-12-08")
+        @Schema(description = "Day", example = "2026-12-08")
         LocalDate date,
 
-        @Schema(description = "true = habitude faite ce jour-là")
+        @Schema(description = "true = habit done that day")
         boolean done) {
 
     static HabitEntryResponse from(HabitEntry entry) {

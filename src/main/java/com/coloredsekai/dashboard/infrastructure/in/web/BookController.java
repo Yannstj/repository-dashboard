@@ -33,17 +33,17 @@ public class BookController {
     }
 
     @GetMapping
-    @Operation(summary = "Lister les livres", description = "Lus ou non, triés par position")
-    @ApiResponse(responseCode = "200", description = "Livres avec leur fiche de lecture")
+    @Operation(summary = "List books", description = "Read or not, sorted by position")
+    @ApiResponse(responseCode = "200", description = "Books with their reading sheet")
     public List<BookResponse> list() {
         return books.list().stream().map(BookResponse::from).toList();
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @Operation(summary = "Ajouter un livre en fin de liste")
-    @ApiResponse(responseCode = "201", description = "Livre créé")
-    @ApiResponse(responseCode = "400", description = "Titre, auteur, couverture, genre, note ou avis invalide")
+    @Operation(summary = "Add a book to the end of the list")
+    @ApiResponse(responseCode = "201", description = "Book created")
+    @ApiResponse(responseCode = "400", description = "Invalid title, author, cover, genre, rating or review")
     public CreatedResponse create(@Valid @RequestBody BookRequest request) {
         return new CreatedResponse(books.create(
                 request.title(),
@@ -57,10 +57,10 @@ public class BookController {
 
     @PutMapping("/{bookId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Modifier un livre", description = "Remplace tous ses champs")
-    @ApiResponse(responseCode = "204", description = "Livre modifié")
-    @ApiResponse(responseCode = "400", description = "Identifiant, titre, auteur, couverture, genre, note ou avis invalide")
-    @ApiResponse(responseCode = "404", description = "Livre inconnu")
+    @Operation(summary = "Update a book", description = "Replaces all its fields")
+    @ApiResponse(responseCode = "204", description = "Book updated")
+    @ApiResponse(responseCode = "400", description = "Invalid ID, title, author, cover, genre, rating or review")
+    @ApiResponse(responseCode = "404", description = "Book not found")
     public void update(@PathVariable UUID bookId, @Valid @RequestBody BookRequest request) {
         books.update(
                 bookId,
@@ -75,10 +75,10 @@ public class BookController {
 
     @DeleteMapping("/{bookId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Supprimer un livre")
-    @ApiResponse(responseCode = "204", description = "Livre supprimé")
-    @ApiResponse(responseCode = "400", description = "Identifiant invalide")
-    @ApiResponse(responseCode = "404", description = "Livre inconnu")
+    @Operation(summary = "Delete a book")
+    @ApiResponse(responseCode = "204", description = "Book deleted")
+    @ApiResponse(responseCode = "400", description = "Invalid ID")
+    @ApiResponse(responseCode = "404", description = "Book not found")
     public void delete(@PathVariable UUID bookId) {
         books.delete(bookId);
     }

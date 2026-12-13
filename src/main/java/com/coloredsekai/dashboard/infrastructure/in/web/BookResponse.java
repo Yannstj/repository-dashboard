@@ -8,14 +8,14 @@ import com.coloredsekai.dashboard.domain.Book;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 public record BookResponse(
-        @Schema(description = "Identifiant du livre") UUID id,
-        @Schema(description = "Titre") String title,
-        @Schema(description = "Auteur (vide si inconnu)") String author,
-        @Schema(description = "Adresse de la couverture (vide si aucune)") String coverUrl,
-        @Schema(description = "Genre (vide si aucun)") String genre,
-        @Schema(description = "Note de 0 (pas de note) à 5") int rating,
-        @Schema(description = "Jour de fin de lecture, null tant que le livre n'est pas lu") LocalDate finishedOn,
-        @Schema(description = "Avis (vide si aucun)") String review) {
+        @Schema(description = "Book ID") UUID id,
+        @Schema(description = "Title") String title,
+        @Schema(description = "Author (empty if unknown)") String author,
+        @Schema(description = "Cover URL (empty if none)") String coverUrl,
+        @Schema(description = "Genre (empty if none)") String genre,
+        @Schema(description = "Rating from 0 (no rating) to 5") int rating,
+        @Schema(description = "Reading end day, null until the book is read") LocalDate finishedOn,
+        @Schema(description = "Review (empty if none)") String review) {
 
     static BookResponse from(Book book) {
         return new BookResponse(

@@ -8,12 +8,12 @@ import com.coloredsekai.dashboard.domain.MealIdea;
 
 public interface MealIdeaRepository {
 
-    // Crée l'idée si son id est inconnu, la met à jour sinon (upsert)
+    // Creates the idea if its id is unknown, updates it otherwise (upsert)
     void save(MealIdea mealIdea);
 
     Optional<MealIdea> findById(UUID id);
 
-    // Triées par position
+    // Sorted by position
     List<MealIdea> findAll();
 
     int nextPosition();

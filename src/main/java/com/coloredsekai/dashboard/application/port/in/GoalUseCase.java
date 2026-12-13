@@ -11,7 +11,7 @@ public interface GoalUseCase {
 
     List<Goal> list();
 
-    // Ajouté en fin de liste
+    // Added at the end of the list
     UUID create(GoalHorizon horizon, String emoji, String title, String imageUrl, GoalStatus status);
 
     void update(UUID id, GoalHorizon horizon, String emoji, String title, String imageUrl, GoalStatus status);

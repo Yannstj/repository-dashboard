@@ -8,8 +8,8 @@ import org.testcontainers.postgresql.PostgreSQLContainer;
 @TestConfiguration(proxyBeanMethods = false)
 class PostgresTestConfig {
 
-    // @ServiceConnection branche la datasource sur ce conteneur : aucune URL à configurer.
-    // Tous les tests partagent le même contexte Spring, donc le même conteneur
+    // @ServiceConnection wires the datasource to this container: no URL to configure.
+    // All tests share the same Spring context, hence the same container
     @Bean
     @ServiceConnection
     PostgreSQLContainer postgres() {

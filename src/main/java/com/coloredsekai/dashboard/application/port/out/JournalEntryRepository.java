@@ -8,12 +8,12 @@ import com.coloredsekai.dashboard.domain.JournalEntry;
 
 public interface JournalEntryRepository {
 
-    // Crée la page si son id est inconnu, la met à jour sinon (upsert)
+    // Creates the page if its id is unknown, updates it otherwise (upsert)
     void save(JournalEntry entry);
 
     Optional<JournalEntry> findById(UUID id);
 
-    // Triées de la plus récente à la plus ancienne
+    // Sorted from newest to oldest
     List<JournalEntry> findAll();
 
     void delete(UUID id);

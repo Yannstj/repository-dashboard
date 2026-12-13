@@ -34,26 +34,26 @@ public class RecipeController {
     }
 
     @GetMapping
-    @Operation(summary = "Lister les recettes", description = "Sans les ingrédients ni les étapes, triées par position")
-    @ApiResponse(responseCode = "200", description = "Recettes")
+    @Operation(summary = "List recipes", description = "Without ingredients or steps, sorted by position")
+    @ApiResponse(responseCode = "200", description = "Recipes")
     public List<RecipeSummaryResponse> list() {
         return recipes.list().stream().map(RecipeSummaryResponse::from).toList();
     }
 
     @GetMapping("/{recipeId}")
-    @Operation(summary = "Lire une recette")
-    @ApiResponse(responseCode = "200", description = "Recette complète")
-    @ApiResponse(responseCode = "400", description = "Identifiant invalide")
-    @ApiResponse(responseCode = "404", description = "Recette inconnue")
+    @Operation(summary = "Read a recipe")
+    @ApiResponse(responseCode = "200", description = "Full recipe")
+    @ApiResponse(responseCode = "400", description = "Invalid ID")
+    @ApiResponse(responseCode = "404", description = "Recipe not found")
     public RecipeResponse get(@PathVariable UUID recipeId) {
         return RecipeResponse.from(recipes.get(recipeId));
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @Operation(summary = "Ajouter une recette en fin de liste")
-    @ApiResponse(responseCode = "201", description = "Recette créée")
-    @ApiResponse(responseCode = "400", description = "Titre, type, image, ingrédients ou étapes invalides")
+    @Operation(summary = "Add a recipe to the end of the list")
+    @ApiResponse(responseCode = "201", description = "Recipe created")
+    @ApiResponse(responseCode = "400", description = "Invalid title, type, image, ingredients or steps")
     public CreatedResponse create(@Valid @RequestBody RecipeRequest request) {
         return new CreatedResponse(recipes.create(
                 request.title(),
@@ -65,10 +65,10 @@ public class RecipeController {
 
     @PutMapping("/{recipeId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Modifier une recette", description = "Remplace tous ses champs")
-    @ApiResponse(responseCode = "204", description = "Recette modifiée")
-    @ApiResponse(responseCode = "400", description = "Identifiant, titre, type, image, ingrédients ou étapes invalides")
-    @ApiResponse(responseCode = "404", description = "Recette inconnue")
+    @Operation(summary = "Update a recipe", description = "Replaces all its fields")
+    @ApiResponse(responseCode = "204", description = "Recipe updated")
+    @ApiResponse(responseCode = "400", description = "Invalid ID, title, type, image, ingredients or steps")
+    @ApiResponse(responseCode = "404", description = "Recipe not found")
     public void update(@PathVariable UUID recipeId, @Valid @RequestBody RecipeRequest request) {
         recipes.update(
                 recipeId,
@@ -81,10 +81,10 @@ public class RecipeController {
 
     @DeleteMapping("/{recipeId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Supprimer une recette")
-    @ApiResponse(responseCode = "204", description = "Recette supprimée")
-    @ApiResponse(responseCode = "400", description = "Identifiant invalide")
-    @ApiResponse(responseCode = "404", description = "Recette inconnue")
+    @Operation(summary = "Delete a recipe")
+    @ApiResponse(responseCode = "204", description = "Recipe deleted")
+    @ApiResponse(responseCode = "400", description = "Invalid ID")
+    @ApiResponse(responseCode = "404", description = "Recipe not found")
     public void delete(@PathVariable UUID recipeId) {
         recipes.delete(recipeId);
     }

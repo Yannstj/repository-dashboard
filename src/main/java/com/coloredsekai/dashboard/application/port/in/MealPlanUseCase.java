@@ -10,10 +10,10 @@ public interface MealPlanUseCase {
 
     List<MealIdea> list();
 
-    // Ajoutée en fin de liste
+    // Added at the end of the list
     UUID create(MealType type, String name);
 
-    // Le type d'un repas ne change pas : on le supprime et on en crée un autre
+    // A meal's type does not change: delete it and create another
     void update(UUID id, String name);
 
     void delete(UUID id);

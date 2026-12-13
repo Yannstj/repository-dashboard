@@ -3,7 +3,7 @@ package com.coloredsekai.dashboard.domain;
 import java.time.LocalDate;
 import java.util.Objects;
 
-// Le check-in d'un jour : textes libres, jamais null (un champ vide est une chaîne vide)
+// A day's check-in: free texts, never null (an empty field is an empty string)
 public record DailyCheckIn(
         LocalDate date,
         String gratitude,

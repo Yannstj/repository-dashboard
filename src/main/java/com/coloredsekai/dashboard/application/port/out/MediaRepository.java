@@ -8,12 +8,12 @@ import com.coloredsekai.dashboard.domain.Media;
 
 public interface MediaRepository {
 
-    // Crée le titre si son id est inconnu, le met à jour sinon (upsert)
+    // Creates the title if its id is unknown, updates it otherwise (upsert)
     void save(Media media);
 
     Optional<Media> findById(UUID id);
 
-    // Triés par position
+    // Sorted by position
     List<Media> findAll();
 
     int nextPosition();
