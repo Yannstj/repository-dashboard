@@ -1,12 +1,12 @@
 @planner
-Feature: Temps forts du Planner
+Feature: Planner highlights
 
   Background:
     * call read('classpath:karate/common/config.feature')
     * url baseUrl
     * def weekStart = uniqueMonday()
 
-  Scenario: crée un temps fort puis le retrouve dans sa semaine
+  Scenario: creates a highlight then finds it in its week
     Given path 'planner', 'highlights'
     And request { weekStart: '#(weekStart)', day: 'monday', emoji: '🏋️', text: 'Aller à la salle' }
     When method post
@@ -19,7 +19,7 @@ Feature: Temps forts du Planner
     And match response.highlights == [{ id: '#(highlightId)', day: 'monday', emoji: '🏋️', text: 'Aller à la salle' }]
     And match response.tasks == []
 
-  Scenario: classe les temps forts par jour puis par ordre d'ajout
+  Scenario: orders highlights by day then by insertion order
     * def createHighlight = read('classpath:karate/common/create-planner-highlight.feature')
     * call createHighlight { weekStart: '#(weekStart)', highlightDay: 'thursday', highlightText: 'Jeudi' }
     * call createHighlight { weekStart: '#(weekStart)', highlightDay: 'monday', highlightText: 'Lundi 1' }
@@ -30,7 +30,7 @@ Feature: Temps forts du Planner
     Then status 200
     And match response.highlights[*].text == ['Lundi 1', 'Lundi 2', 'Jeudi']
 
-  Scenario: modifie l'emoji et le texte sans changer de jour
+  Scenario: updates the emoji and text without changing the day
     * def createdHighlight = call read('classpath:karate/common/create-planner-highlight.feature') { weekStart: '#(weekStart)', highlightDay: 'friday' }
 
     Given path 'planner', 'highlights', createdHighlight.highlightId
@@ -43,7 +43,7 @@ Feature: Temps forts du Planner
     Then status 200
     And match response.highlights == [{ id: '#(createdHighlight.highlightId)', day: 'friday', emoji: '🎬', text: 'Film en soirée' }]
 
-  Scenario: supprime un temps fort
+  Scenario: deletes a highlight
     * def createdHighlight = call read('classpath:karate/common/create-planner-highlight.feature') { weekStart: '#(weekStart)' }
 
     Given path 'planner', 'highlights', createdHighlight.highlightId
@@ -55,13 +55,13 @@ Feature: Temps forts du Planner
     Then status 200
     And match response.highlights == []
 
-  Scenario: accepte un texte vide
+  Scenario: accepts an empty text
     Given path 'planner', 'highlights'
     And request { weekStart: '#(weekStart)', day: 'monday', emoji: '✨', text: '' }
     When method post
     Then status 201
 
-  Scenario: refuse un emoji vide ou trop long
+  Scenario: rejects an empty or too long emoji
     Given path 'planner', 'highlights'
     And request { weekStart: '#(weekStart)', day: 'monday', emoji: '', text: 'Salle' }
     When method post
@@ -73,7 +73,7 @@ Feature: Temps forts du Planner
     When method post
     Then status 400
 
-  Scenario: refuse un texte de plus de 500 caractères
+  Scenario: rejects a text longer than 500 characters
     * def tooLongText = 'x'.repeat(501)
 
     Given path 'planner', 'highlights'
@@ -81,7 +81,7 @@ Feature: Temps forts du Planner
     When method post
     Then status 400
 
-  Scenario: refuse une semaine qui ne commence pas un lundi ou un jour inconnu
+  Scenario: rejects a week that does not start on a Monday or an unknown day
     * def notMonday = java.time.LocalDate.parse(weekStart).plusDays(2).toString()
 
     Given path 'planner', 'highlights'
@@ -94,7 +94,7 @@ Feature: Temps forts du Planner
     When method post
     Then status 400
 
-  Scenario: renvoie 404 pour un temps fort inconnu
+  Scenario: returns 404 for an unknown highlight
     Given path 'planner', 'highlights', unknownId
     And request { emoji: '✨', text: 'Fantôme' }
     When method put

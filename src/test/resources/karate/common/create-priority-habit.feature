@@ -1,5 +1,5 @@
 @ignore
-Feature: Création d'une habitude prioritaire, réutilisable par les autres scénarios
+Feature: Creates a priority habit, reusable by other scenarios
 
   Scenario:
     * def priorityEmoji = karate.get('priorityEmoji', '📖')

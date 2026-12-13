@@ -5,7 +5,7 @@ Feature: Journal
     * call read('classpath:karate/common/config.feature')
     * url baseUrl
 
-  Scenario: crée une page puis la relit avec son texte et ses dates
+  Scenario: creates a page then reads it back with its text and dates
     * def createdEntry = call read('classpath:karate/common/create-journal-entry.feature') { entryTitle: 'Dimanche', entryContent: 'Calme et lecture' }
 
     Given path 'journal-entries', createdEntry.entryId
@@ -14,7 +14,7 @@ Feature: Journal
     And match response == { id: '#(createdEntry.entryId)', title: 'Dimanche', content: 'Calme et lecture', createdAt: '#string', updatedAt: '#string' }
     And match response.updatedAt == response.createdAt
 
-  Scenario: liste les pages sans leur texte, la plus récente d'abord
+  Scenario: lists pages without their text, newest first
     * def olderEntry = call read('classpath:karate/common/create-journal-entry.feature') { entryTitle: 'Plus ancienne' }
     * def newerEntry = call read('classpath:karate/common/create-journal-entry.feature') { entryTitle: 'Plus récente' }
 
@@ -25,7 +25,7 @@ Feature: Journal
     And match ownEntries[*].title == ['Plus récente', 'Plus ancienne']
     And match each response == { id: '#string', title: '#string', createdAt: '#string', updatedAt: '#string' }
 
-  Scenario: accepte une page sans titre ni texte
+  Scenario: accepts a page with no title or text
     * def createdEntry = call read('classpath:karate/common/create-journal-entry.feature') { entryTitle: '', entryContent: '' }
 
     Given path 'journal-entries', createdEntry.entryId
@@ -33,7 +33,7 @@ Feature: Journal
     Then status 200
     And match response contains { title: '', content: '' }
 
-  Scenario: enregistre le titre et le texte sans changer la date de création
+  Scenario: saves the title and text without changing the creation date
     * def createdEntry = call read('classpath:karate/common/create-journal-entry.feature')
 
     Given path 'journal-entries', createdEntry.entryId
@@ -51,7 +51,7 @@ Feature: Journal
     Then status 200
     And match response contains { title: 'Titre modifié', content: 'Texte modifié', createdAt: '#(creationDate)' }
 
-  Scenario: supprime une page
+  Scenario: deletes a page
     * def createdEntry = call read('classpath:karate/common/create-journal-entry.feature')
 
     Given path 'journal-entries', createdEntry.entryId
@@ -67,7 +67,7 @@ Feature: Journal
     Then status 200
     And match response[*].id !contains createdEntry.entryId
 
-  Scenario: refuse un titre de plus de 200 caractères
+  Scenario: rejects a title longer than 200 characters
     * def tooLongTitle = 'x'.repeat(201)
 
     Given path 'journal-entries'
@@ -75,7 +75,7 @@ Feature: Journal
     When method post
     Then status 400
 
-  Scenario: refuse un texte de plus de 100 000 caractères
+  Scenario: rejects a text longer than 100,000 characters
     * def tooLongContent = 'x'.repeat(100001)
 
     Given path 'journal-entries'
@@ -83,7 +83,7 @@ Feature: Journal
     When method post
     Then status 400
 
-  Scenario: refuse une requête sans titre ou sans texte
+  Scenario: rejects a request without title or text
     Given path 'journal-entries'
     And request { content: 'Sans titre' }
     When method post
@@ -94,7 +94,7 @@ Feature: Journal
     When method post
     Then status 400
 
-  Scenario: renvoie 404 pour une page inconnue
+  Scenario: returns 404 for an unknown page
     Given path 'journal-entries', unknownId
     When method get
     Then status 404
@@ -108,7 +108,7 @@ Feature: Journal
     When method delete
     Then status 404
 
-  Scenario: renvoie 400 pour un identifiant mal formé
+  Scenario: returns 400 for a malformed id
     Given path 'journal-entries', 'pas-un-uuid'
     When method get
     Then status 400

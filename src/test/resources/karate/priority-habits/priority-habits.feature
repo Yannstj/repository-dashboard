@@ -1,11 +1,11 @@
 @priority-habits
-Feature: Habitudes prioritaires
+Feature: Priority habits
 
   Background:
     * call read('classpath:karate/common/config.feature')
     * url baseUrl
 
-  Scenario: crée une habitude prioritaire puis la retrouve dans la liste
+  Scenario: creates a priority habit then finds it in the list
     * def createdHabit = call read('classpath:karate/common/create-priority-habit.feature') { priorityEmoji: '🏃', priorityText: 'Courir 3 fois' }
 
     Given path 'priority-habits'
@@ -13,7 +13,7 @@ Feature: Habitudes prioritaires
     Then status 200
     And match response contains { id: '#(createdHabit.priorityId)', emoji: '🏃', text: 'Courir 3 fois' }
 
-  Scenario: ajoute les nouvelles habitudes en fin de liste
+  Scenario: appends new habits at the end of the list
     * def firstHabit = call read('classpath:karate/common/create-priority-habit.feature') { priorityText: 'Première' }
     * def secondHabit = call read('classpath:karate/common/create-priority-habit.feature') { priorityText: 'Seconde' }
 
@@ -23,7 +23,7 @@ Feature: Habitudes prioritaires
     * def ownHabits = karate.jsonPath(response, "$[?(@.id=='" + firstHabit.priorityId + "' || @.id=='" + secondHabit.priorityId + "')]")
     And match ownHabits[*].text == ['Première', 'Seconde']
 
-  Scenario: accepte un texte vide
+  Scenario: accepts an empty text
     * def createdHabit = call read('classpath:karate/common/create-priority-habit.feature') { priorityText: '' }
 
     Given path 'priority-habits'
@@ -31,7 +31,7 @@ Feature: Habitudes prioritaires
     Then status 200
     And match response contains { id: '#(createdHabit.priorityId)', emoji: '📖', text: '' }
 
-  Scenario: modifie l'emoji et le texte
+  Scenario: updates the emoji and text
     * def createdHabit = call read('classpath:karate/common/create-priority-habit.feature')
 
     Given path 'priority-habits', createdHabit.priorityId
@@ -44,7 +44,7 @@ Feature: Habitudes prioritaires
     Then status 200
     And match response contains { id: '#(createdHabit.priorityId)', emoji: '💻', text: 'Coder 2 heures' }
 
-  Scenario: supprime une habitude prioritaire
+  Scenario: deletes a priority habit
     * def createdHabit = call read('classpath:karate/common/create-priority-habit.feature')
 
     Given path 'priority-habits', createdHabit.priorityId
@@ -56,7 +56,7 @@ Feature: Habitudes prioritaires
     Then status 200
     And match response[*].id !contains createdHabit.priorityId
 
-  Scenario: refuse un emoji vide ou trop long
+  Scenario: rejects an empty or too long emoji
     Given path 'priority-habits'
     And request { emoji: '', text: 'Lire' }
     When method post
@@ -68,7 +68,7 @@ Feature: Habitudes prioritaires
     When method post
     Then status 400
 
-  Scenario: refuse un texte de plus de 200 caractères
+  Scenario: rejects a text longer than 200 characters
     * def tooLongText = 'x'.repeat(201)
 
     Given path 'priority-habits'
@@ -76,7 +76,7 @@ Feature: Habitudes prioritaires
     When method post
     Then status 400
 
-  Scenario: refuse une requête sans emoji ou sans texte
+  Scenario: rejects a request without emoji or text
     Given path 'priority-habits'
     And request { text: 'Lire' }
     When method post
@@ -87,7 +87,7 @@ Feature: Habitudes prioritaires
     When method post
     Then status 400
 
-  Scenario: renvoie 404 pour une habitude prioritaire inconnue
+  Scenario: returns 404 for an unknown priority habit
     Given path 'priority-habits', unknownId
     And request { emoji: '📖', text: 'Fantôme' }
     When method put
@@ -97,7 +97,7 @@ Feature: Habitudes prioritaires
     When method delete
     Then status 404
 
-  Scenario: renvoie 400 pour un identifiant mal formé
+  Scenario: returns 400 for a malformed id
     Given path 'priority-habits', 'pas-un-uuid'
     When method delete
     Then status 400

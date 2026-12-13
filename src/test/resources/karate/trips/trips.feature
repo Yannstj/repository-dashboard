@@ -1,11 +1,11 @@
 @trips
-Feature: Travel Plans - voyages
+Feature: Travel Plans - trips
 
   Background:
     * call read('classpath:karate/common/config.feature')
     * url baseUrl
 
-  Scenario: crée un voyage puis le retrouve dans la liste
+  Scenario: creates a trip then finds it in the list
     * def createdTrip = call read('classpath:karate/common/create-trip.feature') { tripTitle: 'Lisbonne', tripStartDate: '2027-03-12', tripEndDate: '2027-03-15', tripTag: 'family' }
 
     Given path 'trips'
@@ -13,7 +13,7 @@ Feature: Travel Plans - voyages
     Then status 200
     And match response contains { id: '#(createdTrip.tripId)', title: 'Lisbonne', imageUrl: 'https://exemple.fr/lisbonne.jpg', startDate: '2027-03-12', endDate: '2027-03-15', tag: 'family' }
 
-  Scenario: trie les voyages par date de début puis par titre
+  Scenario: sorts trips by start date then by title
     * def laterTrip = call read('classpath:karate/common/create-trip.feature') { tripTitle: 'Tri B', tripStartDate: '2031-06-01', tripEndDate: '2031-06-05' }
     * def sameDayTripB = call read('classpath:karate/common/create-trip.feature') { tripTitle: 'Tri Beta', tripStartDate: '2030-01-10', tripEndDate: '2030-01-12' }
     * def sameDayTripA = call read('classpath:karate/common/create-trip.feature') { tripTitle: 'Tri Alpha', tripStartDate: '2030-01-10', tripEndDate: '2030-01-12' }
@@ -24,7 +24,7 @@ Feature: Travel Plans - voyages
     * def ownTrips = karate.jsonPath(response, "$[?(@.id=='" + laterTrip.tripId + "' || @.id=='" + sameDayTripB.tripId + "' || @.id=='" + sameDayTripA.tripId + "')]")
     And match ownTrips[*].title == ['Tri Alpha', 'Tri Beta', 'Tri B']
 
-  Scenario: accepte un voyage d'un seul jour sans image
+  Scenario: accepts a one-day trip without image
     * def createdTrip = call read('classpath:karate/common/create-trip.feature') { tripTitle: 'Escapade', tripImageUrl: '', tripStartDate: '2027-05-01', tripEndDate: '2027-05-01', tripTag: 'work' }
 
     Given path 'trips'
@@ -32,7 +32,7 @@ Feature: Travel Plans - voyages
     Then status 200
     And match response contains { id: '#(createdTrip.tripId)', title: 'Escapade', imageUrl: '', startDate: '2027-05-01', endDate: '2027-05-01', tag: 'work' }
 
-  Scenario: crée un voyage sans image dans la requête
+  Scenario: creates a trip with no image in the request
     Given path 'trips'
     And request { title: 'Sans image', startDate: '2027-05-01', endDate: '2027-05-02', tag: 'work' }
     When method post
@@ -44,7 +44,7 @@ Feature: Travel Plans - voyages
     Then status 200
     And match response contains { id: '#(createdTripId)', title: 'Sans image', imageUrl: '', startDate: '2027-05-01', endDate: '2027-05-02', tag: 'work' }
 
-  Scenario: remplace tous les champs d'un voyage
+  Scenario: replaces all fields of a trip
     * def createdTrip = call read('classpath:karate/common/create-trip.feature')
 
     Given path 'trips', createdTrip.tripId
@@ -57,7 +57,7 @@ Feature: Travel Plans - voyages
     Then status 200
     And match response contains { id: '#(createdTrip.tripId)', title: 'Tokyo', imageUrl: 'https://exemple.fr/tokyo.jpg', startDate: '2027-10-01', endDate: '2027-10-14', tag: 'work' }
 
-  Scenario: supprime un voyage
+  Scenario: deletes a trip
     * def createdTrip = call read('classpath:karate/common/create-trip.feature')
 
     Given path 'trips', createdTrip.tripId
@@ -69,7 +69,7 @@ Feature: Travel Plans - voyages
     Then status 200
     And match response[*].id !contains createdTrip.tripId
 
-  Scenario: refuse un titre vide ou de plus de 100 caractères
+  Scenario: rejects an empty title or one longer than 100 characters
     * def tooLongTitle = 'x'.repeat(101)
 
     Given path 'trips'
@@ -82,7 +82,7 @@ Feature: Travel Plans - voyages
     When method post
     Then status 400
 
-  Scenario: refuse une date de fin avant la date de début
+  Scenario: rejects an end date before the start date
     Given path 'trips'
     And request { title: 'Incohérent', startDate: '2027-03-15', endDate: '2027-03-12', tag: 'family' }
     When method post
@@ -95,7 +95,7 @@ Feature: Travel Plans - voyages
     When method put
     Then status 400
 
-  Scenario: refuse des dates absentes ou mal formées
+  Scenario: rejects missing or malformed dates
     Given path 'trips'
     And request { title: 'Sans dates', tag: 'family' }
     When method post
@@ -111,14 +111,14 @@ Feature: Travel Plans - voyages
     When method post
     Then status 400
 
-  Scenario: refuse une image qui n'est pas en http(s)
+  Scenario: rejects an image that is not http(s)
     Given path 'trips'
     And request { title: 'Image', imageUrl: 'ftp://exemple.fr/a.jpg', startDate: '2027-03-12', endDate: '2027-03-15', tag: 'family' }
     When method post
     Then status 400
     And match response.detail == 'Image URL must start with http:// or https://'
 
-  Scenario: refuse un tag inconnu ou absent
+  Scenario: rejects an unknown or missing tag
     Given path 'trips'
     And request { title: 'Tag', startDate: '2027-03-12', endDate: '2027-03-15', tag: 'friends' }
     When method post
@@ -130,7 +130,7 @@ Feature: Travel Plans - voyages
     When method post
     Then status 400
 
-  Scenario: renvoie 404 pour un voyage inconnu
+  Scenario: returns 404 for an unknown trip
     Given path 'trips', unknownId
     And request { title: 'Fantôme', startDate: '2027-03-12', endDate: '2027-03-15', tag: 'family' }
     When method put
@@ -140,7 +140,7 @@ Feature: Travel Plans - voyages
     When method delete
     Then status 404
 
-  Scenario: renvoie 400 pour un identifiant mal formé
+  Scenario: returns 400 for a malformed id
     Given path 'trips', 'pas-un-uuid'
     When method delete
     Then status 400

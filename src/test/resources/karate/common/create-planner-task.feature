@@ -1,5 +1,5 @@
 @ignore
-Feature: Création d'une tâche du Planner, réutilisable par les autres scénarios
+Feature: Creates a Planner task, reusable by other scenarios
 
   Scenario:
     * def weekStart = karate.get('weekStart', uniqueMonday())

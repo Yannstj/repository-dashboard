@@ -1,11 +1,11 @@
 @books
-Feature: Livres
+Feature: Books
 
   Background:
     * call read('classpath:karate/common/config.feature')
     * url baseUrl
 
-  Scenario: crée un livre lu puis le retrouve dans la liste
+  Scenario: creates a read book then finds it in the list
     * def createdBook = call read('classpath:karate/common/create-book.feature') { bookFinishedOn: '2026-12-12' }
 
     Given path 'books'
@@ -13,7 +13,7 @@ Feature: Livres
     Then status 200
     And match response contains { id: '#(createdBook.bookId)', title: 'Things We Never Got Over', author: 'Lucy Score', coverUrl: 'https://exemple.fr/couverture.jpg', genre: 'Romance', rating: 4, finishedOn: '2026-12-12', review: 'Très bien' }
 
-  Scenario: crée un livre pas encore lu avec des valeurs vides par défaut
+  Scenario: creates an unread book with empty default values
     Given path 'books'
     And request { title: 'À lire' }
     When method post
@@ -25,7 +25,7 @@ Feature: Livres
     Then status 200
     And match response contains { id: '#(bookId)', title: 'À lire', author: '', coverUrl: '', genre: '', rating: 0, finishedOn: null, review: '' }
 
-  Scenario: ajoute les nouveaux livres en fin de liste
+  Scenario: appends new books at the end of the list
     * def firstBook = call read('classpath:karate/common/create-book.feature') { bookTitle: 'Premier' }
     * def secondBook = call read('classpath:karate/common/create-book.feature') { bookTitle: 'Second' }
 
@@ -35,7 +35,7 @@ Feature: Livres
     * def ownBooks = karate.jsonPath(response, "$[?(@.id=='" + firstBook.bookId + "' || @.id=='" + secondBook.bookId + "')]")
     And match ownBooks[*].title == ['Premier', 'Second']
 
-  Scenario: modifie tous les champs sans changer la place
+  Scenario: updates all fields without changing the position
     * def firstBook = call read('classpath:karate/common/create-book.feature') { bookTitle: 'Avant' }
     * def secondBook = call read('classpath:karate/common/create-book.feature') { bookTitle: 'Après' }
 
@@ -51,7 +51,7 @@ Feature: Livres
     And match ownBooks[0] == { id: '#(firstBook.bookId)', title: 'Modifié', author: 'Autre', coverUrl: '', genre: 'Thriller', rating: 5, finishedOn: '2026-03-01', review: 'Excellent' }
     And match ownBooks[1].id == secondBook.bookId
 
-  Scenario: supprime un livre
+  Scenario: deletes a book
     * def createdBook = call read('classpath:karate/common/create-book.feature')
 
     Given path 'books', createdBook.bookId
@@ -63,7 +63,7 @@ Feature: Livres
     Then status 200
     And match response[*].id !contains createdBook.bookId
 
-  Scenario Outline: accepte la note <rating>
+  Scenario Outline: accepts rating <rating>
     Given path 'books'
     And request { title: 'Livre', rating: <rating> }
     When method post
@@ -75,7 +75,7 @@ Feature: Livres
       | 3      |
       | 5      |
 
-  Scenario Outline: refuse la note <rating>
+  Scenario Outline: rejects rating <rating>
     Given path 'books'
     And request { title: 'Livre', rating: <rating> }
     When method post
@@ -87,7 +87,7 @@ Feature: Livres
       | -1     |
       | 6      |
 
-  Scenario: refuse un titre vide ou de plus de 200 caractères
+  Scenario: rejects an empty title or one longer than 200 characters
     * def tooLongTitle = 'x'.repeat(201)
 
     Given path 'books'
@@ -100,7 +100,7 @@ Feature: Livres
     When method post
     Then status 400
 
-  Scenario: refuse un auteur, un genre ou un avis trop longs
+  Scenario: rejects a too long author, genre or review
     * def tooLongAuthor = 'x'.repeat(101)
     * def tooLongGenre = 'x'.repeat(51)
     * def tooLongReview = 'x'.repeat(5001)
@@ -123,14 +123,14 @@ Feature: Livres
     Then status 400
     And match response.detail == 'Review must not exceed 5000 characters'
 
-  Scenario: refuse une couverture qui n'est pas en http(s)
+  Scenario: rejects a cover that is not http(s)
     Given path 'books'
     And request { title: 'Livre', coverUrl: 'ftp://exemple.fr/a.jpg' }
     When method post
     Then status 400
     And match response.detail == 'Image URL must start with http:// or https://'
 
-  Scenario: refuse une requête sans titre ou une date mal formée
+  Scenario: rejects a request without title or with a malformed date
     Given path 'books'
     And request { author: 'Lucy Score' }
     When method post
@@ -141,7 +141,7 @@ Feature: Livres
     When method post
     Then status 400
 
-  Scenario: renvoie 404 pour un livre inconnu
+  Scenario: returns 404 for an unknown book
     Given path 'books', unknownId
     And request { title: 'Livre' }
     When method put
@@ -151,7 +151,7 @@ Feature: Livres
     When method delete
     Then status 404
 
-  Scenario: renvoie 400 pour un identifiant mal formé
+  Scenario: returns 400 for a malformed id
     Given path 'books', 'pas-un-uuid'
     When method delete
     Then status 400

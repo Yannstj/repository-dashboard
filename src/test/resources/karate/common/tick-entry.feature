@@ -1,5 +1,5 @@
 @ignore
-Feature: Coche un jour pour une habitude, réutilisable par les autres scénarios
+Feature: Ticks a day for a habit, reusable by other scenarios
 
   Scenario:
     Given url baseUrl

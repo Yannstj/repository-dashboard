@@ -5,7 +5,7 @@ Feature: Master To Do List
     * call read('classpath:karate/common/config.feature')
     * url baseUrl
 
-  Scenario: crée une tâche non cochée puis la retrouve dans la liste
+  Scenario: creates an unchecked task then finds it in the list
     * def createdTodo = call read('classpath:karate/common/create-master-todo.feature') { todoLabel: 'Appeler la banque' }
 
     Given path 'master-todos'
@@ -13,7 +13,7 @@ Feature: Master To Do List
     Then status 200
     And match response contains { id: '#(createdTodo.todoId)', label: 'Appeler la banque', done: false }
 
-  Scenario: ajoute les nouvelles tâches en fin de liste
+  Scenario: appends new tasks at the end of the list
     * def firstTodo = call read('classpath:karate/common/create-master-todo.feature') { todoLabel: 'Première' }
     * def secondTodo = call read('classpath:karate/common/create-master-todo.feature') { todoLabel: 'Seconde' }
 
@@ -23,7 +23,7 @@ Feature: Master To Do List
     * def ownTodos = karate.jsonPath(response, "$[?(@.id=='" + firstTodo.todoId + "' || @.id=='" + secondTodo.todoId + "')]")
     And match ownTodos[*].label == ['Première', 'Seconde']
 
-  Scenario: accepte une tâche au libellé vide
+  Scenario: accepts a task with an empty label
     * def createdTodo = call read('classpath:karate/common/create-master-todo.feature') { todoLabel: '' }
 
     Given path 'master-todos'
@@ -31,7 +31,7 @@ Feature: Master To Do List
     Then status 200
     And match response contains { id: '#(createdTodo.todoId)', label: '', done: false }
 
-  Scenario: modifie le libellé et coche la tâche
+  Scenario: updates the label and checks the task
     * def createdTodo = call read('classpath:karate/common/create-master-todo.feature')
 
     Given path 'master-todos', createdTodo.todoId
@@ -44,7 +44,7 @@ Feature: Master To Do List
     Then status 200
     And match response contains { id: '#(createdTodo.todoId)', label: 'Appeler le notaire', done: true }
 
-  Scenario: garde la place de la tâche après modification
+  Scenario: keeps the task position after an update
     * def firstTodo = call read('classpath:karate/common/create-master-todo.feature') { todoLabel: 'Première' }
     * def secondTodo = call read('classpath:karate/common/create-master-todo.feature') { todoLabel: 'Seconde' }
 
@@ -59,7 +59,7 @@ Feature: Master To Do List
     * def ownTodos = karate.jsonPath(response, "$[?(@.id=='" + firstTodo.todoId + "' || @.id=='" + secondTodo.todoId + "')]")
     And match ownTodos[*].label == ['Première modifiée', 'Seconde']
 
-  Scenario: supprime une tâche
+  Scenario: deletes a task
     * def createdTodo = call read('classpath:karate/common/create-master-todo.feature')
 
     Given path 'master-todos', createdTodo.todoId
@@ -71,7 +71,7 @@ Feature: Master To Do List
     Then status 200
     And match response[*].id !contains createdTodo.todoId
 
-  Scenario: refuse un libellé de plus de 200 caractères
+  Scenario: rejects a label longer than 200 characters
     * def tooLongLabel = 'x'.repeat(201)
 
     Given path 'master-todos'
@@ -79,7 +79,7 @@ Feature: Master To Do List
     When method post
     Then status 400
 
-  Scenario: refuse une requête sans libellé ou sans état coché
+  Scenario: rejects a request without label or checked state
     Given path 'master-todos'
     And request {}
     When method post
@@ -91,7 +91,7 @@ Feature: Master To Do List
     When method put
     Then status 400
 
-  Scenario: renvoie 404 pour une tâche inconnue
+  Scenario: returns 404 for an unknown task
     Given path 'master-todos', unknownId
     And request { label: 'Fantôme', done: false }
     When method put
@@ -101,7 +101,7 @@ Feature: Master To Do List
     When method delete
     Then status 404
 
-  Scenario: renvoie 400 pour un identifiant mal formé
+  Scenario: returns 400 for a malformed id
     Given path 'master-todos', 'pas-un-uuid'
     When method delete
     Then status 400

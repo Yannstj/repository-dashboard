@@ -1,5 +1,5 @@
 @ignore
-Feature: Création d'une habitude, réutilisable par les autres scénarios
+Feature: Creates a habit, reusable by other scenarios
 
   Scenario:
     * def habitName = karate.get('habitName', 'Habitude')

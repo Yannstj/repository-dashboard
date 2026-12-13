@@ -1,11 +1,11 @@
 @habits
-Feature: Création d'une habitude
+Feature: Habit creation
 
   Background:
     * call read('classpath:karate/common/config.feature')
     * url baseUrl
 
-  Scenario: crée une habitude et la retrouve dans la liste
+  Scenario: creates a habit and finds it in the list
     * def habitPosition = uniquePosition()
 
     Given path 'habits'
@@ -22,7 +22,7 @@ Feature: Création d'une habitude
     * def ownHabits = karate.jsonPath(response, "$[?(@.id=='" + habitId + "')]")
     And match ownHabits == [{ id: '#(habitId)', name: 'Sport', position: '#(habitPosition)', category: 'tracker' }]
 
-  Scenario: retire les espaces autour du nom
+  Scenario: trims the spaces around the name
     * def createdHabit = call read('classpath:karate/common/create-habit.feature') { habitName: '  Lire  ' }
 
     Given path 'habits'
@@ -32,14 +32,14 @@ Feature: Création d'une habitude
     * def ownHabits = karate.jsonPath(response, "$[?(@.id=='" + createdHabit.habitId + "')]")
     And match ownHabits[0].name == 'Lire'
 
-  Scenario: accepte un nom de 50 caractères
+  Scenario: accepts a 50-character name
     * def fiftyCharactersName = '12345678901234567890123456789012345678901234567890'
     Given path 'habits'
     And request { name: '#(fiftyCharactersName)', position: '#(uniquePosition())', category: 'tracker' }
     When method post
     Then status 201
 
-  Scenario: refuse un nom de 51 caractères
+  Scenario: rejects a 51-character name
     * def fiftyOneCharactersName = '123456789012345678901234567890123456789012345678901'
     Given path 'habits'
     And request { name: '#(fiftyOneCharactersName)', position: '#(uniquePosition())', category: 'tracker' }
@@ -47,33 +47,33 @@ Feature: Création d'une habitude
     Then status 400
     And match response.detail == 'Habit name must not exceed 50 characters'
 
-  Scenario: refuse un nom composé d'espaces
+  Scenario: rejects a name made of spaces
     Given path 'habits'
     And request { name: '   ', position: '#(uniquePosition())', category: 'tracker' }
     When method post
     Then status 400
     And match response.detail == 'Habit name must not be blank'
 
-  Scenario: refuse une requête sans nom
+  Scenario: rejects a request without a name
     Given path 'habits'
     And request { position: '#(uniquePosition())', category: 'tracker' }
     When method post
     Then status 400
 
-  Scenario: refuse une position qui n'est pas un nombre
+  Scenario: rejects a position that is not a number
     Given path 'habits'
     And request { name: 'Sport', position: 'abc', category: 'tracker' }
     When method post
     Then status 400
 
-  Scenario: refuse un corps de requête mal formé
+  Scenario: rejects a malformed request body
     Given path 'habits'
     And header Content-Type = 'application/json'
     And request '{ not json'
     When method post
     Then status 400
 
-  Scenario: refuse une position déjà prise par une habitude active
+  Scenario: rejects a position already taken by an active habit
     * def takenPosition = uniquePosition()
     * call read('classpath:karate/common/create-habit.feature') { habitPosition: '#(takenPosition)' }
 
@@ -83,7 +83,7 @@ Feature: Création d'une habitude
     Then status 409
     And match response.detail == 'Position already taken by an active habit: ' + takenPosition
 
-  Scenario: une habitude archivée libère sa position
+  Scenario: an archived habit frees its position
     * def releasedPosition = uniquePosition()
     * def archivedHabit = call read('classpath:karate/common/create-habit.feature') { habitPosition: '#(releasedPosition)' }
 
@@ -96,20 +96,20 @@ Feature: Création d'une habitude
     When method post
     Then status 201
 
-  Scenario: refuse une requête sans catégorie
+  Scenario: rejects a request without a category
     Given path 'habits'
     And request { name: 'Sport', position: '#(uniquePosition())' }
     When method post
     Then status 400
 
-  Scenario: refuse une catégorie inconnue
+  Scenario: rejects an unknown category
     Given path 'habits'
     And request { name: 'Sport', position: '#(uniquePosition())', category: 'weekly' }
     When method post
     Then status 400
     And match response.detail == 'Unknown habit category: weekly'
 
-  Scenario Outline: accepte la catégorie <category>
+  Scenario Outline: accepts category <category>
     Given path 'habits'
     And request { name: 'Sport', position: '#(uniquePosition())', category: '<category>' }
     When method post
@@ -124,7 +124,7 @@ Feature: Création d'une habitude
       | self_care  |
       | supplement |
 
-  Scenario: une même position peut exister dans deux catégories
+  Scenario: the same position can exist in two categories
     * def sharedPosition = uniquePosition()
     * call read('classpath:karate/common/create-habit.feature') { habitPosition: '#(sharedPosition)', habitCategory: 'morning' }
 
@@ -133,7 +133,7 @@ Feature: Création d'une habitude
     When method post
     Then status 201
 
-  Scenario Outline: refuse une position <position>
+  Scenario Outline: rejects position <position>
     Given path 'habits'
     And request { name: 'Sport', position: <position>, category: 'tracker' }
     When method post
@@ -144,7 +144,7 @@ Feature: Création d'une habitude
       | 0        |
       | -1       |
 
-  Scenario: refuse une requête sans position
+  Scenario: rejects a request without a position
     Given path 'habits'
     And request { name: 'Sport', category: 'tracker' }
     When method post

@@ -1,5 +1,5 @@
 @ignore
-Feature: Création d'une recette, réutilisable par les autres scénarios
+Feature: Creates a recipe, reusable by other scenarios
 
   Scenario:
     * def recipeTitle = karate.get('recipeTitle', 'Gnocchis au pesto')

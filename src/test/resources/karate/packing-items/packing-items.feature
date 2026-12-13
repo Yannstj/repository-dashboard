@@ -5,7 +5,7 @@ Feature: Packing list
     * call read('classpath:karate/common/config.feature')
     * url baseUrl
 
-  Scenario: crée un élément non coché puis le retrouve dans la liste
+  Scenario: creates an unchecked item then finds it in the list
     * def createdItem = call read('classpath:karate/common/create-packing-item.feature') { itemLabel: 'Chargeur', itemNotes: 'Prise type G' }
 
     Given path 'packing-items'
@@ -13,7 +13,7 @@ Feature: Packing list
     Then status 200
     And match response contains { id: '#(createdItem.itemId)', label: 'Chargeur', notes: 'Prise type G', done: false }
 
-  Scenario: ajoute les nouveaux éléments en fin de liste
+  Scenario: appends new items at the end of the list
     * def firstItem = call read('classpath:karate/common/create-packing-item.feature') { itemLabel: 'Premier' }
     * def secondItem = call read('classpath:karate/common/create-packing-item.feature') { itemLabel: 'Second' }
 
@@ -23,7 +23,7 @@ Feature: Packing list
     * def ownItems = karate.jsonPath(response, "$[?(@.id=='" + firstItem.itemId + "' || @.id=='" + secondItem.itemId + "')]")
     And match ownItems[*].label == ['Premier', 'Second']
 
-  Scenario: accepte un élément au libellé vide et sans notes
+  Scenario: accepts an item with an empty label and no notes
     Given path 'packing-items'
     And request { label: '' }
     When method post
@@ -35,7 +35,7 @@ Feature: Packing list
     Then status 200
     And match response contains { id: '#(createdItemId)', label: '', notes: '', done: false }
 
-  Scenario: modifie le libellé, les notes et coche l'élément
+  Scenario: updates the label and notes and checks the item
     * def createdItem = call read('classpath:karate/common/create-packing-item.feature')
 
     Given path 'packing-items', createdItem.itemId
@@ -48,7 +48,7 @@ Feature: Packing list
     Then status 200
     And match response contains { id: '#(createdItem.itemId)', label: 'Adaptateur', notes: 'Deux exemplaires', done: true }
 
-  Scenario: vide les notes quand elles sont absentes à la modification
+  Scenario: clears the notes when they are absent from the update
     * def createdItem = call read('classpath:karate/common/create-packing-item.feature')
 
     Given path 'packing-items', createdItem.itemId
@@ -61,7 +61,7 @@ Feature: Packing list
     Then status 200
     And match response contains { id: '#(createdItem.itemId)', label: 'Chargeur', notes: '', done: false }
 
-  Scenario: garde la place de l'élément après modification
+  Scenario: keeps the item position after an update
     * def firstItem = call read('classpath:karate/common/create-packing-item.feature') { itemLabel: 'Premier' }
     * def secondItem = call read('classpath:karate/common/create-packing-item.feature') { itemLabel: 'Second' }
 
@@ -76,7 +76,7 @@ Feature: Packing list
     * def ownItems = karate.jsonPath(response, "$[?(@.id=='" + firstItem.itemId + "' || @.id=='" + secondItem.itemId + "')]")
     And match ownItems[*].label == ['Premier modifié', 'Second']
 
-  Scenario: supprime un élément
+  Scenario: deletes an item
     * def createdItem = call read('classpath:karate/common/create-packing-item.feature')
 
     Given path 'packing-items', createdItem.itemId
@@ -88,7 +88,7 @@ Feature: Packing list
     Then status 200
     And match response[*].id !contains createdItem.itemId
 
-  Scenario: refuse un libellé de plus de 200 caractères ou des notes de plus de 500
+  Scenario: rejects a label longer than 200 characters or notes longer than 500
     * def tooLongLabel = 'x'.repeat(201)
     * def tooLongNotes = 'x'.repeat(501)
 
@@ -102,7 +102,7 @@ Feature: Packing list
     When method post
     Then status 400
 
-  Scenario: refuse une requête sans libellé ou sans état coché
+  Scenario: rejects a request without label or checked state
     Given path 'packing-items'
     And request {}
     When method post
@@ -114,7 +114,7 @@ Feature: Packing list
     When method put
     Then status 400
 
-  Scenario: renvoie 404 pour un élément inconnu
+  Scenario: returns 404 for an unknown item
     Given path 'packing-items', unknownId
     And request { label: 'Fantôme', done: false }
     When method put
@@ -124,7 +124,7 @@ Feature: Packing list
     When method delete
     Then status 404
 
-  Scenario: renvoie 400 pour un identifiant mal formé
+  Scenario: returns 400 for a malformed id
     Given path 'packing-items', 'pas-un-uuid'
     When method delete
     Then status 400

@@ -1,5 +1,5 @@
 @ignore
-Feature: Création d'une idée de repas, réutilisable par les autres scénarios
+Feature: Creates a meal idea, reusable by other scenarios
 
   Scenario:
     * def mealType = karate.get('mealType', 'dinner')

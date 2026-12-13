@@ -1,11 +1,11 @@
 @meal-plan
-Feature: Plan de repas
+Feature: Meal plan
 
   Background:
     * call read('classpath:karate/common/config.feature')
     * url baseUrl
 
-  Scenario: crée une idée de repas puis la retrouve dans la liste
+  Scenario: creates a meal idea then finds it in the list
     * def createdMeal = call read('classpath:karate/common/create-meal-idea.feature') { mealType: 'breakfast', mealName: 'Smoothie' }
 
     Given path 'meal-ideas'
@@ -13,7 +13,7 @@ Feature: Plan de repas
     Then status 200
     And match response contains { id: '#(createdMeal.mealIdeaId)', mealType: 'breakfast', name: 'Smoothie' }
 
-  Scenario Outline: accepte le type <mealType>
+  Scenario Outline: accepts type <mealType>
     Given path 'meal-ideas'
     And request { mealType: '<mealType>', name: 'Idée' }
     When method post
@@ -26,7 +26,7 @@ Feature: Plan de repas
       | dinner    |
       | snack     |
 
-  Scenario: ajoute les nouvelles idées en fin de liste
+  Scenario: appends new ideas at the end of the list
     * def firstMeal = call read('classpath:karate/common/create-meal-idea.feature') { mealName: 'Première' }
     * def secondMeal = call read('classpath:karate/common/create-meal-idea.feature') { mealName: 'Seconde' }
 
@@ -36,7 +36,7 @@ Feature: Plan de repas
     * def ownMeals = karate.jsonPath(response, "$[?(@.id=='" + firstMeal.mealIdeaId + "' || @.id=='" + secondMeal.mealIdeaId + "')]")
     And match ownMeals[*].name == ['Première', 'Seconde']
 
-  Scenario: accepte un nom vide
+  Scenario: accepts an empty name
     * def createdMeal = call read('classpath:karate/common/create-meal-idea.feature') { mealName: '' }
 
     Given path 'meal-ideas'
@@ -44,7 +44,7 @@ Feature: Plan de repas
     Then status 200
     And match response contains { id: '#(createdMeal.mealIdeaId)', mealType: 'dinner', name: '' }
 
-  Scenario: renomme une idée sans changer son type
+  Scenario: renames an idea without changing its type
     * def createdMeal = call read('classpath:karate/common/create-meal-idea.feature') { mealType: 'lunch' }
 
     Given path 'meal-ideas', createdMeal.mealIdeaId
@@ -57,7 +57,7 @@ Feature: Plan de repas
     Then status 200
     And match response contains { id: '#(createdMeal.mealIdeaId)', mealType: 'lunch', name: 'Salade' }
 
-  Scenario: supprime une idée de repas
+  Scenario: deletes a meal idea
     * def createdMeal = call read('classpath:karate/common/create-meal-idea.feature')
 
     Given path 'meal-ideas', createdMeal.mealIdeaId
@@ -69,7 +69,7 @@ Feature: Plan de repas
     Then status 200
     And match response[*].id !contains createdMeal.mealIdeaId
 
-  Scenario: refuse un nom de plus de 200 caractères
+  Scenario: rejects a name longer than 200 characters
     * def tooLongName = 'x'.repeat(201)
 
     Given path 'meal-ideas'
@@ -78,14 +78,14 @@ Feature: Plan de repas
     Then status 400
     And match response.detail == 'Name must not exceed 200 characters'
 
-  Scenario: refuse un type inconnu
+  Scenario: rejects an unknown type
     Given path 'meal-ideas'
     And request { mealType: 'brunch', name: 'Idée' }
     When method post
     Then status 400
     And match response.detail == 'Unknown meal type: brunch'
 
-  Scenario: refuse une requête sans type ou sans nom
+  Scenario: rejects a request without type or name
     Given path 'meal-ideas'
     And request { name: 'Idée' }
     When method post
@@ -96,7 +96,7 @@ Feature: Plan de repas
     When method post
     Then status 400
 
-  Scenario: renvoie 404 pour une idée inconnue
+  Scenario: returns 404 for an unknown idea
     Given path 'meal-ideas', unknownId
     And request { name: 'Idée' }
     When method put
@@ -106,7 +106,7 @@ Feature: Plan de repas
     When method delete
     Then status 404
 
-  Scenario: renvoie 400 pour un identifiant mal formé
+  Scenario: returns 400 for a malformed id
     Given path 'meal-ideas', 'pas-un-uuid'
     When method delete
     Then status 400

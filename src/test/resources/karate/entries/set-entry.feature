@@ -1,5 +1,5 @@
 @entries
-Feature: Cocher ou décocher une habitude pour un jour
+Feature: Tick or untick a habit for a day
 
   Background:
     * call read('classpath:karate/common/config.feature')
@@ -10,7 +10,7 @@ Feature: Cocher ou décocher une habitude pour un jour
     * def entryDate = entryYear + '-12-08'
     * def entryMonth = entryYear + '-12'
 
-  Scenario: coche un jour, visible dans le mois
+  Scenario: ticks a day, visible in the month
     Given path 'habits', habitId, 'entries', entryDate
     And request { done: true }
     When method put
@@ -22,7 +22,7 @@ Feature: Cocher ou décocher une habitude pour un jour
     Then status 200
     And match response == [{ habitId: '#(habitId)', date: '#(entryDate)', done: true }]
 
-  Scenario: décoche le même jour sans créer de doublon
+  Scenario: unticks the same day without creating a duplicate
     Given path 'habits', habitId, 'entries', entryDate
     And request { done: true }
     When method put
@@ -39,7 +39,7 @@ Feature: Cocher ou décocher une habitude pour un jour
     Then status 200
     And match response == [{ habitId: '#(habitId)', date: '#(entryDate)', done: false }]
 
-  Scenario: enregistre directement un jour non fait
+  Scenario: directly saves an undone day
     Given path 'habits', habitId, 'entries', entryDate
     And request { done: false }
     When method put
@@ -51,32 +51,32 @@ Feature: Cocher ou décocher une habitude pour un jour
     Then status 200
     And match response == [{ habitId: '#(habitId)', date: '#(entryDate)', done: false }]
 
-  Scenario: refuse une habitude inconnue
+  Scenario: rejects an unknown habit
     Given path 'habits', unknownId, 'entries', entryDate
     And request { done: true }
     When method put
     Then status 404
     And match response.detail == 'Habit not found: ' + unknownId
 
-  Scenario: refuse une date invalide
+  Scenario: rejects an invalid date
     Given path 'habits', habitId, 'entries', 'pas-une-date'
     And request { done: true }
     When method put
     Then status 400
 
-  Scenario: refuse un identifiant qui n'est pas un UUID
+  Scenario: rejects an id that is not a UUID
     Given path 'habits', 'pas-un-uuid', 'entries', entryDate
     And request { done: true }
     When method put
     Then status 400
 
-  Scenario: refuse une requête sans l'état du jour
+  Scenario: rejects a request without the day status
     Given path 'habits', habitId, 'entries', entryDate
     And request {}
     When method put
     Then status 400
 
-  Scenario: refuse de cocher une habitude archivée
+  Scenario: refuses to tick an archived habit
     Given path 'habits', habitId, 'archive'
     When method post
     Then status 204

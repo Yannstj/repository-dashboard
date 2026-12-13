@@ -1,12 +1,12 @@
 @planner
-Feature: Tâches du Planner
+Feature: Planner tasks
 
   Background:
     * call read('classpath:karate/common/config.feature')
     * url baseUrl
     * def weekStart = uniqueMonday()
 
-  Scenario: crée une tâche non cochée puis la retrouve dans sa semaine
+  Scenario: creates an unchecked task then finds it in its week
     * def createdTask = call read('classpath:karate/common/create-planner-task.feature') { weekStart: '#(weekStart)', taskDay: 'tuesday', taskLabel: 'Réveil 9h max' }
 
     Given path 'planner', 'weeks', weekStart
@@ -15,13 +15,13 @@ Feature: Tâches du Planner
     And match response.tasks == [{ id: '#(createdTask.taskId)', day: 'tuesday', label: 'Réveil 9h max', done: false }]
     And match response.highlights == []
 
-  Scenario: renvoie deux listes vides pour une semaine sans contenu
+  Scenario: returns two empty lists for a week without content
     Given path 'planner', 'weeks', weekStart
     When method get
     Then status 200
     And match response == { tasks: [], highlights: [] }
 
-  Scenario: classe les tâches par jour puis par ordre d'ajout
+  Scenario: orders tasks by day then by insertion order
     * call read('classpath:karate/common/create-planner-task.feature') { weekStart: '#(weekStart)', taskDay: 'weekend', taskLabel: 'Ménage' }
     * call read('classpath:karate/common/create-planner-task.feature') { weekStart: '#(weekStart)', taskDay: 'monday', taskLabel: 'Salle' }
     * call read('classpath:karate/common/create-planner-task.feature') { weekStart: '#(weekStart)', taskDay: 'friday', taskLabel: 'Cours' }
@@ -32,7 +32,7 @@ Feature: Tâches du Planner
     Then status 200
     And match response.tasks[*].label == ['Salle', 'Lire', 'Cours', 'Ménage']
 
-  Scenario: ne mélange pas les semaines
+  Scenario: does not mix weeks
     * def otherWeek = uniqueMonday()
     * def thisWeekTask = call read('classpath:karate/common/create-planner-task.feature') { weekStart: '#(weekStart)', taskLabel: 'Cette semaine' }
     * def otherWeekTask = call read('classpath:karate/common/create-planner-task.feature') { weekStart: '#(otherWeek)', taskLabel: 'Autre semaine' }
@@ -42,7 +42,7 @@ Feature: Tâches du Planner
     Then status 200
     And match response.tasks[*].label == ['Cette semaine']
 
-  Scenario: modifie le libellé et coche la tâche sans la changer de jour
+  Scenario: updates the label and checks the task without changing its day
     * def createdTask = call read('classpath:karate/common/create-planner-task.feature') { weekStart: '#(weekStart)', taskDay: 'friday' }
 
     Given path 'planner', 'tasks', createdTask.taskId
@@ -55,7 +55,7 @@ Feature: Tâches du Planner
     Then status 200
     And match response.tasks == [{ id: '#(createdTask.taskId)', day: 'friday', label: 'Lire 30 min', done: true }]
 
-  Scenario: supprime une tâche
+  Scenario: deletes a task
     * def createdTask = call read('classpath:karate/common/create-planner-task.feature') { weekStart: '#(weekStart)' }
 
     Given path 'planner', 'tasks', createdTask.taskId
@@ -67,13 +67,13 @@ Feature: Tâches du Planner
     Then status 200
     And match response.tasks == []
 
-  Scenario: accepte une tâche au libellé vide
+  Scenario: accepts a task with an empty label
     Given path 'planner', 'tasks'
     And request { weekStart: '#(weekStart)', day: 'monday', label: '' }
     When method post
     Then status 201
 
-  Scenario: refuse une semaine qui ne commence pas un lundi
+  Scenario: rejects a week that does not start on a Monday
     * def notMonday = java.time.LocalDate.parse(weekStart).plusDays(1).toString()
 
     Given path 'planner', 'weeks', notMonday
@@ -86,14 +86,14 @@ Feature: Tâches du Planner
     When method post
     Then status 400
 
-  Scenario: refuse un jour inconnu
+  Scenario: rejects an unknown day
     Given path 'planner', 'tasks'
     And request { weekStart: '#(weekStart)', day: 'sunday', label: 'Lire' }
     When method post
     Then status 400
     And match response.detail == 'Unknown planner day: sunday'
 
-  Scenario: refuse un libellé de plus de 200 caractères
+  Scenario: rejects a label longer than 200 characters
     * def tooLongLabel = 'x'.repeat(201)
 
     Given path 'planner', 'tasks'
@@ -101,7 +101,7 @@ Feature: Tâches du Planner
     When method post
     Then status 400
 
-  Scenario: refuse une requête incomplète
+  Scenario: rejects an incomplete request
     Given path 'planner', 'tasks'
     And request { day: 'monday', label: 'Lire' }
     When method post
@@ -113,12 +113,12 @@ Feature: Tâches du Planner
     When method put
     Then status 400
 
-  Scenario: refuse une date de semaine mal formée
+  Scenario: rejects a malformed week date
     Given path 'planner', 'weeks', 'demain'
     When method get
     Then status 400
 
-  Scenario: renvoie 404 pour une tâche inconnue
+  Scenario: returns 404 for an unknown task
     Given path 'planner', 'tasks', unknownId
     And request { label: 'Fantôme', done: false }
     When method put

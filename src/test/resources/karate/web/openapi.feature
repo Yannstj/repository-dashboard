@@ -1,11 +1,11 @@
 @web
-Feature: Documentation de l'API
+Feature: API documentation
 
   Background:
     * call read('classpath:karate/common/config.feature')
     * url baseUrl
 
-  Scenario: expose toutes les routes dans la spécification OpenAPI
+  Scenario: exposes all routes in the OpenAPI specification
     Given path 'v3', 'api-docs'
     When method get
     Then status 200
@@ -61,7 +61,7 @@ Feature: Documentation de l'API
       ]
       """
 
-  Scenario: sert l'interface Swagger
+  Scenario: serves the Swagger UI
     Given path 'swagger-ui.html'
     When method get
     Then status 200

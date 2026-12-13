@@ -5,7 +5,7 @@ Feature: Vision board
     * call read('classpath:karate/common/config.feature')
     * url baseUrl
 
-  Scenario: ajoute une image puis la retrouve dans la liste
+  Scenario: adds an image then finds it in the list
     * def addedImage = call read('classpath:karate/common/create-vision-board-image.feature') { visionImageUrl: 'https://exemple.fr/a.jpg' }
 
     Given path 'vision-board-images'
@@ -13,7 +13,7 @@ Feature: Vision board
     Then status 200
     And match response contains { id: '#(addedImage.visionImageId)', imageUrl: 'https://exemple.fr/a.jpg' }
 
-  Scenario: ajoute les nouvelles images en fin de liste
+  Scenario: appends new images at the end of the list
     * def firstImage = call read('classpath:karate/common/create-vision-board-image.feature') { visionImageUrl: 'https://exemple.fr/premiere.jpg' }
     * def secondImage = call read('classpath:karate/common/create-vision-board-image.feature') { visionImageUrl: 'https://exemple.fr/seconde.jpg' }
 
@@ -23,7 +23,7 @@ Feature: Vision board
     * def ownImages = karate.jsonPath(response, "$[?(@.id=='" + firstImage.visionImageId + "' || @.id=='" + secondImage.visionImageId + "')]")
     And match ownImages[*].imageUrl == ['https://exemple.fr/premiere.jpg', 'https://exemple.fr/seconde.jpg']
 
-  Scenario: retire une image
+  Scenario: removes an image
     * def addedImage = call read('classpath:karate/common/create-vision-board-image.feature')
 
     Given path 'vision-board-images', addedImage.visionImageId
@@ -35,7 +35,7 @@ Feature: Vision board
     Then status 200
     And match response[*].id !contains addedImage.visionImageId
 
-  Scenario: refuse une adresse vide, sans http(s) ou manquante
+  Scenario: rejects a blank URL, a URL without http(s) or a missing URL
     Given path 'vision-board-images'
     And request { imageUrl: '   ' }
     When method post
@@ -53,12 +53,12 @@ Feature: Vision board
     When method post
     Then status 400
 
-  Scenario: renvoie 404 pour une image inconnue
+  Scenario: returns 404 for an unknown image
     Given path 'vision-board-images', unknownId
     When method delete
     Then status 404
 
-  Scenario: renvoie 400 pour un identifiant invalide
+  Scenario: returns 400 for an invalid id
     Given path 'vision-board-images', 'pas-un-uuid'
     When method delete
     Then status 400

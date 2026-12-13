@@ -1,5 +1,5 @@
 @habits
-Feature: Archiver une habitude
+Feature: Archive a habit
 
   Background:
     * call read('classpath:karate/common/config.feature')
@@ -7,7 +7,7 @@ Feature: Archiver une habitude
     * def createdHabit = call read('classpath:karate/common/create-habit.feature')
     * def habitId = createdHabit.habitId
 
-  Scenario: archive l'habitude, qui disparaît de la liste
+  Scenario: archives the habit, which disappears from the list
     Given path 'habits', habitId, 'archive'
     When method post
     Then status 204
@@ -18,7 +18,7 @@ Feature: Archiver une habitude
     Then status 200
     And match response[*].id !contains habitId
 
-  Scenario: archiver deux fois reste accepté
+  Scenario: archiving twice is still accepted
     Given path 'habits', habitId, 'archive'
     When method post
     Then status 204
@@ -27,13 +27,13 @@ Feature: Archiver une habitude
     When method post
     Then status 204
 
-  Scenario: refuse une habitude inconnue
+  Scenario: rejects an unknown habit
     Given path 'habits', unknownId, 'archive'
     When method post
     Then status 404
     And match response.detail == 'Habit not found: ' + unknownId
 
-  Scenario: refuse un identifiant qui n'est pas un UUID
+  Scenario: rejects an id that is not a UUID
     Given path 'habits', 'pas-un-uuid', 'archive'
     When method post
     Then status 400

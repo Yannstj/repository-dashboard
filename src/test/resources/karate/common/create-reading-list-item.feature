@@ -1,5 +1,5 @@
 @ignore
-Feature: Création d'une ligne de lecture, réutilisable par les autres scénarios
+Feature: Creates a reading list row, reusable by other scenarios
 
   Scenario:
     * def readingList = karate.get('readingList', 'current')

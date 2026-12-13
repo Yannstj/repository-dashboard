@@ -1,5 +1,5 @@
 @habits
-Feature: Renommer une habitude
+Feature: Rename a habit
 
   Background:
     * call read('classpath:karate/common/config.feature')
@@ -7,7 +7,7 @@ Feature: Renommer une habitude
     * def createdHabit = call read('classpath:karate/common/create-habit.feature') { habitName: 'Sport' }
     * def habitId = createdHabit.habitId
 
-  Scenario: renomme l'habitude et garde sa position
+  Scenario: renames the habit and keeps its position
     Given path 'habits', habitId, 'name'
     And request { name: '  Gym ' }
     When method put
@@ -21,33 +21,33 @@ Feature: Renommer une habitude
     And match ownHabits[0].name == 'Gym'
     And match ownHabits[0].position == createdHabit.habitPosition
 
-  Scenario: refuse un nom composé d'espaces
+  Scenario: rejects a name made of spaces
     Given path 'habits', habitId, 'name'
     And request { name: '   ' }
     When method put
     Then status 400
     And match response.detail == 'Habit name must not be blank'
 
-  Scenario: refuse une requête sans nom
+  Scenario: rejects a request without a name
     Given path 'habits', habitId, 'name'
     And request {}
     When method put
     Then status 400
 
-  Scenario: refuse une habitude inconnue
+  Scenario: rejects an unknown habit
     Given path 'habits', unknownId, 'name'
     And request { name: 'Gym' }
     When method put
     Then status 404
     And match response.detail == 'Habit not found: ' + unknownId
 
-  Scenario: refuse un identifiant qui n'est pas un UUID
+  Scenario: rejects an id that is not a UUID
     Given path 'habits', 'pas-un-uuid', 'name'
     And request { name: 'Gym' }
     When method put
     Then status 400
 
-  Scenario: refuse de renommer une habitude archivée
+  Scenario: refuses to rename an archived habit
     Given path 'habits', habitId, 'archive'
     When method post
     Then status 204

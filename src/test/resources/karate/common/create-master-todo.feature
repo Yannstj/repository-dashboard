@@ -1,5 +1,5 @@
 @ignore
-Feature: Création d'une tâche de la Master To Do List, réutilisable par les autres scénarios
+Feature: Creates a Master To Do List task, reusable by other scenarios
 
   Scenario:
     * def todoLabel = karate.get('todoLabel', 'Appeler la banque')

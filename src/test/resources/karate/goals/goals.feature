@@ -1,11 +1,11 @@
 @goals
-Feature: Objectifs
+Feature: Goals
 
   Background:
     * call read('classpath:karate/common/config.feature')
     * url baseUrl
 
-  Scenario: crée un objectif puis le retrouve dans la liste
+  Scenario: creates a goal then finds it in the list
     * def createdGoal = call read('classpath:karate/common/create-goal.feature') { goalHorizon: 'long_term', goalEmoji: '🌍', goalTitle: 'Voyager', goalImageUrl: 'https://exemple.fr/monde.jpg', goalStatus: 'getting_started' }
 
     Given path 'goals'
@@ -13,7 +13,7 @@ Feature: Objectifs
     Then status 200
     And match response contains { id: '#(createdGoal.goalId)', horizon: 'long_term', emoji: '🌍', title: 'Voyager', imageUrl: 'https://exemple.fr/monde.jpg', status: 'getting_started' }
 
-  Scenario: utilise not_started, sans emoji ni image par défaut
+  Scenario: defaults to not_started, with no emoji or image
     Given path 'goals'
     And request { horizon: 'short_term', title: 'Sans détail' }
     When method post
@@ -25,7 +25,7 @@ Feature: Objectifs
     Then status 200
     And match response contains { id: '#(goalId)', horizon: 'short_term', emoji: '', title: 'Sans détail', imageUrl: '', status: 'not_started' }
 
-  Scenario: ajoute les nouveaux objectifs en fin de liste
+  Scenario: appends new goals at the end of the list
     * def firstGoal = call read('classpath:karate/common/create-goal.feature') { goalTitle: 'Premier' }
     * def secondGoal = call read('classpath:karate/common/create-goal.feature') { goalTitle: 'Second' }
 
@@ -35,7 +35,7 @@ Feature: Objectifs
     * def ownGoals = karate.jsonPath(response, "$[?(@.id=='" + firstGoal.goalId + "' || @.id=='" + secondGoal.goalId + "')]")
     And match ownGoals[*].title == ['Premier', 'Second']
 
-  Scenario Outline: accepte le statut <status>
+  Scenario Outline: accepts status <status>
     Given path 'goals'
     And request { horizon: 'short_term', title: 'Objectif', status: '<status>' }
     When method post
@@ -50,7 +50,7 @@ Feature: Objectifs
       | on_hold          |
       | accomplished     |
 
-  Scenario: modifie tous les champs, horizon compris, sans changer la position
+  Scenario: updates all fields, horizon included, without changing the position
     * def firstGoal = call read('classpath:karate/common/create-goal.feature') { goalTitle: 'Avant' }
     * def secondGoal = call read('classpath:karate/common/create-goal.feature') { goalTitle: 'Après' }
 
@@ -66,7 +66,7 @@ Feature: Objectifs
     And match ownGoals[0] == { id: '#(firstGoal.goalId)', horizon: 'long_term', emoji: '🚀', title: 'Modifié', imageUrl: 'https://exemple.fr/fusee.jpg', status: 'accomplished' }
     And match ownGoals[1].id == secondGoal.goalId
 
-  Scenario: supprime un objectif
+  Scenario: deletes a goal
     * def createdGoal = call read('classpath:karate/common/create-goal.feature')
 
     Given path 'goals', createdGoal.goalId
@@ -78,7 +78,7 @@ Feature: Objectifs
     Then status 200
     And match response[*].id !contains createdGoal.goalId
 
-  Scenario: refuse un titre vide ou de plus de 100 caractères
+  Scenario: rejects an empty title or one longer than 100 characters
     * def tooLongTitle = 'x'.repeat(101)
 
     Given path 'goals'
@@ -91,7 +91,7 @@ Feature: Objectifs
     When method post
     Then status 400
 
-  Scenario: refuse un emoji de plus de 16 caractères
+  Scenario: rejects an emoji longer than 16 characters
     * def tooLongEmoji = 'x'.repeat(17)
 
     Given path 'goals'
@@ -99,7 +99,7 @@ Feature: Objectifs
     When method post
     Then status 400
 
-  Scenario: refuse une adresse d'image qui n'est pas en http(s) ou trop longue
+  Scenario: rejects an image URL that is not http(s) or is too long
     * def tooLongUrl = 'https://exemple.fr/' + 'x'.repeat(2000)
 
     Given path 'goals'
@@ -114,7 +114,7 @@ Feature: Objectifs
     Then status 400
     And match response.detail == 'Image URL must not exceed 2000 characters'
 
-  Scenario: refuse un horizon ou un statut inconnu
+  Scenario: rejects an unknown horizon or status
     Given path 'goals'
     And request { horizon: 'yearly', title: 'Objectif' }
     When method post
@@ -127,7 +127,7 @@ Feature: Objectifs
     Then status 400
     And match response.detail == 'Unknown goal status: abandoned'
 
-  Scenario: refuse une requête sans horizon ou sans titre
+  Scenario: rejects a request without horizon or title
     Given path 'goals'
     And request { title: 'Objectif' }
     When method post
@@ -138,7 +138,7 @@ Feature: Objectifs
     When method post
     Then status 400
 
-  Scenario: renvoie 404 pour un objectif inconnu
+  Scenario: returns 404 for an unknown goal
     Given path 'goals', unknownId
     And request { horizon: 'short_term', title: 'Objectif' }
     When method put
@@ -148,7 +148,7 @@ Feature: Objectifs
     When method delete
     Then status 404
 
-  Scenario: renvoie 400 pour un identifiant invalide
+  Scenario: returns 400 for an invalid id
     Given path 'goals', 'pas-un-uuid'
     When method delete
     Then status 400

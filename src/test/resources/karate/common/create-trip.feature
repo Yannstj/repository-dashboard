@@ -1,5 +1,5 @@
 @ignore
-Feature: Création d'un voyage, réutilisable par les autres scénarios
+Feature: Creates a trip, reusable by other scenarios
 
   Scenario:
     * def tripTitle = karate.get('tripTitle', 'Week-end à Lisbonne')

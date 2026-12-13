@@ -1,5 +1,5 @@
 @ignore
-Feature: Création d'un événement du calendrier, réutilisable par les autres scénarios
+Feature: Creates a calendar event, reusable by other scenarios
 
   Scenario:
     * def eventCalendar = karate.get('eventCalendar', 'general')

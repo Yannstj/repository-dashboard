@@ -1,5 +1,5 @@
 @ignore
-Feature: Création d'un élément de la packing list, réutilisable par les autres scénarios
+Feature: Creates a packing list item, reusable by other scenarios
 
   Scenario:
     * def itemLabel = karate.get('itemLabel', 'Chargeur')

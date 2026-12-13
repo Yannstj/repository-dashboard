@@ -5,7 +5,7 @@ Feature: Bucket list
     * call read('classpath:karate/common/config.feature')
     * url baseUrl
 
-  Scenario: crée une envie non cochée puis la retrouve dans la liste
+  Scenario: creates an unchecked item then finds it in the list
     * def createdItem = call read('classpath:karate/common/create-bucket-list-item.feature') { itemLabel: 'Voir les aurores boréales' }
 
     Given path 'bucket-list-items'
@@ -13,7 +13,7 @@ Feature: Bucket list
     Then status 200
     And match response contains { id: '#(createdItem.itemId)', label: 'Voir les aurores boréales', done: false }
 
-  Scenario: ajoute les nouvelles envies en fin de liste
+  Scenario: appends new items at the end of the list
     * def firstItem = call read('classpath:karate/common/create-bucket-list-item.feature') { itemLabel: 'Première' }
     * def secondItem = call read('classpath:karate/common/create-bucket-list-item.feature') { itemLabel: 'Seconde' }
 
@@ -23,7 +23,7 @@ Feature: Bucket list
     * def ownItems = karate.jsonPath(response, "$[?(@.id=='" + firstItem.itemId + "' || @.id=='" + secondItem.itemId + "')]")
     And match ownItems[*].label == ['Première', 'Seconde']
 
-  Scenario: accepte une envie au libellé vide
+  Scenario: accepts an item with an empty label
     * def createdItem = call read('classpath:karate/common/create-bucket-list-item.feature') { itemLabel: '' }
 
     Given path 'bucket-list-items'
@@ -31,7 +31,7 @@ Feature: Bucket list
     Then status 200
     And match response contains { id: '#(createdItem.itemId)', label: '', done: false }
 
-  Scenario: modifie le libellé et coche l'envie
+  Scenario: updates the label and checks the item
     * def createdItem = call read('classpath:karate/common/create-bucket-list-item.feature')
 
     Given path 'bucket-list-items', createdItem.itemId
@@ -44,7 +44,7 @@ Feature: Bucket list
     Then status 200
     And match response contains { id: '#(createdItem.itemId)', label: 'Voir la Patagonie', done: true }
 
-  Scenario: garde la place de l'envie après modification
+  Scenario: keeps the item position after an update
     * def firstItem = call read('classpath:karate/common/create-bucket-list-item.feature') { itemLabel: 'Première' }
     * def secondItem = call read('classpath:karate/common/create-bucket-list-item.feature') { itemLabel: 'Seconde' }
 
@@ -59,7 +59,7 @@ Feature: Bucket list
     * def ownItems = karate.jsonPath(response, "$[?(@.id=='" + firstItem.itemId + "' || @.id=='" + secondItem.itemId + "')]")
     And match ownItems[*].label == ['Première modifiée', 'Seconde']
 
-  Scenario: supprime une envie
+  Scenario: deletes an item
     * def createdItem = call read('classpath:karate/common/create-bucket-list-item.feature')
 
     Given path 'bucket-list-items', createdItem.itemId
@@ -71,7 +71,7 @@ Feature: Bucket list
     Then status 200
     And match response[*].id !contains createdItem.itemId
 
-  Scenario: refuse un libellé de plus de 200 caractères
+  Scenario: rejects a label longer than 200 characters
     * def tooLongLabel = 'x'.repeat(201)
 
     Given path 'bucket-list-items'
@@ -79,7 +79,7 @@ Feature: Bucket list
     When method post
     Then status 400
 
-  Scenario: refuse une requête sans libellé ou sans état coché
+  Scenario: rejects a request without label or checked state
     Given path 'bucket-list-items'
     And request {}
     When method post
@@ -91,7 +91,7 @@ Feature: Bucket list
     When method put
     Then status 400
 
-  Scenario: renvoie 404 pour une envie inconnue
+  Scenario: returns 404 for an unknown item
     Given path 'bucket-list-items', unknownId
     And request { label: 'Fantôme', done: false }
     When method put
@@ -101,7 +101,7 @@ Feature: Bucket list
     When method delete
     Then status 404
 
-  Scenario: renvoie 400 pour un identifiant mal formé
+  Scenario: returns 400 for a malformed id
     Given path 'bucket-list-items', 'pas-un-uuid'
     When method delete
     Then status 400

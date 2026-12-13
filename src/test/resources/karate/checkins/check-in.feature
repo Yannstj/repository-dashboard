@@ -1,5 +1,5 @@
 @checkins
-Feature: Check-in quotidien
+Feature: Daily check-in
 
   Background:
     * call read('classpath:karate/common/config.feature')
@@ -8,13 +8,13 @@ Feature: Check-in quotidien
     * def emptyCheckIn = { gratitude: '', affirmation: '', breakfast: '', lunch: '', dinner: '', snacks: '' }
     * def filledCheckIn = { gratitude: 'Un bon café', affirmation: "J'ai le temps", breakfast: 'Porridge', lunch: 'Salade', dinner: 'Pâtes', snacks: 'Fruits' }
 
-  Scenario: renvoie un check-in vide pour un jour sans saisie
+  Scenario: returns an empty check-in for a day without input
     Given path 'check-ins', checkInDate
     When method get
     Then status 200
     And match response == emptyCheckIn
 
-  Scenario: enregistre un check-in puis le relit
+  Scenario: saves a check-in then reads it back
     Given path 'check-ins', checkInDate
     And request filledCheckIn
     When method put
@@ -25,7 +25,7 @@ Feature: Check-in quotidien
     Then status 200
     And match response == filledCheckIn
 
-  Scenario: remplace le check-in précédent du même jour
+  Scenario: replaces the previous check-in of the same day
     Given path 'check-ins', checkInDate
     And request filledCheckIn
     When method put
@@ -41,7 +41,7 @@ Feature: Check-in quotidien
     Then status 200
     And match response == { gratitude: 'Mise à jour', affirmation: '', breakfast: '', lunch: '', dinner: '', snacks: '' }
 
-  Scenario: garde les jours indépendants les uns des autres
+  Scenario: keeps days independent from each other
     * def otherDate = uniqueYear() + '-09-30'
 
     Given path 'check-ins', checkInDate
@@ -54,13 +54,13 @@ Feature: Check-in quotidien
     Then status 200
     And match response == emptyCheckIn
 
-  Scenario: accepte un check-in entièrement vide
+  Scenario: accepts a completely empty check-in
     Given path 'check-ins', checkInDate
     And request emptyCheckIn
     When method put
     Then status 204
 
-  Scenario: accepte un texte de 2000 caractères
+  Scenario: accepts a 2000-character text
     * def maximumLengthText = new Array(2001).join('a')
 
     Given path 'check-ins', checkInDate
@@ -68,7 +68,7 @@ Feature: Check-in quotidien
     When method put
     Then status 204
 
-  Scenario: refuse un texte de 2001 caractères
+  Scenario: rejects a 2001-character text
     * def tooLongText = new Array(2002).join('a')
 
     Given path 'check-ins', checkInDate
@@ -77,13 +77,13 @@ Feature: Check-in quotidien
     Then status 400
     And match response.detail == 'Gratitude must not exceed 2000 characters'
 
-  Scenario: refuse une requête à laquelle il manque un champ
+  Scenario: rejects a request with a missing field
     Given path 'check-ins', checkInDate
     And request { gratitude: 'Un bon café', affirmation: '', breakfast: '', lunch: '', dinner: '' }
     When method put
     Then status 400
 
-  Scenario Outline: refuse une date invalide : <invalidDate>
+  Scenario Outline: rejects an invalid date: <invalidDate>
     Given path 'check-ins', '<invalidDate>'
     When method get
     Then status 400

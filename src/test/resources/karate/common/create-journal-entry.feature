@@ -1,5 +1,5 @@
 @ignore
-Feature: Création d'une page du journal, réutilisable par les autres scénarios
+Feature: Creates a journal page, reusable by other scenarios
 
   Scenario:
     * def entryTitle = karate.get('entryTitle', 'Une bonne journée')

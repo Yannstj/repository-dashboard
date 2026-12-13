@@ -5,7 +5,7 @@ Feature: CORS
     * call read('classpath:karate/common/config.feature')
     * url baseUrl
 
-  Scenario: autorise l'origine du front en pré-vérification
+  Scenario: allows the front-end origin on preflight
     Given path 'habits'
     And header Origin = 'http://localhost:5173'
     And header Access-Control-Request-Method = 'POST'
@@ -15,14 +15,14 @@ Feature: CORS
     And match header Access-Control-Allow-Origin == 'http://localhost:5173'
     And match header Access-Control-Allow-Methods contains 'POST'
 
-  Scenario: refuse une origine inconnue en pré-vérification
+  Scenario: rejects an unknown origin on preflight
     Given path 'habits'
     And header Origin = 'http://evil.example'
     And header Access-Control-Request-Method = 'POST'
     When method options
     Then status 403
 
-  Scenario: renvoie l'origine autorisée sur une vraie requête
+  Scenario: returns the allowed origin on an actual request
     Given path 'habits'
     And param category = 'tracker'
     And header Origin = 'http://localhost:5173'
@@ -30,7 +30,7 @@ Feature: CORS
     Then status 200
     And match header Access-Control-Allow-Origin == 'http://localhost:5173'
 
-  Scenario Outline: autorise la méthode <method> sur <resource> depuis le front
+  Scenario Outline: allows method <method> on <resource> from the front end
     Given path '<resource>'
     And header Origin = 'http://localhost:5173'
     And header Access-Control-Request-Method = '<method>'

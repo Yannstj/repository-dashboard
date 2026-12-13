@@ -1,11 +1,11 @@
 @habits
-Feature: Liste des habitudes actives
+Feature: List of active habits
 
   Background:
     * call read('classpath:karate/common/config.feature')
     * url baseUrl
 
-  Scenario: trie les habitudes par position
+  Scenario: sorts habits by position
     * def firstPosition = uniquePosition()
     * def secondPosition = firstPosition + 1
     * def laterHabit = call read('classpath:karate/common/create-habit.feature') { habitName: 'Plus tard', habitPosition: '#(secondPosition)' }
@@ -18,7 +18,7 @@ Feature: Liste des habitudes actives
     * def ownHabits = karate.jsonPath(response, "$[?(@.id=='" + laterHabit.habitId + "' || @.id=='" + earlierHabit.habitId + "')]")
     And match ownHabits[*].name == ['Avant', 'Plus tard']
 
-  Scenario: exclut les habitudes archivées
+  Scenario: excludes archived habits
     * def keptHabit = call read('classpath:karate/common/create-habit.feature') { habitName: 'Gardée' }
     * def archivedHabit = call read('classpath:karate/common/create-habit.feature') { habitName: 'Archivée' }
 
@@ -33,7 +33,7 @@ Feature: Liste des habitudes actives
     And match response[*].id contains keptHabit.habitId
     And match response[*].id !contains archivedHabit.habitId
 
-  Scenario: ne renvoie que les habitudes de la catégorie demandée
+  Scenario: returns only the habits of the requested category
     * def morningHabit = call read('classpath:karate/common/create-habit.feature') { habitName: 'Matin', habitCategory: 'morning' }
     * def eveningHabit = call read('classpath:karate/common/create-habit.feature') { habitName: 'Soir', habitCategory: 'evening' }
 
@@ -45,12 +45,12 @@ Feature: Liste des habitudes actives
     And match response[*].id !contains eveningHabit.habitId
     And match each response contains { category: 'morning' }
 
-  Scenario: refuse une liste sans catégorie
+  Scenario: rejects a list without a category
     Given path 'habits'
     When method get
     Then status 400
 
-  Scenario: refuse une catégorie inconnue
+  Scenario: rejects an unknown category
     Given path 'habits'
     And param category = 'weekly'
     When method get

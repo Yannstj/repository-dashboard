@@ -1,5 +1,5 @@
 @ignore
-Feature: Création d'un livre, réutilisable par les autres scénarios
+Feature: Creates a book, reusable by other scenarios
 
   Scenario:
     * def bookTitle = karate.get('bookTitle', 'Things We Never Got Over')

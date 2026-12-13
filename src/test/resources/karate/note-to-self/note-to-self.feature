@@ -5,7 +5,7 @@ Feature: Note to self
     * call read('classpath:karate/common/config.feature')
     * url baseUrl
 
-  Scenario: enregistre la note puis la relit
+  Scenario: saves the note then reads it back
     Given path 'note-to-self'
     And request { content: 'Parce que je le vaux bien' }
     When method put
@@ -16,7 +16,7 @@ Feature: Note to self
     Then status 200
     And match response == { content: 'Parce que je le vaux bien' }
 
-  Scenario: une nouvelle écriture remplace la note précédente
+  Scenario: a new write replaces the previous note
     Given path 'note-to-self'
     And request { content: 'Première version' }
     When method put
@@ -32,7 +32,7 @@ Feature: Note to self
     Then status 200
     And match response.content == 'Seconde version'
 
-  Scenario: accepte une note vide
+  Scenario: accepts an empty note
     Given path 'note-to-self'
     And request { content: '' }
     When method put
@@ -43,14 +43,14 @@ Feature: Note to self
     Then status 200
     And match response == { content: '' }
 
-  Scenario: accepte une note de 10 000 caractères
+  Scenario: accepts a 10,000-character note
     * def longestContent = 'x'.repeat(10000)
     Given path 'note-to-self'
     And request { content: '#(longestContent)' }
     When method put
     Then status 204
 
-  Scenario: refuse une note de plus de 10 000 caractères
+  Scenario: rejects a note longer than 10,000 characters
     * def tooLongContent = 'x'.repeat(10001)
     Given path 'note-to-self'
     And request { content: '#(tooLongContent)' }
@@ -58,7 +58,7 @@ Feature: Note to self
     Then status 400
     And match response.detail == 'Content must not exceed 10000 characters'
 
-  Scenario: refuse une note sans texte
+  Scenario: rejects a note without text
     Given path 'note-to-self'
     And request {}
     When method put

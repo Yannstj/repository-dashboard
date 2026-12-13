@@ -1,5 +1,5 @@
 @ignore
-Feature: Ajout d'une image au vision board, réutilisable par les autres scénarios
+Feature: Adds an image to the vision board, reusable by other scenarios
 
   Scenario:
     * def visionImageUrl = karate.get('visionImageUrl', 'https://exemple.fr/collage.jpg')

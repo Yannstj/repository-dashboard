@@ -1,5 +1,5 @@
 @ignore
-Feature: Création d'une envie de la bucket list, réutilisable par les autres scénarios
+Feature: Creates a bucket list item, reusable by other scenarios
 
   Scenario:
     * def itemLabel = karate.get('itemLabel', 'Voir les aurores boréales')

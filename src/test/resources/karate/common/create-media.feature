@@ -1,5 +1,5 @@
 @ignore
-Feature: Création d'une série ou d'un film, réutilisable par les autres scénarios
+Feature: Creates a series or a movie, reusable by other scenarios
 
   Scenario:
     * def mediaKind = karate.get('mediaKind', 'tv')

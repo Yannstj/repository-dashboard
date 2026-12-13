@@ -1,5 +1,5 @@
 @habits
-Feature: Suppression définitive d'une habitude
+Feature: Permanent deletion of a habit
 
   Background:
     * call read('classpath:karate/common/config.feature')
@@ -7,7 +7,7 @@ Feature: Suppression définitive d'une habitude
     * def createdHabit = call read('classpath:karate/common/create-habit.feature')
     * def habitId = createdHabit.habitId
 
-  Scenario: supprime l'habitude de la liste
+  Scenario: removes the habit from the list
     Given path 'habits', habitId
     When method delete
     Then status 204
@@ -18,7 +18,7 @@ Feature: Suppression définitive d'une habitude
     Then status 200
     And match response[*].id !contains habitId
 
-  Scenario: supprime aussi son historique de coches
+  Scenario: also deletes its tick history
     * def entryYear = uniqueYear()
     * def entryDate = entryYear + '-12-08'
     * call read('classpath:karate/common/tick-entry.feature') { habitId: '#(habitId)', entryDate: '#(entryDate)' }
@@ -33,7 +33,7 @@ Feature: Suppression définitive d'une habitude
     Then status 200
     And match response == []
 
-  Scenario: libère sa position
+  Scenario: frees its position
     Given path 'habits', habitId
     When method delete
     Then status 204
@@ -43,7 +43,7 @@ Feature: Suppression définitive d'une habitude
     When method post
     Then status 201
 
-  Scenario: supprime aussi une habitude déjà archivée
+  Scenario: also deletes an already archived habit
     Given path 'habits', habitId, 'archive'
     When method post
     Then status 204
@@ -52,7 +52,7 @@ Feature: Suppression définitive d'une habitude
     When method delete
     Then status 204
 
-  Scenario: ne touche pas aux autres habitudes
+  Scenario: leaves the other habits untouched
     * def otherHabit = call read('classpath:karate/common/create-habit.feature')
 
     Given path 'habits', habitId
@@ -65,12 +65,12 @@ Feature: Suppression définitive d'une habitude
     Then status 200
     And match response[*].id contains otherHabit.habitId
 
-  Scenario: renvoie 404 pour une habitude inconnue
+  Scenario: returns 404 for an unknown habit
     Given path 'habits', unknownId
     When method delete
     Then status 404
 
-  Scenario: renvoie 404 quand on supprime deux fois
+  Scenario: returns 404 when deleting twice
     Given path 'habits', habitId
     When method delete
     Then status 204
@@ -79,7 +79,7 @@ Feature: Suppression définitive d'une habitude
     When method delete
     Then status 404
 
-  Scenario: refuse un identifiant mal formé
+  Scenario: rejects a malformed id
     Given path 'habits', 'pas-un-uuid'
     When method delete
     Then status 400

@@ -1,5 +1,5 @@
 @ignore
-Feature: Création d'un article de courses, réutilisable par les autres scénarios
+Feature: Creates a grocery item, reusable by other scenarios
 
   Scenario:
     * def groceryCategory = karate.get('groceryCategory', 'produce')

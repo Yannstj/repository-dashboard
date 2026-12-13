@@ -1,5 +1,5 @@
 @ignore
-Feature: Création d'un objectif, réutilisable par les autres scénarios
+Feature: Creates a goal, reusable by other scenarios
 
   Scenario:
     * def goalHorizon = karate.get('goalHorizon', 'short_term')

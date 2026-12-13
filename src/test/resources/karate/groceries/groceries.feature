@@ -1,11 +1,11 @@
 @groceries
-Feature: Liste de courses
+Feature: Grocery list
 
   Background:
     * call read('classpath:karate/common/config.feature')
     * url baseUrl
 
-  Scenario: crée un article non coché puis le retrouve dans la liste
+  Scenario: creates an unchecked item then finds it in the list
     * def createdItem = call read('classpath:karate/common/create-grocery-item.feature') { groceryCategory: 'drinks', groceryLabel: 'Café' }
 
     Given path 'grocery-items'
@@ -13,7 +13,7 @@ Feature: Liste de courses
     Then status 200
     And match response contains { id: '#(createdItem.groceryItemId)', category: 'drinks', label: 'Café', done: false }
 
-  Scenario Outline: accepte la catégorie <category>
+  Scenario Outline: accepts category <category>
     Given path 'grocery-items'
     And request { category: '<category>', label: 'Article' }
     When method post
@@ -31,7 +31,7 @@ Feature: Liste de courses
       | sauces_dressing_condiments |
       | misc                       |
 
-  Scenario: ajoute les nouveaux articles en fin de liste
+  Scenario: appends new items at the end of the list
     * def firstItem = call read('classpath:karate/common/create-grocery-item.feature') { groceryLabel: 'Premier' }
     * def secondItem = call read('classpath:karate/common/create-grocery-item.feature') { groceryLabel: 'Second' }
 
@@ -41,7 +41,7 @@ Feature: Liste de courses
     * def ownItems = karate.jsonPath(response, "$[?(@.id=='" + firstItem.groceryItemId + "' || @.id=='" + secondItem.groceryItemId + "')]")
     And match ownItems[*].label == ['Premier', 'Second']
 
-  Scenario: accepte un libellé vide
+  Scenario: accepts an empty label
     * def createdItem = call read('classpath:karate/common/create-grocery-item.feature') { groceryLabel: '' }
 
     Given path 'grocery-items'
@@ -49,7 +49,7 @@ Feature: Liste de courses
     Then status 200
     And match response contains { id: '#(createdItem.groceryItemId)', category: 'produce', label: '', done: false }
 
-  Scenario: renomme et coche un article sans changer sa catégorie
+  Scenario: renames and checks an item without changing its category
     * def createdItem = call read('classpath:karate/common/create-grocery-item.feature') { groceryCategory: 'frozen_foods' }
 
     Given path 'grocery-items', createdItem.groceryItemId
@@ -62,7 +62,7 @@ Feature: Liste de courses
     Then status 200
     And match response contains { id: '#(createdItem.groceryItemId)', category: 'frozen_foods', label: 'Pizza', done: true }
 
-  Scenario: supprime un article
+  Scenario: deletes an item
     * def createdItem = call read('classpath:karate/common/create-grocery-item.feature')
 
     Given path 'grocery-items', createdItem.groceryItemId
@@ -74,7 +74,7 @@ Feature: Liste de courses
     Then status 200
     And match response[*].id !contains createdItem.groceryItemId
 
-  Scenario: refuse un libellé de plus de 200 caractères
+  Scenario: rejects a label longer than 200 characters
     * def tooLongLabel = 'x'.repeat(201)
 
     Given path 'grocery-items'
@@ -83,14 +83,14 @@ Feature: Liste de courses
     Then status 400
     And match response.detail == 'Label must not exceed 200 characters'
 
-  Scenario: refuse une catégorie inconnue
+  Scenario: rejects an unknown category
     Given path 'grocery-items'
     And request { category: 'pets', label: 'Croquettes' }
     When method post
     Then status 400
     And match response.detail == 'Unknown grocery category: pets'
 
-  Scenario: refuse une requête sans catégorie, sans libellé ou sans état coché
+  Scenario: rejects a request without category, label or checked state
     Given path 'grocery-items'
     And request { label: 'Tomates' }
     When method post
@@ -107,7 +107,7 @@ Feature: Liste de courses
     When method put
     Then status 400
 
-  Scenario: renvoie 404 pour un article inconnu
+  Scenario: returns 404 for an unknown item
     Given path 'grocery-items', unknownId
     And request { label: 'Tomates', done: false }
     When method put
@@ -117,7 +117,7 @@ Feature: Liste de courses
     When method delete
     Then status 404
 
-  Scenario: renvoie 400 pour un identifiant mal formé
+  Scenario: returns 400 for a malformed id
     Given path 'grocery-items', 'pas-un-uuid'
     When method delete
     Then status 400

@@ -1,11 +1,11 @@
 @recipes
-Feature: Recettes
+Feature: Recipes
 
   Background:
     * call read('classpath:karate/common/config.feature')
     * url baseUrl
 
-  Scenario: crée une recette puis la relit en entier
+  Scenario: creates a recipe then reads it back in full
     * def createdRecipe = call read('classpath:karate/common/create-recipe.feature') { recipeTitle: 'Smoothie', recipeMealType: 'breakfast', recipeImageUrl: 'https://exemple.fr/smoothie.jpg', recipeIngredients: 'Fraises\nBanane', recipeInstructions: 'Mixer' }
 
     Given path 'recipes', createdRecipe.recipeId
@@ -13,7 +13,7 @@ Feature: Recettes
     Then status 200
     And match response == { id: '#(createdRecipe.recipeId)', title: 'Smoothie', mealType: 'breakfast', imageUrl: 'https://exemple.fr/smoothie.jpg', ingredients: 'Fraises\nBanane', instructions: 'Mixer' }
 
-  Scenario: la liste ne contient ni les ingrédients ni les étapes
+  Scenario: the list contains neither ingredients nor steps
     * def createdRecipe = call read('classpath:karate/common/create-recipe.feature') { recipeTitle: 'Gratin', recipeMealType: 'dinner' }
 
     Given path 'recipes'
@@ -22,7 +22,7 @@ Feature: Recettes
     And match response contains { id: '#(createdRecipe.recipeId)', title: 'Gratin', mealType: 'dinner', imageUrl: 'https://exemple.fr/gnocchis.jpg' }
     And match each response !contains { ingredients: '#notnull' }
 
-  Scenario: utilise des valeurs vides par défaut
+  Scenario: uses empty default values
     Given path 'recipes'
     And request { title: 'Minimale', mealType: 'snack' }
     When method post
@@ -34,7 +34,7 @@ Feature: Recettes
     Then status 200
     And match response == { id: '#(recipeId)', title: 'Minimale', mealType: 'snack', imageUrl: '', ingredients: '', instructions: '' }
 
-  Scenario Outline: accepte le type <mealType>
+  Scenario Outline: accepts type <mealType>
     Given path 'recipes'
     And request { title: 'Recette', mealType: '<mealType>' }
     When method post
@@ -47,7 +47,7 @@ Feature: Recettes
       | dinner    |
       | snack     |
 
-  Scenario: ajoute les nouvelles recettes en fin de liste
+  Scenario: appends new recipes at the end of the list
     * def firstRecipe = call read('classpath:karate/common/create-recipe.feature') { recipeTitle: 'Première' }
     * def secondRecipe = call read('classpath:karate/common/create-recipe.feature') { recipeTitle: 'Seconde' }
 
@@ -57,7 +57,7 @@ Feature: Recettes
     * def ownRecipes = karate.jsonPath(response, "$[?(@.id=='" + firstRecipe.recipeId + "' || @.id=='" + secondRecipe.recipeId + "')]")
     And match ownRecipes[*].title == ['Première', 'Seconde']
 
-  Scenario: modifie tous les champs sans changer la place
+  Scenario: updates all fields without changing the position
     * def firstRecipe = call read('classpath:karate/common/create-recipe.feature') { recipeTitle: 'Avant' }
     * def secondRecipe = call read('classpath:karate/common/create-recipe.feature') { recipeTitle: 'Après' }
 
@@ -77,7 +77,7 @@ Feature: Recettes
     * def ownRecipes = karate.jsonPath(response, "$[?(@.id=='" + firstRecipe.recipeId + "' || @.id=='" + secondRecipe.recipeId + "')]")
     And match ownRecipes[*].id == ['#(firstRecipe.recipeId)', '#(secondRecipe.recipeId)']
 
-  Scenario: supprime une recette
+  Scenario: deletes a recipe
     * def createdRecipe = call read('classpath:karate/common/create-recipe.feature')
 
     Given path 'recipes', createdRecipe.recipeId
@@ -88,7 +88,7 @@ Feature: Recettes
     When method get
     Then status 404
 
-  Scenario: refuse un titre de plus de 200 caractères
+  Scenario: rejects a title longer than 200 characters
     * def tooLongTitle = 'x'.repeat(201)
 
     Given path 'recipes'
@@ -97,7 +97,7 @@ Feature: Recettes
     Then status 400
     And match response.detail == 'Title must not exceed 200 characters'
 
-  Scenario: refuse des ingrédients ou des étapes trop longs
+  Scenario: rejects too long ingredients or steps
     * def tooLongIngredients = 'x'.repeat(5001)
     * def tooLongInstructions = 'x'.repeat(20001)
 
@@ -113,21 +113,21 @@ Feature: Recettes
     Then status 400
     And match response.detail == 'Instructions must not exceed 20000 characters'
 
-  Scenario: refuse une adresse d'image qui n'est pas en http(s)
+  Scenario: rejects an image URL that is not http(s)
     Given path 'recipes'
     And request { title: 'Recette', mealType: 'dinner', imageUrl: 'ftp://exemple.fr/a.jpg' }
     When method post
     Then status 400
     And match response.detail == 'Image URL must start with http:// or https://'
 
-  Scenario: refuse un type inconnu
+  Scenario: rejects an unknown type
     Given path 'recipes'
     And request { title: 'Recette', mealType: 'brunch' }
     When method post
     Then status 400
     And match response.detail == 'Unknown meal type: brunch'
 
-  Scenario: refuse une requête sans titre ou sans type
+  Scenario: rejects a request without title or type
     Given path 'recipes'
     And request { mealType: 'dinner' }
     When method post
@@ -138,7 +138,7 @@ Feature: Recettes
     When method post
     Then status 400
 
-  Scenario: renvoie 404 pour une recette inconnue
+  Scenario: returns 404 for an unknown recipe
     Given path 'recipes', unknownId
     When method get
     Then status 404
@@ -152,7 +152,7 @@ Feature: Recettes
     When method delete
     Then status 404
 
-  Scenario: renvoie 400 pour un identifiant mal formé
+  Scenario: returns 400 for a malformed id
     Given path 'recipes', 'pas-un-uuid'
     When method get
     Then status 400

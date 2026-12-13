@@ -1,5 +1,5 @@
 @ignore
-Feature: Création d'un temps fort du Planner, réutilisable par les autres scénarios
+Feature: Creates a Planner highlight, reusable by other scenarios
 
   Scenario:
     * def weekStart = karate.get('weekStart', uniqueMonday())
