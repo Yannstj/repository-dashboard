@@ -27,7 +27,7 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/media")
-@Tag(name = "TV and movies")
+@Tag(name = "Media")
 public class MediaController {
 
     private final MediaUseCase media;

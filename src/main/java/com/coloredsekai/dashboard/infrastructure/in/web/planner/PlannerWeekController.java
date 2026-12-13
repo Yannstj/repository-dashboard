@@ -17,7 +17,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
 @RequestMapping("/planner/weeks")
-@Tag(name = "Planner")
+@Tag(name = "Planner weeks")
 public class PlannerWeekController {
 
     private final PlannerWeekUseCase plannerWeeks;

@@ -25,7 +25,7 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/journal-entries")
-@Tag(name = "Journal")
+@Tag(name = "Journal entries")
 public class JournalEntryController {
 
     private final JournalEntryUseCase journalEntries;

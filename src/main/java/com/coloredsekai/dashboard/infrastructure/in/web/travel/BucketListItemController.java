@@ -25,7 +25,7 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/bucket-list-items")
-@Tag(name = "Bucket list")
+@Tag(name = "Bucket list items")
 public class BucketListItemController {
 
     private final BucketListItemUseCase bucketListItems;

@@ -22,7 +22,7 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/workout-routine")
-@Tag(name = "Workout routine")
+@Tag(name = "Workout days")
 public class WorkoutDayController {
 
     private final WorkoutDayUseCase workoutDays;

@@ -26,7 +26,7 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/grocery-items")
-@Tag(name = "Groceries")
+@Tag(name = "Grocery items")
 public class GroceryItemController {
 
     private final GroceryItemUseCase groceryItems;

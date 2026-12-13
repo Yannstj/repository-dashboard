@@ -25,7 +25,7 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/packing-items")
-@Tag(name = "Packing list")
+@Tag(name = "Packing items")
 public class PackingItemController {
 
     private final PackingItemUseCase packingItems;

@@ -24,7 +24,7 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/vision-board-images")
-@Tag(name = "Vision board")
+@Tag(name = "Vision board images")
 public class VisionBoardImageController {
 
     private final VisionBoardImageUseCase visionBoardImages;

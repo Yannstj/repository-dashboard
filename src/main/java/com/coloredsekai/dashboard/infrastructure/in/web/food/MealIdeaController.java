@@ -26,7 +26,7 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/meal-ideas")
-@Tag(name = "Meal plan")
+@Tag(name = "Meal ideas")
 public class MealIdeaController {
 
     private final MealIdeaUseCase mealIdeas;

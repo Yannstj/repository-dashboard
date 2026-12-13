@@ -26,7 +26,7 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/reading-list-items")
-@Tag(name = "Reading lists")
+@Tag(name = "Reading list items")
 public class ReadingListItemController {
 
     private final ReadingListItemUseCase readingListItems;

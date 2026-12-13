@@ -23,7 +23,7 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/planner/tasks")
-@Tag(name = "Planner")
+@Tag(name = "Planner tasks")
 public class PlannerTaskController {
 
     private final PlannerTaskUseCase plannerTasks;
