@@ -32,6 +32,21 @@ class KarateTest {
     }
 
     @Test
+    void calendar() {
+        run("calendar");
+    }
+
+    @Test
+    void masterTodos() {
+        run("master-todos");
+    }
+
+    @Test
+    void planner() {
+        run("planner");
+    }
+
+    @Test
     void web() {
         run("web");
     }

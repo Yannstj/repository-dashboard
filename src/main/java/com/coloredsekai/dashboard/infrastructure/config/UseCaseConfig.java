@@ -6,23 +6,33 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import com.coloredsekai.dashboard.application.port.in.ArchiveHabitUseCase;
+import com.coloredsekai.dashboard.application.port.in.CalendarEventUseCase;
 import com.coloredsekai.dashboard.application.port.in.CreateHabitUseCase;
 import com.coloredsekai.dashboard.application.port.in.DeleteHabitUseCase;
 import com.coloredsekai.dashboard.application.port.in.GetDailyCheckInUseCase;
 import com.coloredsekai.dashboard.application.port.in.ListActiveHabitsUseCase;
 import com.coloredsekai.dashboard.application.port.in.ListMonthEntriesUseCase;
+import com.coloredsekai.dashboard.application.port.in.MasterTodoUseCase;
+import com.coloredsekai.dashboard.application.port.in.PlannerUseCase;
 import com.coloredsekai.dashboard.application.port.in.RenameHabitUseCase;
 import com.coloredsekai.dashboard.application.port.in.SaveDailyCheckInUseCase;
 import com.coloredsekai.dashboard.application.port.in.SetHabitEntryUseCase;
+import com.coloredsekai.dashboard.application.port.out.CalendarEventRepository;
 import com.coloredsekai.dashboard.application.port.out.DailyCheckInRepository;
 import com.coloredsekai.dashboard.application.port.out.HabitEntryRepository;
 import com.coloredsekai.dashboard.application.port.out.HabitRepository;
+import com.coloredsekai.dashboard.application.port.out.MasterTodoRepository;
+import com.coloredsekai.dashboard.application.port.out.PlannerHighlightRepository;
+import com.coloredsekai.dashboard.application.port.out.PlannerTaskRepository;
 import com.coloredsekai.dashboard.application.service.ArchiveHabitService;
+import com.coloredsekai.dashboard.application.service.CalendarEventService;
 import com.coloredsekai.dashboard.application.service.CreateHabitService;
 import com.coloredsekai.dashboard.application.service.DeleteHabitService;
 import com.coloredsekai.dashboard.application.service.GetDailyCheckInService;
 import com.coloredsekai.dashboard.application.service.ListActiveHabitsService;
 import com.coloredsekai.dashboard.application.service.ListMonthEntriesService;
+import com.coloredsekai.dashboard.application.service.MasterTodoService;
+import com.coloredsekai.dashboard.application.service.PlannerService;
 import com.coloredsekai.dashboard.application.service.RenameHabitService;
 import com.coloredsekai.dashboard.application.service.SaveDailyCheckInService;
 import com.coloredsekai.dashboard.application.service.SetHabitEntryService;
@@ -80,5 +90,21 @@ class UseCaseConfig {
     @Bean
     SaveDailyCheckInUseCase saveDailyCheckInUseCase(DailyCheckInRepository dailyCheckInRepository) {
         return new SaveDailyCheckInService(dailyCheckInRepository);
+    }
+
+    @Bean
+    CalendarEventUseCase calendarEventUseCase(CalendarEventRepository calendarEventRepository) {
+        return new CalendarEventService(calendarEventRepository);
+    }
+
+    @Bean
+    MasterTodoUseCase masterTodoUseCase(MasterTodoRepository masterTodoRepository) {
+        return new MasterTodoService(masterTodoRepository);
+    }
+
+    @Bean
+    PlannerUseCase plannerUseCase(
+            PlannerTaskRepository plannerTaskRepository, PlannerHighlightRepository plannerHighlightRepository) {
+        return new PlannerService(plannerTaskRepository, plannerHighlightRepository);
     }
 }

@@ -52,11 +52,11 @@ Feature: Cocher ou décocher une habitude pour un jour
     And match response == [{ habitId: '#(habitId)', date: '#(entryDate)', done: false }]
 
   Scenario: refuse une habitude inconnue
-    Given path 'habits', unknownHabitId, 'entries', entryDate
+    Given path 'habits', unknownId, 'entries', entryDate
     And request { done: true }
     When method put
     Then status 404
-    And match response.detail == 'Habit not found: ' + unknownHabitId
+    And match response.detail == 'Habit not found: ' + unknownId
 
   Scenario: refuse une date invalide
     Given path 'habits', habitId, 'entries', 'pas-une-date'

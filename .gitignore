@@ -36,3 +36,6 @@ build/
 .env
 
 CLAUDE.local.md
+
+# CodeGraph
+.codegraph/
