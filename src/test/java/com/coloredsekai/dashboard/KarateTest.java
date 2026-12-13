@@ -62,6 +62,16 @@ class KarateTest {
     }
 
     @Test
+    void goals() {
+        run("goals");
+    }
+
+    @Test
+    void visionBoard() {
+        run("vision-board");
+    }
+
+    @Test
     void web() {
         run("web");
     }

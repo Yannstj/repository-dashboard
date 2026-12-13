@@ -33,7 +33,11 @@ Feature: Documentation de l'API
         '/journal-entries/{entryId}',
         '/priority-habits',
         '/priority-habits/{habitId}',
-        '/note-to-self'
+        '/note-to-self',
+        '/goals',
+        '/goals/{goalId}',
+        '/vision-board-images',
+        '/vision-board-images/{imageId}'
       ]
       """
 
