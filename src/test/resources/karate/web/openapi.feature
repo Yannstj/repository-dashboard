@@ -30,7 +30,9 @@ Feature: Documentation de l'API
         '/planner/highlights',
         '/planner/highlights/{highlightId}',
         '/journal-entries',
-        '/journal-entries/{entryId}'
+        '/journal-entries/{entryId}',
+        '/priority-habits',
+        '/priority-habits/{habitId}'
       ]
       """
 

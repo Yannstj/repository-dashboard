@@ -52,6 +52,11 @@ class KarateTest {
     }
 
     @Test
+    void priorityHabits() {
+        run("priority-habits");
+    }
+
+    @Test
     void web() {
         run("web");
     }

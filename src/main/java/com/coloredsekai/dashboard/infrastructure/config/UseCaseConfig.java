@@ -15,6 +15,7 @@ import com.coloredsekai.dashboard.application.port.in.ListActiveHabitsUseCase;
 import com.coloredsekai.dashboard.application.port.in.ListMonthEntriesUseCase;
 import com.coloredsekai.dashboard.application.port.in.MasterTodoUseCase;
 import com.coloredsekai.dashboard.application.port.in.PlannerUseCase;
+import com.coloredsekai.dashboard.application.port.in.PriorityHabitUseCase;
 import com.coloredsekai.dashboard.application.port.in.RenameHabitUseCase;
 import com.coloredsekai.dashboard.application.port.in.SaveDailyCheckInUseCase;
 import com.coloredsekai.dashboard.application.port.in.SetHabitEntryUseCase;
@@ -26,6 +27,7 @@ import com.coloredsekai.dashboard.application.port.out.JournalEntryRepository;
 import com.coloredsekai.dashboard.application.port.out.MasterTodoRepository;
 import com.coloredsekai.dashboard.application.port.out.PlannerHighlightRepository;
 import com.coloredsekai.dashboard.application.port.out.PlannerTaskRepository;
+import com.coloredsekai.dashboard.application.port.out.PriorityHabitRepository;
 import com.coloredsekai.dashboard.application.service.ArchiveHabitService;
 import com.coloredsekai.dashboard.application.service.CalendarEventService;
 import com.coloredsekai.dashboard.application.service.CreateHabitService;
@@ -36,6 +38,7 @@ import com.coloredsekai.dashboard.application.service.ListActiveHabitsService;
 import com.coloredsekai.dashboard.application.service.ListMonthEntriesService;
 import com.coloredsekai.dashboard.application.service.MasterTodoService;
 import com.coloredsekai.dashboard.application.service.PlannerService;
+import com.coloredsekai.dashboard.application.service.PriorityHabitService;
 import com.coloredsekai.dashboard.application.service.RenameHabitService;
 import com.coloredsekai.dashboard.application.service.SaveDailyCheckInService;
 import com.coloredsekai.dashboard.application.service.SetHabitEntryService;
@@ -114,5 +117,10 @@ class UseCaseConfig {
     @Bean
     JournalUseCase journalUseCase(JournalEntryRepository journalEntryRepository, Clock clock) {
         return new JournalService(journalEntryRepository, clock);
+    }
+
+    @Bean
+    PriorityHabitUseCase priorityHabitUseCase(PriorityHabitRepository priorityHabitRepository) {
+        return new PriorityHabitService(priorityHabitRepository);
     }
 }

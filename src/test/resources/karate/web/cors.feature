@@ -48,3 +48,4 @@ Feature: CORS
       | master-todos/some-id     | PUT    |
       | planner/tasks/some-id    | DELETE |
       | journal-entries/some-id  | PUT    |
+      | priority-habits/some-id  | DELETE |
