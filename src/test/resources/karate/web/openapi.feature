@@ -43,7 +43,9 @@ Feature: Documentation de l'API
         '/meal-ideas',
         '/meal-ideas/{mealIdeaId}',
         '/grocery-items',
-        '/grocery-items/{itemId}'
+        '/grocery-items/{itemId}',
+        '/recipes',
+        '/recipes/{recipeId}'
       ]
       """
 

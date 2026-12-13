@@ -87,6 +87,11 @@ class KarateTest {
     }
 
     @Test
+    void recipes() {
+        run("recipes");
+    }
+
+    @Test
     void web() {
         run("web");
     }

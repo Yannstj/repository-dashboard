@@ -20,6 +20,7 @@ import com.coloredsekai.dashboard.application.port.in.GroceryUseCase;
 import com.coloredsekai.dashboard.application.port.in.MealPlanUseCase;
 import com.coloredsekai.dashboard.application.port.in.NoteToSelfUseCase;
 import com.coloredsekai.dashboard.application.port.in.PriorityHabitUseCase;
+import com.coloredsekai.dashboard.application.port.in.RecipeUseCase;
 import com.coloredsekai.dashboard.application.port.in.VisionBoardUseCase;
 import com.coloredsekai.dashboard.application.port.in.WorkoutRoutineUseCase;
 import com.coloredsekai.dashboard.application.port.in.RenameHabitUseCase;
@@ -38,6 +39,7 @@ import com.coloredsekai.dashboard.application.port.out.GroceryItemRepository;
 import com.coloredsekai.dashboard.application.port.out.MealIdeaRepository;
 import com.coloredsekai.dashboard.application.port.out.NoteToSelfRepository;
 import com.coloredsekai.dashboard.application.port.out.PriorityHabitRepository;
+import com.coloredsekai.dashboard.application.port.out.RecipeRepository;
 import com.coloredsekai.dashboard.application.port.out.VisionBoardImageRepository;
 import com.coloredsekai.dashboard.application.port.out.WorkoutDayRepository;
 import com.coloredsekai.dashboard.application.service.ArchiveHabitService;
@@ -55,6 +57,7 @@ import com.coloredsekai.dashboard.application.service.GroceryService;
 import com.coloredsekai.dashboard.application.service.MealPlanService;
 import com.coloredsekai.dashboard.application.service.NoteToSelfService;
 import com.coloredsekai.dashboard.application.service.PriorityHabitService;
+import com.coloredsekai.dashboard.application.service.RecipeService;
 import com.coloredsekai.dashboard.application.service.VisionBoardService;
 import com.coloredsekai.dashboard.application.service.WorkoutRoutineService;
 import com.coloredsekai.dashboard.application.service.RenameHabitService;
@@ -170,5 +173,10 @@ class UseCaseConfig {
     @Bean
     GroceryUseCase groceryUseCase(GroceryItemRepository groceryItemRepository) {
         return new GroceryService(groceryItemRepository);
+    }
+
+    @Bean
+    RecipeUseCase recipeUseCase(RecipeRepository recipeRepository) {
+        return new RecipeService(recipeRepository);
     }
 }
