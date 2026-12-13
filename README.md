@@ -43,10 +43,10 @@ Dependency rules are enforced by ArchUnit (`ArchitectureTest`).
 Create a `.env` file at the root (ignored by git):
 
 ```properties
-DB_URL=jdbc:postgresql://localhost:5433/dashboard
+DB_URL=jdbc:postgresql://localhost:15433/dashboard
 DB_USER=dashboard
 DB_PASSWORD=change-me
-CORS_ALLOWED_ORIGINS=http://localhost:5173
+CORS_ALLOWED_ORIGINS=http://localhost:15173,http://localhost:5173
 COMPOSE_DB_USER=dashboard
 COMPOSE_DB_PASSWORD=change-me
 ```
@@ -55,11 +55,13 @@ COMPOSE_DB_PASSWORD=change-me
 
 ## Run
 
-Everything in Docker (database + API on port 8080):
+Everything in Docker (database, API, Keycloak, Mailpit and the front end, built from `../app-dashboard`):
 
 ```bash
 docker compose up --build -d
 ```
+
+Host ports are deliberately uncommon and bound to `127.0.0.1`, so they do not clash with other projects: front 15173, API 18080, Keycloak 18081, Mailpit 18025, Postgres 15433. Every service has `restart: unless-stopped`: with OrbStack (or Docker) set to start at login, the whole stack comes back on its own after a reboot.
 
 Or only the database in Docker and the API locally:
 
@@ -68,10 +70,10 @@ docker compose up -d db
 mvn spring-boot:run
 ```
 
-The database is exposed on `127.0.0.1:5433`. Flyway applies the migrations at startup.
+The database is exposed on `127.0.0.1:15433`. Flyway applies the migrations at startup.
 
-- Swagger UI: http://localhost:8080/swagger-ui.html
-- OpenAPI spec: http://localhost:8080/v3/api-docs
+- Swagger UI: http://localhost:18080/swagger-ui.html
+- OpenAPI spec: http://localhost:18080/v3/api-docs
 
 ## Authentication (Keycloak)
 
@@ -82,10 +84,10 @@ docker compose up -d db keycloak mailpit
 ```
 
 - Variables required in `.env`: `KEYCLOAK_ADMIN`, `KEYCLOAK_ADMIN_PASSWORD` (compose fails if missing). Keycloak reuses `COMPOSE_DB_USER` / `COMPOSE_DB_PASSWORD` for its own `keycloak` database.
-- Keycloak admin console: http://localhost:8081 (bound to `127.0.0.1`). Runs in `start-dev` mode: local development only.
-- Mailpit (captures all e-mails, nothing is sent out): http://localhost:8025, SMTP `mailpit:1025` inside the compose network.
-- Issuer URL: `http://localhost:8081/realms/dashboard` (discovery: `/.well-known/openid-configuration`).
-- Realm `dashboard` is imported from `keycloak/realm-dashboard.json` (no user, no secret). Public client `dashboard-front`: Authorization Code + PKCE (S256) only, redirect `http://localhost:5173/*`.
+- Keycloak admin console: http://localhost:18081 (bound to `127.0.0.1`). Runs in `start-dev` mode: local development only.
+- Mailpit (captures all e-mails, nothing is sent out): http://localhost:18025, SMTP `mailpit:1025` inside the compose network.
+- Issuer URL: `http://localhost:18081/realms/dashboard` (discovery: `/.well-known/openid-configuration`).
+- Realm `dashboard` is imported from `keycloak/realm-dashboard.json` (no user, no secret). Public client `dashboard-front`: Authorization Code + PKCE (S256) only, redirect `http://localhost:15173/*` (compose front) and `http://localhost:5173/*` (dev server).
 - Login theme: `keycloak/themes/dashboard/login` (CSS only, extends `keycloak.v2`).
 
 Create an account locally: open the registration page of the front (or `/realms/dashboard/protocol/openid-connect/registrations?...` with a PKCE challenge), register with an e-mail and a password of at least 12 characters, then open the verification e-mail in Mailpit and click the link.
