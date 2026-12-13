@@ -20,6 +20,9 @@ public interface HabitRepository {
     // Non-archived habits of a category, sorted by ascending position
     List<Habit> findAllActive(HabitCategory category);
 
+    // Non-archived habits of every category
+    List<Habit> findAllActive();
+
     // Position is unique per category among active habits
     boolean existsActiveWithPosition(int position, HabitCategory category);
 }

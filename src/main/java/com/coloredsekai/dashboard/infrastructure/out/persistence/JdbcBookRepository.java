@@ -66,6 +66,15 @@ class JdbcBookRepository implements BookRepository {
     }
 
     @Override
+    public List<Book> findFinishedBetween(LocalDate from, LocalDate to) {
+        return jdbc.sql("SELECT " + COLUMNS + " FROM books WHERE finished_on BETWEEN :from AND :to")
+                .param("from", from)
+                .param("to", to)
+                .query((rs, rowNum) -> toBook(rs))
+                .list();
+    }
+
+    @Override
     public int nextPosition() {
         return jdbc.sql("SELECT COALESCE(MAX(position), 0) + 1 FROM books")
                 .query(Integer.class)

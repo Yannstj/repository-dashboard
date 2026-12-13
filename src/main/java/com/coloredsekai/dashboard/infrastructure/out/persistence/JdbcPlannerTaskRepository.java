@@ -3,6 +3,8 @@ package com.coloredsekai.dashboard.infrastructure.out.persistence;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
@@ -27,8 +29,8 @@ class JdbcPlannerTaskRepository implements PlannerTaskRepository {
     @Override
     public void save(PlannerTask task) {
         jdbc.sql("""
-                INSERT INTO planner_tasks (id, week_start, day, label, done, position)
-                VALUES (:id, :weekStart, :day, :label, :done, :position)
+                INSERT INTO planner_tasks (id, week_start, day, label, done, position, created_at)
+                VALUES (:id, :weekStart, :day, :label, :done, :position, :createdAt)
                 ON CONFLICT (id) DO UPDATE SET label = EXCLUDED.label, done = EXCLUDED.done
                 """)
                 .param("id", task.id())
@@ -37,12 +39,13 @@ class JdbcPlannerTaskRepository implements PlannerTaskRepository {
                 .param("label", task.label())
                 .param("done", task.done())
                 .param("position", task.position())
+                .param("createdAt", task.createdAt().atOffset(ZoneOffset.UTC))
                 .update();
     }
 
     @Override
     public Optional<PlannerTask> findById(UUID id) {
-        return jdbc.sql("SELECT id, week_start, day, label, done, position FROM planner_tasks WHERE id = :id")
+        return jdbc.sql("SELECT id, week_start, day, label, done, position, created_at FROM planner_tasks WHERE id = :id")
                 .param("id", id)
                 .query((rs, rowNum) -> toTask(rs))
                 .optional();
@@ -52,7 +55,7 @@ class JdbcPlannerTaskRepository implements PlannerTaskRepository {
     @Override
     public List<PlannerTask> findByWeek(LocalDate weekStart) {
         return jdbc.sql("""
-                SELECT id, week_start, day, label, done, position
+                SELECT id, week_start, day, label, done, position, created_at
                 FROM planner_tasks
                 WHERE week_start = :weekStart
                 ORDER BY position
@@ -63,6 +66,19 @@ class JdbcPlannerTaskRepository implements PlannerTaskRepository {
                 .stream()
                 .sorted(Comparator.comparing(PlannerTask::day))
                 .toList();
+    }
+
+    @Override
+    public List<PlannerTask> findByWeeks(LocalDate firstWeekStart, LocalDate lastWeekStart) {
+        return jdbc.sql("""
+                SELECT id, week_start, day, label, done, position, created_at
+                FROM planner_tasks
+                WHERE week_start BETWEEN :first AND :last
+                """)
+                .param("first", firstWeekStart)
+                .param("last", lastWeekStart)
+                .query((rs, rowNum) -> toTask(rs))
+                .list();
     }
 
     @Override
@@ -89,6 +105,7 @@ class JdbcPlannerTaskRepository implements PlannerTaskRepository {
                 PlannerDay.fromValue(rs.getString("day")),
                 rs.getString("label"),
                 rs.getBoolean("done"),
-                rs.getInt("position"));
+                rs.getInt("position"),
+                rs.getObject("created_at", OffsetDateTime.class).toInstant());
     }
 }

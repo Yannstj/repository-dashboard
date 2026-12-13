@@ -70,6 +70,15 @@ class JdbcMediaRepository implements MediaRepository {
     }
 
     @Override
+    public List<Media> findWatchedBetween(LocalDate from, LocalDate to) {
+        return jdbc.sql("SELECT " + COLUMNS + " FROM media WHERE status = 'watched' AND watched_on BETWEEN :from AND :to")
+                .param("from", from)
+                .param("to", to)
+                .query((rs, rowNum) -> toMedia(rs))
+                .list();
+    }
+
+    @Override
     public int nextPosition() {
         return jdbc.sql("SELECT COALESCE(MAX(position), 0) + 1 FROM media")
                 .query(Integer.class)

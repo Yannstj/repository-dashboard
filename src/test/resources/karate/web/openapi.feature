@@ -57,7 +57,11 @@ Feature: API documentation
         '/bucket-list-items',
         '/bucket-list-items/{itemId}',
         '/packing-items',
-        '/packing-items/{itemId}'
+        '/packing-items/{itemId}',
+        '/stats/habits',
+        '/stats/books',
+        '/stats/media',
+        '/stats/planner'
       ]
       """
 

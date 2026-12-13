@@ -18,6 +18,9 @@ public interface PlannerTaskRepository {
     // All the week's tasks, sorted by day then position
     List<PlannerTask> findByWeek(LocalDate weekStart);
 
+    // Tasks of the weeks starting between the two Mondays (inclusive)
+    List<PlannerTask> findByWeeks(LocalDate firstWeekStart, LocalDate lastWeekStart);
+
     // Position that places a new task at the end of the day
     int nextPosition(LocalDate weekStart, PlannerDay day);
 

@@ -14,3 +14,7 @@ Feature: Shared configuration, called by the Background of each feature
     * def uniqueYear = function() { return Math.floor(Math.random() * 6000) + 3000 }
     # A Monday of a unique year: the Planner week is isolated from the other scenarios
     * def uniqueMonday = function() { return Java.type('java.time.LocalDate').of(Math.floor(Math.random() * 6000) + 3000, 1, 1).with(Java.type('java.time.temporal.TemporalAdjusters').nextOrSame(Java.type('java.time.DayOfWeek').MONDAY)).toString() }
+    # Day relative to today in UTC (the application clock), formatted yyyy-MM-dd
+    * def utcDay = function(daysAgo) { return Java.type('java.time.LocalDate').now(Java.type('java.time.ZoneOffset').UTC).minusDays(daysAgo).toString() }
+    # Monday of the current week, minus a number of weeks
+    * def utcMonday = function(weeksAgo) { return Java.type('java.time.LocalDate').now(Java.type('java.time.ZoneOffset').UTC).with(Java.type('java.time.temporal.TemporalAdjusters').previousOrSame(Java.type('java.time.DayOfWeek').MONDAY)).minusWeeks(weeksAgo).toString() }

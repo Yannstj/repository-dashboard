@@ -9,25 +9,30 @@ public final class Habit {
     private HabitName name;
     private int position;
     private final HabitCategory category;
+    private final Instant createdAt;
     private Instant archivedAt;
 
-    private Habit(HabitId id, HabitName name, int position, HabitCategory category, Instant archivedAt) {
+    private Habit(
+            HabitId id, HabitName name, int position, HabitCategory category, Instant createdAt, Instant archivedAt) {
         this.id = id;
         this.name = name;
         this.position = position;
         this.category = category;
+        this.createdAt = createdAt;
         this.archivedAt = archivedAt;
     }
 
-    public static Habit create(HabitName name, int position, HabitCategory category) {
+    public static Habit create(HabitName name, int position, HabitCategory category, Instant createdAt) {
         Objects.requireNonNull(name, "Habit name must not be null");
         Objects.requireNonNull(category, "Habit category must not be null");
-        return new Habit(HabitId.generate(), name, position, category, null);
+        Objects.requireNonNull(createdAt, "Creation date must not be null");
+        return new Habit(HabitId.generate(), name, position, category, createdAt, null);
     }
 
     // Rebuilds an existing habit (read from the database): keeps its id, unlike create
-    public static Habit restore(HabitId id, HabitName name, int position, HabitCategory category, Instant archivedAt) {
-        return new Habit(id, name, position, category, archivedAt);
+    public static Habit restore(
+            HabitId id, HabitName name, int position, HabitCategory category, Instant createdAt, Instant archivedAt) {
+        return new Habit(id, name, position, category, createdAt, archivedAt);
     }
 
     public void rename(HabitName newName) {
@@ -56,6 +61,10 @@ public final class Habit {
 
     public HabitCategory category() {
         return category;
+    }
+
+    public Instant createdAt() {
+        return createdAt;
     }
 
     public boolean isArchived() {

@@ -1,5 +1,7 @@
 package com.coloredsekai.dashboard.infrastructure.out.persistence;
 
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.List;
@@ -35,6 +37,13 @@ class JdbcHabitEntryRepository implements HabitEntryRepository {
     }
 
     @Override
+    public List<HabitEntry> findAllDone() {
+        return jdbc.sql("SELECT habit_id, entry_date, done FROM habit_entries WHERE done")
+                .query((rs, rowNum) -> toEntry(rs))
+                .list();
+    }
+
+    @Override
     public List<HabitEntry> findByMonth(YearMonth month) {
         return jdbc.sql("""
                 SELECT habit_id, entry_date, done
@@ -44,10 +53,14 @@ class JdbcHabitEntryRepository implements HabitEntryRepository {
                 """)
                 .param("from", month.atDay(1))
                 .param("to", month.atEndOfMonth())
-                .query((rs, rowNum) -> new HabitEntry(
-                        new HabitId(rs.getObject("habit_id", UUID.class)),
-                        rs.getObject("entry_date", LocalDate.class),
-                        rs.getBoolean("done")))
+                .query((rs, rowNum) -> toEntry(rs))
                 .list();
+    }
+
+    private static HabitEntry toEntry(ResultSet rs) throws SQLException {
+        return new HabitEntry(
+                new HabitId(rs.getObject("habit_id", UUID.class)),
+                rs.getObject("entry_date", LocalDate.class),
+                rs.getBoolean("done"));
     }
 }

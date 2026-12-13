@@ -1,5 +1,6 @@
 package com.coloredsekai.dashboard.application.port.out;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -15,6 +16,9 @@ public interface MediaRepository {
 
     // Sorted by position
     List<Media> findAll();
+
+    // Titles with the watched status, watched between the two days (inclusive)
+    List<Media> findWatchedBetween(LocalDate from, LocalDate to);
 
     int nextPosition();
 

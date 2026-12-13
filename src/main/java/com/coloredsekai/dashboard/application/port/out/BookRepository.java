@@ -1,5 +1,6 @@
 package com.coloredsekai.dashboard.application.port.out;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -15,6 +16,9 @@ public interface BookRepository {
 
     // Sorted by position
     List<Book> findAll();
+
+    // Books finished between the two days (inclusive)
+    List<Book> findFinishedBetween(LocalDate from, LocalDate to);
 
     int nextPosition();
 

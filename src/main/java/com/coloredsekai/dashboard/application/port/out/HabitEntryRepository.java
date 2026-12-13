@@ -12,4 +12,7 @@ public interface HabitEntryRepository {
 
     // Entries for every day of the month, sorted by date
     List<HabitEntry> findByMonth(YearMonth month);
+
+    // Every ticked day, all habits and all history
+    List<HabitEntry> findAllDone();
 }

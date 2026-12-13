@@ -1,5 +1,6 @@
 package com.coloredsekai.dashboard.application.service;
 
+import java.time.Clock;
 import java.time.LocalDate;
 import java.util.UUID;
 
@@ -18,9 +19,13 @@ public class PlannerService implements PlannerUseCase {
     private final PlannerTaskRepository taskRepository;
     private final PlannerHighlightRepository highlightRepository;
 
-    public PlannerService(PlannerTaskRepository taskRepository, PlannerHighlightRepository highlightRepository) {
+    private final Clock clock;
+
+    public PlannerService(
+            PlannerTaskRepository taskRepository, PlannerHighlightRepository highlightRepository, Clock clock) {
         this.taskRepository = taskRepository;
         this.highlightRepository = highlightRepository;
+        this.clock = clock;
     }
 
     @Override
@@ -33,7 +38,7 @@ public class PlannerService implements PlannerUseCase {
     public UUID addTask(LocalDate weekStart, PlannerDay day, String label) {
         PlannerWeek.requireMonday(weekStart);
         int position = taskRepository.nextPosition(weekStart, day);
-        PlannerTask task = new PlannerTask(UUID.randomUUID(), weekStart, day, label, false, position);
+        PlannerTask task = new PlannerTask(UUID.randomUUID(), weekStart, day, label, false, position, clock.instant());
         taskRepository.save(task);
         return task.id();
     }
@@ -42,7 +47,7 @@ public class PlannerService implements PlannerUseCase {
     public void updateTask(UUID id, String label, boolean done) {
         PlannerTask existing = findTask(id);
         taskRepository.save(
-                new PlannerTask(id, existing.weekStart(), existing.day(), label, done, existing.position()));
+                new PlannerTask(id, existing.weekStart(), existing.day(), label, done, existing.position(), existing.createdAt()));
     }
 
     @Override

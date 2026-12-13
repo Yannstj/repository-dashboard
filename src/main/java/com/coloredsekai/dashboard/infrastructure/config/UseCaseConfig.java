@@ -29,6 +29,7 @@ import com.coloredsekai.dashboard.application.port.in.RecipeUseCase;
 import com.coloredsekai.dashboard.application.port.in.RenameHabitUseCase;
 import com.coloredsekai.dashboard.application.port.in.SaveDailyCheckInUseCase;
 import com.coloredsekai.dashboard.application.port.in.SetHabitEntryUseCase;
+import com.coloredsekai.dashboard.application.port.in.StatsUseCase;
 import com.coloredsekai.dashboard.application.port.in.TripUseCase;
 import com.coloredsekai.dashboard.application.port.in.VisionBoardUseCase;
 import com.coloredsekai.dashboard.application.port.in.WorkoutRoutineUseCase;
@@ -78,6 +79,7 @@ import com.coloredsekai.dashboard.application.service.RecipeService;
 import com.coloredsekai.dashboard.application.service.RenameHabitService;
 import com.coloredsekai.dashboard.application.service.SaveDailyCheckInService;
 import com.coloredsekai.dashboard.application.service.SetHabitEntryService;
+import com.coloredsekai.dashboard.application.service.StatsService;
 import com.coloredsekai.dashboard.application.service.TripService;
 import com.coloredsekai.dashboard.application.service.VisionBoardService;
 import com.coloredsekai.dashboard.application.service.WorkoutRoutineService;
@@ -92,8 +94,8 @@ class UseCaseConfig {
     }
 
     @Bean
-    CreateHabitUseCase createHabitUseCase(HabitRepository habitRepository) {
-        return new CreateHabitService(habitRepository);
+    CreateHabitUseCase createHabitUseCase(HabitRepository habitRepository, Clock clock) {
+        return new CreateHabitService(habitRepository, clock);
     }
 
     @Bean
@@ -149,8 +151,10 @@ class UseCaseConfig {
 
     @Bean
     PlannerUseCase plannerUseCase(
-            PlannerTaskRepository plannerTaskRepository, PlannerHighlightRepository plannerHighlightRepository) {
-        return new PlannerService(plannerTaskRepository, plannerHighlightRepository);
+            PlannerTaskRepository plannerTaskRepository,
+            PlannerHighlightRepository plannerHighlightRepository,
+            Clock clock) {
+        return new PlannerService(plannerTaskRepository, plannerHighlightRepository, clock);
     }
 
     @Bean
@@ -211,6 +215,18 @@ class UseCaseConfig {
     @Bean
     MediaUseCase mediaUseCase(MediaRepository mediaRepository) {
         return new MediaService(mediaRepository);
+    }
+
+    @Bean
+    StatsUseCase statsUseCase(
+            HabitRepository habitRepository,
+            HabitEntryRepository habitEntryRepository,
+            BookRepository bookRepository,
+            MediaRepository mediaRepository,
+            PlannerTaskRepository plannerTaskRepository,
+            Clock clock) {
+        return new StatsService(
+                habitRepository, habitEntryRepository, bookRepository, mediaRepository, plannerTaskRepository, clock);
     }
 
     @Bean
