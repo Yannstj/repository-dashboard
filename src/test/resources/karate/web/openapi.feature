@@ -32,7 +32,8 @@ Feature: Documentation de l'API
         '/journal-entries',
         '/journal-entries/{entryId}',
         '/priority-habits',
-        '/priority-habits/{habitId}'
+        '/priority-habits/{habitId}',
+        '/note-to-self'
       ]
       """
 

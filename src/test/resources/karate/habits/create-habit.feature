@@ -116,10 +116,13 @@ Feature: Création d'une habitude
     Then status 201
 
     Examples:
-      | category |
-      | tracker  |
-      | morning  |
-      | evening  |
+      | category   |
+      | tracker    |
+      | morning    |
+      | afternoon  |
+      | evening    |
+      | self_care  |
+      | supplement |
 
   Scenario: une même position peut exister dans deux catégories
     * def sharedPosition = uniquePosition()

@@ -15,6 +15,7 @@ import com.coloredsekai.dashboard.application.port.in.ListActiveHabitsUseCase;
 import com.coloredsekai.dashboard.application.port.in.ListMonthEntriesUseCase;
 import com.coloredsekai.dashboard.application.port.in.MasterTodoUseCase;
 import com.coloredsekai.dashboard.application.port.in.PlannerUseCase;
+import com.coloredsekai.dashboard.application.port.in.NoteToSelfUseCase;
 import com.coloredsekai.dashboard.application.port.in.PriorityHabitUseCase;
 import com.coloredsekai.dashboard.application.port.in.RenameHabitUseCase;
 import com.coloredsekai.dashboard.application.port.in.SaveDailyCheckInUseCase;
@@ -27,6 +28,7 @@ import com.coloredsekai.dashboard.application.port.out.JournalEntryRepository;
 import com.coloredsekai.dashboard.application.port.out.MasterTodoRepository;
 import com.coloredsekai.dashboard.application.port.out.PlannerHighlightRepository;
 import com.coloredsekai.dashboard.application.port.out.PlannerTaskRepository;
+import com.coloredsekai.dashboard.application.port.out.NoteToSelfRepository;
 import com.coloredsekai.dashboard.application.port.out.PriorityHabitRepository;
 import com.coloredsekai.dashboard.application.service.ArchiveHabitService;
 import com.coloredsekai.dashboard.application.service.CalendarEventService;
@@ -38,6 +40,7 @@ import com.coloredsekai.dashboard.application.service.ListActiveHabitsService;
 import com.coloredsekai.dashboard.application.service.ListMonthEntriesService;
 import com.coloredsekai.dashboard.application.service.MasterTodoService;
 import com.coloredsekai.dashboard.application.service.PlannerService;
+import com.coloredsekai.dashboard.application.service.NoteToSelfService;
 import com.coloredsekai.dashboard.application.service.PriorityHabitService;
 import com.coloredsekai.dashboard.application.service.RenameHabitService;
 import com.coloredsekai.dashboard.application.service.SaveDailyCheckInService;
@@ -122,5 +125,10 @@ class UseCaseConfig {
     @Bean
     PriorityHabitUseCase priorityHabitUseCase(PriorityHabitRepository priorityHabitRepository) {
         return new PriorityHabitService(priorityHabitRepository);
+    }
+
+    @Bean
+    NoteToSelfUseCase noteToSelfUseCase(NoteToSelfRepository noteToSelfRepository) {
+        return new NoteToSelfService(noteToSelfRepository);
     }
 }

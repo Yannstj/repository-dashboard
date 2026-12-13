@@ -57,6 +57,11 @@ class KarateTest {
     }
 
     @Test
+    void noteToSelf() {
+        run("note-to-self");
+    }
+
+    @Test
     void web() {
         run("web");
     }
