@@ -45,7 +45,11 @@ Feature: Documentation de l'API
         '/grocery-items',
         '/grocery-items/{itemId}',
         '/recipes',
-        '/recipes/{recipeId}'
+        '/recipes/{recipeId}',
+        '/books',
+        '/books/{bookId}',
+        '/reading-list-items',
+        '/reading-list-items/{itemId}'
       ]
       """
 

@@ -92,6 +92,16 @@ class KarateTest {
     }
 
     @Test
+    void books() {
+        run("books");
+    }
+
+    @Test
+    void readingLists() {
+        run("reading-lists");
+    }
+
+    @Test
     void web() {
         run("web");
     }

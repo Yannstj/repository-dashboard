@@ -6,6 +6,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import com.coloredsekai.dashboard.application.port.in.ArchiveHabitUseCase;
+import com.coloredsekai.dashboard.application.port.in.BookUseCase;
 import com.coloredsekai.dashboard.application.port.in.CalendarEventUseCase;
 import com.coloredsekai.dashboard.application.port.in.CreateHabitUseCase;
 import com.coloredsekai.dashboard.application.port.in.DeleteHabitUseCase;
@@ -20,12 +21,14 @@ import com.coloredsekai.dashboard.application.port.in.GroceryUseCase;
 import com.coloredsekai.dashboard.application.port.in.MealPlanUseCase;
 import com.coloredsekai.dashboard.application.port.in.NoteToSelfUseCase;
 import com.coloredsekai.dashboard.application.port.in.PriorityHabitUseCase;
+import com.coloredsekai.dashboard.application.port.in.ReadingListUseCase;
 import com.coloredsekai.dashboard.application.port.in.RecipeUseCase;
 import com.coloredsekai.dashboard.application.port.in.VisionBoardUseCase;
 import com.coloredsekai.dashboard.application.port.in.WorkoutRoutineUseCase;
 import com.coloredsekai.dashboard.application.port.in.RenameHabitUseCase;
 import com.coloredsekai.dashboard.application.port.in.SaveDailyCheckInUseCase;
 import com.coloredsekai.dashboard.application.port.in.SetHabitEntryUseCase;
+import com.coloredsekai.dashboard.application.port.out.BookRepository;
 import com.coloredsekai.dashboard.application.port.out.CalendarEventRepository;
 import com.coloredsekai.dashboard.application.port.out.DailyCheckInRepository;
 import com.coloredsekai.dashboard.application.port.out.HabitEntryRepository;
@@ -39,10 +42,12 @@ import com.coloredsekai.dashboard.application.port.out.GroceryItemRepository;
 import com.coloredsekai.dashboard.application.port.out.MealIdeaRepository;
 import com.coloredsekai.dashboard.application.port.out.NoteToSelfRepository;
 import com.coloredsekai.dashboard.application.port.out.PriorityHabitRepository;
+import com.coloredsekai.dashboard.application.port.out.ReadingListItemRepository;
 import com.coloredsekai.dashboard.application.port.out.RecipeRepository;
 import com.coloredsekai.dashboard.application.port.out.VisionBoardImageRepository;
 import com.coloredsekai.dashboard.application.port.out.WorkoutDayRepository;
 import com.coloredsekai.dashboard.application.service.ArchiveHabitService;
+import com.coloredsekai.dashboard.application.service.BookService;
 import com.coloredsekai.dashboard.application.service.CalendarEventService;
 import com.coloredsekai.dashboard.application.service.CreateHabitService;
 import com.coloredsekai.dashboard.application.service.DeleteHabitService;
@@ -57,6 +62,7 @@ import com.coloredsekai.dashboard.application.service.GroceryService;
 import com.coloredsekai.dashboard.application.service.MealPlanService;
 import com.coloredsekai.dashboard.application.service.NoteToSelfService;
 import com.coloredsekai.dashboard.application.service.PriorityHabitService;
+import com.coloredsekai.dashboard.application.service.ReadingListService;
 import com.coloredsekai.dashboard.application.service.RecipeService;
 import com.coloredsekai.dashboard.application.service.VisionBoardService;
 import com.coloredsekai.dashboard.application.service.WorkoutRoutineService;
@@ -178,5 +184,15 @@ class UseCaseConfig {
     @Bean
     RecipeUseCase recipeUseCase(RecipeRepository recipeRepository) {
         return new RecipeService(recipeRepository);
+    }
+
+    @Bean
+    BookUseCase bookUseCase(BookRepository bookRepository) {
+        return new BookService(bookRepository);
+    }
+
+    @Bean
+    ReadingListUseCase readingListUseCase(ReadingListItemRepository readingListItemRepository) {
+        return new ReadingListService(readingListItemRepository);
     }
 }
