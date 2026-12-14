@@ -61,7 +61,7 @@ Everything in Docker (database, API, Keycloak, Mailpit and the front end, built 
 docker compose up --build -d
 ```
 
-Host ports are deliberately uncommon and bound to `127.0.0.1`, so they do not clash with other projects: front 15173, API 18080, Keycloak 18081, Mailpit 18025, Postgres 15433. Every service has `restart: unless-stopped`: with OrbStack (or Docker) set to start at login, the whole stack comes back on its own after a reboot.
+Host ports are deliberately uncommon and bound to `127.0.0.1`, so they do not clash with other projects: front 15173, API 18080, Keycloak 18081, Mailpit 18025, Postgres 15433. Every service has `restart: always`: with OrbStack (or Docker) set to start at login, the whole stack comes back on its own after a reboot.
 
 Or only the database in Docker and the API locally:
 
