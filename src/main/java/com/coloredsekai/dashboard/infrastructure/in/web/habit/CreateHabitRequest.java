@@ -1,6 +1,5 @@
 package com.coloredsekai.dashboard.infrastructure.in.web.habit;
 
-import com.coloredsekai.dashboard.domain.habit.Habit;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;

@@ -1,6 +1,5 @@
 package com.coloredsekai.dashboard.infrastructure.in.web.habit;
 
-import com.coloredsekai.dashboard.domain.habit.Habit;
 import com.coloredsekai.dashboard.infrastructure.in.web.shared.CreatedResponse;
 
 import java.util.List;

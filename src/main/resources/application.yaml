@@ -17,6 +17,8 @@ spring:
           jwk-set-uri: ${KEYCLOAK_JWK_SET_URI:}
 
 app:
+  # Defines the user's "today" for stats
+  timezone: ${APP_TIMEZONE:Europe/Paris}
   auth:
     # Fail-safe default: authentication is on unless AUTH_ENABLED=false
     enabled: ${AUTH_ENABLED:true}

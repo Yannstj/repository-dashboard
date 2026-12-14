@@ -18,7 +18,9 @@ import org.springframework.context.annotation.Import;
             "spring.datasource.url=jdbc:postgresql://unused",
             "spring.datasource.username=unused",
             "spring.datasource.password=unused",
-            "app.cors.allowed-origins=http://localhost:5173"
+            "app.cors.allowed-origins=http://localhost:5173",
+            // Tests always run with authentication on, whatever AUTH_ENABLED says in the local .env
+            "app.auth.enabled=true"
             // spring.security.oauth2.resourceserver.jwt.issuer-uri comes from the Keycloak container (KeycloakTestConfig)
         })
 @Import({PostgresTestConfig.class, KeycloakTestConfig.class})

@@ -29,7 +29,7 @@ Feature: Note to self, workout routine and check-ins are per user
     And match response == { content: 'Note d Alice' }
 
   Scenario: each user has their own workout routine
-    Given path 'workout-routine', 'sunday'
+    Given path 'workout-routine', 'friday'
     And request { emoji: '🧘', text: 'Yoga d Alice' }
     When method put
     Then status 204
@@ -38,9 +38,9 @@ Feature: Note to self, workout routine and check-ins are per user
     Given path 'workout-routine'
     When method get
     Then status 200
-    And match response[6] == { day: 'sunday', emoji: '', text: '' }
+    And match response[4] == { day: 'friday', emoji: '', text: '' }
 
-    Given path 'workout-routine', 'sunday'
+    Given path 'workout-routine', 'friday'
     And request { emoji: '🏊', text: 'Natation de Bob' }
     When method put
     Then status 204
@@ -49,7 +49,7 @@ Feature: Note to self, workout routine and check-ins are per user
     Given path 'workout-routine'
     When method get
     Then status 200
-    And match response[6] == { day: 'sunday', emoji: '🧘', text: 'Yoga d Alice' }
+    And match response[4] == { day: 'friday', emoji: '🧘', text: 'Yoga d Alice' }
 
   Scenario: each user has their own check-in for the same day
     * def checkInDate = uniqueYear() + '-04-20'

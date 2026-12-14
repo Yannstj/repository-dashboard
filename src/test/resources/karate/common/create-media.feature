@@ -8,7 +8,7 @@ Feature: Creates a series or a movie, reusable by other scenarios
     * def mediaGenre = karate.get('mediaGenre', 'Comedy')
     * def mediaRating = karate.get('mediaRating', 8)
     * def mediaStatus = karate.get('mediaStatus', 'watched')
-    * def mediaWatchedOn = karate.get('mediaWatchedOn', null)
+    * def mediaWatchedOn = karate.get('mediaWatchedOn', '2026-12-12')
     * def mediaReview = karate.get('mediaReview', 'Super')
 
     Given url baseUrl

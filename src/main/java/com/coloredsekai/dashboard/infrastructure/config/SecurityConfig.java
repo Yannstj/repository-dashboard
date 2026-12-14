@@ -1,5 +1,6 @@
 package com.coloredsekai.dashboard.infrastructure.config;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -17,6 +18,13 @@ import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWrite
 @Configuration
 @ConditionalOnProperty(name = "app.auth.enabled", havingValue = "true", matchIfMissing = true)
 class SecurityConfig {
+
+    // Without an issuer, the JWT decoder would not check the "iss" claim: refuse to start instead
+    SecurityConfig(@Value("${spring.security.oauth2.resourceserver.jwt.issuer-uri:}") String issuerUri) {
+        if (issuerUri.isBlank()) {
+            throw new IllegalStateException("KEYCLOAK_ISSUER_URI is required when authentication is enabled");
+        }
+    }
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http, AuthenticationEntryPoint entryPoint) throws Exception {

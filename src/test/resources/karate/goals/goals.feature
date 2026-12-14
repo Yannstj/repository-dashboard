@@ -99,7 +99,7 @@ Feature: Goals
     When method post
     Then status 400
 
-  Scenario: rejects an image URL that is not http(s) or is too long
+  Scenario: rejects an image URL that is not http(s), has spaces or is too long
     * def tooLongUrl = 'https://exemple.fr/' + 'x'.repeat(2000)
 
     Given path 'goals'
@@ -107,6 +107,16 @@ Feature: Goals
     When method post
     Then status 400
     And match response.detail == 'Image URL must start with http:// or https://'
+
+    Given path 'goals'
+    And request { horizon: 'short_term', title: 'Objectif', imageUrl: 'http://' }
+    When method post
+    Then status 400
+
+    Given path 'goals'
+    And request { horizon: 'short_term', title: 'Objectif', imageUrl: 'https://a b' }
+    When method post
+    Then status 400
 
     Given path 'goals'
     And request { horizon: 'short_term', title: 'Objectif', imageUrl: '#(tooLongUrl)' }

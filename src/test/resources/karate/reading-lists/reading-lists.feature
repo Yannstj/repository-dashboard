@@ -31,6 +31,14 @@ Feature: Reading lists
     Then status 200
     And match response contains { id: '#(createdItem.readingItemId)', list: 'current', emoji: '📖', text: '' }
 
+  Scenario: trims the emoji
+    * def createdItem = call read('classpath:karate/common/create-reading-list-item.feature') { readingEmoji: '  📖 ', readingText: '' }
+
+    Given path 'reading-list-items'
+    When method get
+    Then status 200
+    And match response contains { id: '#(createdItem.readingItemId)', list: 'current', emoji: '📖', text: '' }
+
   Scenario: updates the emoji and text without changing the list
     * def createdItem = call read('classpath:karate/common/create-reading-list-item.feature') { readingList: 'up_next' }
 

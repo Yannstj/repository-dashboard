@@ -36,16 +36,16 @@ services:
       DB_USER: ${COMPOSE_DB_USER}
       DB_PASSWORD: ${COMPOSE_DB_PASSWORD}
       CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:?CORS_ALLOWED_ORIGINS manquant dans .env}
+      # false (set in .env): no login, one fixed user, local use only. Missing = authentication on
+      AUTH_ENABLED: ${AUTH_ENABLED:-true}
       # Must equal the "iss" claim of the tokens (the URL used by the browser) ...
-      # false: no login, one fixed user (local use). Keycloak and Mailpit then stay off
-      AUTH_ENABLED: ${AUTH_ENABLED:-false}
       KEYCLOAK_ISSUER_URI: ${KEYCLOAK_ISSUER_URI:-}
       # ... while the signing keys are fetched through the compose network
       KEYCLOAK_JWK_SET_URI: http://keycloak:8081/realms/dashboard/protocol/openid-connect/certs
 
   keycloak:
     image: quay.io/keycloak/keycloak:26.6.0
-    # Only started with AUTH_ENABLED=true and COMPOSE_PROFILES=auth in .env
+    # Only started with COMPOSE_PROFILES=auth in .env (together with AUTH_ENABLED=true)
     profiles: [auth]
     restart: always
     # start-dev: dev only (HTTP, no hostname checks). Realm is imported once, if absent
@@ -84,7 +84,13 @@ services:
         VITE_API_URL: http://localhost:18080
         VITE_OIDC_AUTHORITY: http://localhost:18081/realms/dashboard
         VITE_OIDC_CLIENT_ID: dashboard-front
-        VITE_AUTH_ENABLED: ${AUTH_ENABLED:-false}
+        VITE_AUTH_ENABLED: ${AUTH_ENABLED:-true}
+        # Spotify playlist ids (optional, from .env): empty = "not configured" card
+        VITE_SPOTIFY_JOURNAL_PLAYLIST_ID: ${VITE_SPOTIFY_JOURNAL_PLAYLIST_ID:-}
+        VITE_SPOTIFY_PLANNER_PLAYLIST_ID: ${VITE_SPOTIFY_PLANNER_PLAYLIST_ID:-}
+        VITE_SPOTIFY_WORKOUTS_PLAYLIST_ID: ${VITE_SPOTIFY_WORKOUTS_PLAYLIST_ID:-}
+        VITE_SPOTIFY_RECIPES_PLAYLIST_ID: ${VITE_SPOTIFY_RECIPES_PLAYLIST_ID:-}
+        VITE_SPOTIFY_BOOKS_PLAYLIST_ID: ${VITE_SPOTIFY_BOOKS_PLAYLIST_ID:-}
     restart: always
     ports:
       - "127.0.0.1:15173:8080"

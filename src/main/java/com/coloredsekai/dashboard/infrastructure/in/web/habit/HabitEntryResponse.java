@@ -1,6 +1,5 @@
 package com.coloredsekai.dashboard.infrastructure.in.web.habit;
 
-import com.coloredsekai.dashboard.domain.habit.Habit;
 
 import java.time.LocalDate;
 import java.util.UUID;

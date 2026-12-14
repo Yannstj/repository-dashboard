@@ -27,7 +27,7 @@ Feature: Series and movies
 
   Scenario Outline: accepts status <status>
     Given path 'media'
-    And request { kind: 'tv', title: 'Titre', status: '<status>' }
+    And request { kind: 'tv', title: 'Titre', status: '<status>', watchedOn: '2026-12-12' }
     When method post
     Then status 201
 
@@ -164,6 +164,20 @@ Feature: Series and movies
     And request { kind: 'tv', title: 'Titre', watchedOn: 'hier' }
     When method post
     Then status 400
+
+  Scenario: rejects a watched title without watched date
+    Given path 'media'
+    And request { kind: 'tv', title: 'Titre', status: 'watched' }
+    When method post
+    Then status 400
+    And match response.detail == 'A watched title needs a watched date'
+
+    * def createdMedia = call read('classpath:karate/common/create-media.feature') { mediaStatus: 'watchlist' }
+    Given path 'media', createdMedia.mediaId
+    And request { title: 'Titre', status: 'watched' }
+    When method put
+    Then status 400
+    And match response.detail == 'A watched title needs a watched date'
 
   Scenario: returns 404 for an unknown title
     Given path 'media', unknownId

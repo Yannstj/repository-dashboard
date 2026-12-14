@@ -40,6 +40,9 @@ public record Media(
         if (rating < 0 || rating > MAX_RATING) {
             throw new IllegalArgumentException("Rating must be between 0 and " + MAX_RATING);
         }
+        if (status == WatchStatus.WATCHED && watchedOn == null) {
+            throw new IllegalArgumentException("A watched title needs a watched date");
+        }
         review = review == null ? "" : review;
         if (review.length() > MAX_REVIEW_LENGTH) {
             throw new IllegalArgumentException("Review must not exceed " + MAX_REVIEW_LENGTH + " characters");

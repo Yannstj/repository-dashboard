@@ -94,8 +94,8 @@ Feature: Habits, entries and statistics are private to each user
     Then status 201
 
   Scenario: statistics only count the data of the user
-    * def currentYear = parseInt(utcDay(0).substring(0, 4))
-    * call read('classpath:karate/common/tick-entry.feature') { habitId: '#(habitId)', entryDate: '#(utcDay(0))' }
+    * def currentYear = parseInt(localDay(0).substring(0, 4))
+    * call read('classpath:karate/common/tick-entry.feature') { habitId: '#(habitId)', entryDate: '#(localDay(0))' }
     # 2023 is used by no other feature (see stats/)
     * call read('classpath:karate/common/create-book.feature') { bookFinishedOn: '2023-05-01', bookRating: 5 }
     * call read('classpath:karate/common/create-media.feature') { mediaStatus: 'watched', mediaWatchedOn: '2023-05-01', mediaRating: 8 }
@@ -138,7 +138,7 @@ Feature: Habits, entries and statistics are private to each user
     And match response.tvShows == 0
 
   Scenario: statistics of the planner only count the tasks of the user
-    * def weekStart = utcMonday(0)
+    * def weekStart = localMonday(0)
     * call read('classpath:karate/common/create-planner-task.feature') { weekStart: '#(weekStart)' }
 
     Given path 'stats', 'planner'

@@ -79,9 +79,9 @@ The database is exposed on `127.0.0.1:15433`. Flyway applies the migrations at s
 
 Accounts are handled by Keycloak: the API and the front never see a password.
 
-Authentication can be switched off for local use with `AUTH_ENABLED=false` in `.env` (the default of `compose.yaml`; the API itself defaults to `true`). The API is then open, every row belongs to one fixed user (`00000000-0000-0000-0000-000000000001`), and Keycloak and Mailpit are not started. The front reads the same switch (`VITE_AUTH_ENABLED`, set by the compose build). Never use it on a deployed API.
+Authentication can be switched off for local use with `AUTH_ENABLED=false` in `.env` (without it, authentication stays on). The API is then open, every row belongs to one fixed user (`00000000-0000-0000-0000-000000000001`), and Keycloak and Mailpit are not started. The front reads the same switch (`VITE_AUTH_ENABLED`, set by the compose build). Never use it on a deployed API.
 
-To turn authentication on, set `AUTH_ENABLED=true`, `COMPOSE_PROFILES=auth` and `KEYCLOAK_ISSUER_URI` in `.env`, then rebuild (`docker compose up --build -d`). Data created while it was off belongs to the fixed user: reassign it with an `UPDATE ... SET user_id` on each table.
+To turn authentication on, set `AUTH_ENABLED=true`, `COMPOSE_PROFILES=auth` and `KEYCLOAK_ISSUER_URI` in `.env`, then rebuild (`docker compose up --build -d`). Data created while it was off belongs to the fixed user: reassign it with an `UPDATE ... SET user_id` on each table, before the real account creates any data (some tables have per-user unique keys, a clash would make the update fail).
 
 ```bash
 docker compose --profile auth up -d db keycloak mailpit

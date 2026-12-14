@@ -72,14 +72,14 @@ Feature: Authentication
     Then status 401
     And match response == problem
 
-  Scenario: refuses an expired token
+  Scenario: refuses a token with altered claims (exp), invalid signature
     * def expiredToken = tamper(aliceToken, { exp: 1000000000 })
     * configure headers = { Authorization: '#("Bearer " + expiredToken)' }
     Given path 'journal-entries'
     When method get
     Then status 401
 
-  Scenario: refuses a token claiming another issuer
+  Scenario: refuses a token with altered claims (iss), invalid signature
     * def foreignToken = tamper(aliceToken, { iss: 'http://evil.example/realms/dashboard' })
     * configure headers = { Authorization: '#("Bearer " + foreignToken)' }
     Given path 'journal-entries'

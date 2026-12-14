@@ -12,7 +12,8 @@ public record ReadingListItem(UUID id, ReadingList list, String emoji, String te
     public ReadingListItem {
         Objects.requireNonNull(id, "Reading list item id must not be null");
         Objects.requireNonNull(list, "Reading list must not be null");
-        if (emoji == null || emoji.isBlank() || emoji.length() > MAX_EMOJI_LENGTH) {
+        emoji = emoji == null ? "" : emoji.strip();
+        if (emoji.isEmpty() || emoji.length() > MAX_EMOJI_LENGTH) {
             throw new IllegalArgumentException("Emoji must be between 1 and " + MAX_EMOJI_LENGTH + " characters");
         }
         text = text == null ? "" : text;

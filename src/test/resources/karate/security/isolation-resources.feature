@@ -163,3 +163,281 @@ Feature: Resources are private to each user
     When method get
     Then status 200
     And match response.tasks[*].label == ['Tâche secrète']
+
+  Scenario: recipes
+    * def created = call read('classpath:karate/common/create-recipe.feature') { recipeTitle: 'Recette secrète' }
+    * def recipeId = created.recipeId
+    * configure headers = bob
+
+    Given path 'recipes'
+    When method get
+    Then status 200
+    And match response[*].id !contains recipeId
+
+    Given path 'recipes', recipeId
+    When method get
+    Then status 404
+
+    Given path 'recipes', recipeId
+    And request { title: 'Piratée', mealType: 'dinner', imageUrl: '', ingredients: '', instructions: '' }
+    When method put
+    Then status 404
+
+    Given path 'recipes', recipeId
+    When method delete
+    Then status 404
+
+    * configure headers = alice
+    Given path 'recipes'
+    When method get
+    Then status 200
+    And match response[*].id contains recipeId
+
+  Scenario: meal ideas
+    * def created = call read('classpath:karate/common/create-meal-idea.feature') { mealName: 'Idée secrète' }
+    * def mealIdeaId = created.mealIdeaId
+    * configure headers = bob
+
+    Given path 'meal-ideas'
+    When method get
+    Then status 200
+    And match response[*].id !contains mealIdeaId
+
+    Given path 'meal-ideas', mealIdeaId
+    And request { name: 'Piratée' }
+    When method put
+    Then status 404
+
+    Given path 'meal-ideas', mealIdeaId
+    When method delete
+    Then status 404
+
+    * configure headers = alice
+    Given path 'meal-ideas'
+    When method get
+    Then status 200
+    And match response[*].id contains mealIdeaId
+
+  Scenario: grocery items
+    * def created = call read('classpath:karate/common/create-grocery-item.feature') { groceryLabel: 'Course secrète' }
+    * def groceryItemId = created.groceryItemId
+    * configure headers = bob
+
+    Given path 'grocery-items'
+    When method get
+    Then status 200
+    And match response[*].id !contains groceryItemId
+
+    Given path 'grocery-items', groceryItemId
+    And request { label: 'Piratée', done: true }
+    When method put
+    Then status 404
+
+    Given path 'grocery-items', groceryItemId
+    When method delete
+    Then status 404
+
+    * configure headers = alice
+    Given path 'grocery-items'
+    When method get
+    Then status 200
+    And match response[*].id contains groceryItemId
+
+  Scenario: reading list items
+    * def created = call read('classpath:karate/common/create-reading-list-item.feature') { readingText: 'Lecture secrète' }
+    * def readingItemId = created.readingItemId
+    * configure headers = bob
+
+    Given path 'reading-list-items'
+    When method get
+    Then status 200
+    And match response[*].id !contains readingItemId
+
+    Given path 'reading-list-items', readingItemId
+    And request { emoji: '💥', text: 'Piratée' }
+    When method put
+    Then status 404
+
+    Given path 'reading-list-items', readingItemId
+    When method delete
+    Then status 404
+
+    * configure headers = alice
+    Given path 'reading-list-items'
+    When method get
+    Then status 200
+    And match response[*].id contains readingItemId
+
+  Scenario: vision board images
+    * def created = call read('classpath:karate/common/create-vision-board-image.feature')
+    * def visionImageId = created.visionImageId
+    * configure headers = bob
+
+    Given path 'vision-board-images'
+    When method get
+    Then status 200
+    And match response[*].id !contains visionImageId
+
+    Given path 'vision-board-images', visionImageId
+    When method delete
+    Then status 404
+
+    * configure headers = alice
+    Given path 'vision-board-images'
+    When method get
+    Then status 200
+    And match response[*].id contains visionImageId
+
+  Scenario: bucket list items
+    * def created = call read('classpath:karate/common/create-bucket-list-item.feature') { itemLabel: 'Souhait secret' }
+    * def itemId = created.itemId
+    * configure headers = bob
+
+    Given path 'bucket-list-items'
+    When method get
+    Then status 200
+    And match response[*].id !contains itemId
+
+    Given path 'bucket-list-items', itemId
+    And request { label: 'Piraté', done: true }
+    When method put
+    Then status 404
+
+    Given path 'bucket-list-items', itemId
+    When method delete
+    Then status 404
+
+    * configure headers = alice
+    Given path 'bucket-list-items'
+    When method get
+    Then status 200
+    And match response[*].id contains itemId
+
+  Scenario: packing items
+    * def created = call read('classpath:karate/common/create-packing-item.feature') { itemLabel: 'Objet secret' }
+    * def itemId = created.itemId
+    * configure headers = bob
+
+    Given path 'packing-items'
+    When method get
+    Then status 200
+    And match response[*].id !contains itemId
+
+    Given path 'packing-items', itemId
+    And request { label: 'Piraté', notes: '', done: true }
+    When method put
+    Then status 404
+
+    Given path 'packing-items', itemId
+    When method delete
+    Then status 404
+
+    * configure headers = alice
+    Given path 'packing-items'
+    When method get
+    Then status 200
+    And match response[*].id contains itemId
+
+  Scenario: master todos
+    * def created = call read('classpath:karate/common/create-master-todo.feature') { todoLabel: 'Tâche secrète' }
+    * def todoId = created.todoId
+    * configure headers = bob
+
+    Given path 'master-todos'
+    When method get
+    Then status 200
+    And match response[*].id !contains todoId
+
+    Given path 'master-todos', todoId
+    And request { label: 'Piratée', done: true }
+    When method put
+    Then status 404
+
+    Given path 'master-todos', todoId
+    When method delete
+    Then status 404
+
+    * configure headers = alice
+    Given path 'master-todos'
+    When method get
+    Then status 200
+    And match response[*].id contains todoId
+
+  Scenario: calendar events
+    * def eventDate = uniqueYear() + '-05-10'
+    * def created = call read('classpath:karate/common/create-calendar-event.feature') { eventDate: '#(eventDate)', eventTitle: 'Événement secret' }
+    * def eventId = created.eventId
+    * configure headers = bob
+
+    Given path 'calendar-events'
+    And param month = eventDate.substring(0, 7)
+    When method get
+    Then status 200
+    And match response[*].id !contains eventId
+
+    Given path 'calendar-events', eventId
+    And request { title: 'Piraté', status: 'done', comment: '' }
+    When method put
+    Then status 404
+
+    Given path 'calendar-events', eventId
+    When method delete
+    Then status 404
+
+    * configure headers = alice
+    Given path 'calendar-events'
+    And param month = eventDate.substring(0, 7)
+    When method get
+    Then status 200
+    And match response[*].id contains eventId
+
+  Scenario: planner highlights
+    * def weekStart = uniqueMonday()
+    * def created = call read('classpath:karate/common/create-planner-highlight.feature') { weekStart: '#(weekStart)', highlightText: 'Priorité secrète' }
+    * def highlightId = created.highlightId
+    * configure headers = bob
+
+    Given path 'planner', 'weeks', weekStart
+    When method get
+    Then status 200
+    And match response.highlights[*].id !contains highlightId
+
+    Given path 'planner', 'highlights', highlightId
+    And request { emoji: '💥', text: 'Piratée' }
+    When method put
+    Then status 404
+
+    Given path 'planner', 'highlights', highlightId
+    When method delete
+    Then status 404
+
+    * configure headers = alice
+    Given path 'planner', 'weeks', weekStart
+    When method get
+    Then status 200
+    And match response.highlights[*].id contains highlightId
+
+  Scenario: priority habits
+    * def created = call read('classpath:karate/common/create-priority-habit.feature') { priorityText: 'Priorité secrète' }
+    * def priorityId = created.priorityId
+    * configure headers = bob
+
+    Given path 'priority-habits'
+    When method get
+    Then status 200
+    And match response[*].id !contains priorityId
+
+    Given path 'priority-habits', priorityId
+    And request { emoji: '💥', text: 'Piratée' }
+    When method put
+    Then status 404
+
+    Given path 'priority-habits', priorityId
+    When method delete
+    Then status 404
+
+    * configure headers = alice
+    Given path 'priority-habits'
+    When method get
+    Then status 200
+    And match response[*].id contains priorityId

@@ -72,9 +72,12 @@ public class StatsService implements StatsUseCase {
         List<HabitRate> habitRates = new ArrayList<>();
         for (Habit habit : habitRepository.findAllActive()) {
             Set<LocalDate> days = doneDays.getOrDefault(habit.id(), Set.of());
-            // A habit only counts from the day it was created, and never in the future
-            LocalDate createdOn = LocalDate.ofInstant(habit.createdAt(), clock.getZone());
-            LocalDate first = max(createdOn, LocalDate.of(year, 1, 1));
+            // A habit counts from its creation day (or its oldest tick, if earlier), and never in the future
+            LocalDate start = LocalDate.ofInstant(habit.createdAt(), clock.getZone());
+            for (LocalDate day : days) {
+                start = min(start, day);
+            }
+            LocalDate first = max(start, LocalDate.of(year, 1, 1));
             LocalDate last = min(today, LocalDate.of(year, 12, 31));
             int done = 0;
             int possible = 0;
