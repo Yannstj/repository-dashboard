@@ -37,12 +37,16 @@ services:
       DB_PASSWORD: ${COMPOSE_DB_PASSWORD}
       CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:?CORS_ALLOWED_ORIGINS manquant dans .env}
       # Must equal the "iss" claim of the tokens (the URL used by the browser) ...
-      KEYCLOAK_ISSUER_URI: ${KEYCLOAK_ISSUER_URI:?KEYCLOAK_ISSUER_URI manquant dans .env}
+      # false: no login, one fixed user (local use). Keycloak and Mailpit then stay off
+      AUTH_ENABLED: ${AUTH_ENABLED:-false}
+      KEYCLOAK_ISSUER_URI: ${KEYCLOAK_ISSUER_URI:-}
       # ... while the signing keys are fetched through the compose network
       KEYCLOAK_JWK_SET_URI: http://keycloak:8081/realms/dashboard/protocol/openid-connect/certs
 
   keycloak:
     image: quay.io/keycloak/keycloak:26.6.0
+    # Only started with AUTH_ENABLED=true and COMPOSE_PROFILES=auth in .env
+    profiles: [auth]
     restart: always
     # start-dev: dev only (HTTP, no hostname checks). Realm is imported once, if absent
     command: start-dev --import-realm
@@ -66,6 +70,7 @@ services:
   # Local SMTP sink: verification and reset e-mails are read in the UI
   mailpit:
     image: axllent/mailpit:v1.31
+    profiles: [auth]
     restart: always
     ports:
       - "127.0.0.1:18025:8025"
@@ -79,6 +84,7 @@ services:
         VITE_API_URL: http://localhost:18080
         VITE_OIDC_AUTHORITY: http://localhost:18081/realms/dashboard
         VITE_OIDC_CLIENT_ID: dashboard-front
+        VITE_AUTH_ENABLED: ${AUTH_ENABLED:-false}
     restart: always
     ports:
       - "127.0.0.1:15173:8080"

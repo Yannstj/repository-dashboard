@@ -1,5 +1,6 @@
 package com.coloredsekai.dashboard.infrastructure.config;
 
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -12,7 +13,9 @@ import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWrite
 
 // The API is an OAuth2 resource server: Keycloak authenticates the users and signs RS256 JWTs;
 // the API only validates signature, issuer (spring.security.oauth2.resourceserver.jwt.issuer-uri) and expiration
+// Active unless AUTH_ENABLED=false (see OpenSecurityConfig)
 @Configuration
+@ConditionalOnProperty(name = "app.auth.enabled", havingValue = "true", matchIfMissing = true)
 class SecurityConfig {
 
     @Bean
