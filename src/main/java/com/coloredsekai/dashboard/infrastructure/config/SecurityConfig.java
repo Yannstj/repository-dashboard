@@ -29,7 +29,7 @@ class SecurityConfig {
             @Value("${spring.security.oauth2.resourceserver.jwt.issuer-uri:}") String issuerUri) throws Exception {
         http
                 // Bearer token in a header, no cookie: nothing for a CSRF attack to ride on
-                .csrf(csrf -> csrf.disable())
+                .csrf(csrf -> csrf.disable()) // NOSONAR S4502: stateless API, Bearer token, no cookie
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 // Uses the CORS rules of CorsConfig; the preflight is answered before authentication
                 .cors(Customizer.withDefaults())
