@@ -20,8 +20,11 @@ import org.springframework.context.annotation.Import;
             "spring.datasource.password=unused",
             "app.cors.allowed-origins=http://localhost:5173",
             // Tests always run with authentication on, whatever AUTH_ENABLED says in the local .env
-            "app.auth.enabled=true"
-            // spring.security.oauth2.resourceserver.jwt.issuer-uri comes from the Keycloak container (KeycloakTestConfig)
+            "app.auth.enabled=true",
+            // Spring Boot decides at startup whether to create the JwtDecoder, from this property: it must be
+            // non-empty (a CI without .env gets an empty default). The real issuer comes from the Keycloak
+            // container (KeycloakTestConfig) and replaces this value before the first request
+            "spring.security.oauth2.resourceserver.jwt.issuer-uri=http://replaced-by-keycloak-test-config"
         })
 @Import({PostgresTestConfig.class, KeycloakTestConfig.class})
 public @interface IntegrationTest {
