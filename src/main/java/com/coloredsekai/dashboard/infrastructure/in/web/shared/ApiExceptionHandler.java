@@ -4,6 +4,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
 import com.coloredsekai.dashboard.application.exception.HabitArchivedException;
 import com.coloredsekai.dashboard.application.exception.PositionAlreadyTakenException;
@@ -26,6 +27,11 @@ class ApiExceptionHandler {
     @ExceptionHandler(HabitArchivedException.class)
     ProblemDetail handleHabitArchived(HabitArchivedException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());
+    }
+
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    ProblemDetail handleUploadTooLarge(MaxUploadSizeExceededException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.PAYLOAD_TOO_LARGE, "Image must not exceed 5 MB");
     }
 
     @ExceptionHandler(ResourceNotFoundException.class)

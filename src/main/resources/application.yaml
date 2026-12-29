@@ -1,3 +1,9 @@
+server:
+  tomcat:
+    # Tomcat cuts the connection of an oversized upload unless it can read the rest of it:
+    # without this, the client gets a broken pipe instead of the 413 answer
+    max-swallow-size: 10MB
+
 spring:
   application:
     name: daily-dashboard
@@ -7,6 +13,11 @@ spring:
     url: ${DB_URL}
     username: ${DB_USER}
     password: ${DB_PASSWORD}
+  servlet:
+    multipart:
+      # An upload larger than the image limit (5 MB) is refused before it is read
+      max-file-size: 5MB
+      max-request-size: 6MB
   security:
     oauth2:
       resourceserver:
@@ -22,5 +33,7 @@ app:
   auth:
     # Fail-safe default: authentication is on unless AUTH_ENABLED=false
     enabled: ${AUTH_ENABLED:true}
+  storage:
+    images-dir: ${IMAGES_DIR:./data/images}
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS}

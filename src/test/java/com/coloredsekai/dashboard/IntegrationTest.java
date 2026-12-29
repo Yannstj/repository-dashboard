@@ -19,6 +19,8 @@ import org.springframework.context.annotation.Import;
             "spring.datasource.username=unused",
             "spring.datasource.password=unused",
             "app.cors.allowed-origins=http://localhost:5173",
+            // Wiped by `mvn clean`
+            "app.storage.images-dir=target/test-images",
             // Tests always run with authentication on, whatever AUTH_ENABLED says in the local .env
             "app.auth.enabled=true",
             // Spring Boot decides at startup whether to create the JwtDecoder, from this property: it must be

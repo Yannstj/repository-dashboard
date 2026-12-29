@@ -29,6 +29,7 @@ import com.coloredsekai.dashboard.application.port.in.ReadingListItemUseCase;
 import com.coloredsekai.dashboard.application.port.in.RecipeUseCase;
 import com.coloredsekai.dashboard.application.port.in.StatsUseCase;
 import com.coloredsekai.dashboard.application.port.in.TripUseCase;
+import com.coloredsekai.dashboard.application.port.in.UserImageUseCase;
 import com.coloredsekai.dashboard.application.port.in.VisionBoardImageUseCase;
 import com.coloredsekai.dashboard.application.port.in.WorkoutDayUseCase;
 import com.coloredsekai.dashboard.application.port.out.BookRepository;
@@ -39,6 +40,7 @@ import com.coloredsekai.dashboard.application.port.out.GoalRepository;
 import com.coloredsekai.dashboard.application.port.out.GroceryItemRepository;
 import com.coloredsekai.dashboard.application.port.out.HabitEntryRepository;
 import com.coloredsekai.dashboard.application.port.out.HabitRepository;
+import com.coloredsekai.dashboard.application.port.out.ImageStorage;
 import com.coloredsekai.dashboard.application.port.out.JournalEntryRepository;
 import com.coloredsekai.dashboard.application.port.out.MasterTodoRepository;
 import com.coloredsekai.dashboard.application.port.out.MealIdeaRepository;
@@ -51,6 +53,7 @@ import com.coloredsekai.dashboard.application.port.out.PriorityHabitRepository;
 import com.coloredsekai.dashboard.application.port.out.ReadingListItemRepository;
 import com.coloredsekai.dashboard.application.port.out.RecipeRepository;
 import com.coloredsekai.dashboard.application.port.out.TripRepository;
+import com.coloredsekai.dashboard.application.port.out.UserImageRepository;
 import com.coloredsekai.dashboard.application.port.out.VisionBoardImageRepository;
 import com.coloredsekai.dashboard.application.port.out.WorkoutDayRepository;
 import com.coloredsekai.dashboard.application.service.food.GroceryItemService;
@@ -61,6 +64,7 @@ import com.coloredsekai.dashboard.application.service.goal.VisionBoardImageServi
 import com.coloredsekai.dashboard.application.service.habit.HabitEntryService;
 import com.coloredsekai.dashboard.application.service.habit.HabitService;
 import com.coloredsekai.dashboard.application.service.habit.PriorityHabitService;
+import com.coloredsekai.dashboard.application.service.image.UserImageService;
 import com.coloredsekai.dashboard.application.service.journal.DailyCheckInService;
 import com.coloredsekai.dashboard.application.service.journal.JournalEntryService;
 import com.coloredsekai.dashboard.application.service.journal.NoteToSelfService;
@@ -215,5 +219,11 @@ class UseCaseConfig {
     @Bean
     PackingItemUseCase packingItemUseCase(PackingItemRepository packingItemRepository) {
         return new PackingItemService(packingItemRepository);
+    }
+
+    @Bean
+    UserImageUseCase userImageUseCase(
+            UserImageRepository userImageRepository, ImageStorage imageStorage, Clock clock) {
+        return new UserImageService(userImageRepository, imageStorage, clock);
     }
 }

@@ -12,6 +12,8 @@ WORKDIR /app
 
 # A container must not run as root
 RUN useradd --system --no-create-home appuser
+# Mounted as a volume: a new volume takes the owner of this directory
+RUN mkdir -p /data/images && chown appuser /data/images
 USER appuser
 
 COPY --from=build /build/target/*.jar app.jar

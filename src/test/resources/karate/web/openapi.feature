@@ -16,6 +16,8 @@ Feature: API documentation
       """
       [
         '/habits',
+        '/images',
+        '/images/{imageId}',
         '/habits/{habitId}',
         '/habits/entries',
         '/habits/{habitId}/name',

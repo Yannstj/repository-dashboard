@@ -42,6 +42,7 @@ Feature: Authentication
       | trips                      |
       | bucket-list-items          |
       | packing-items              |
+      | images                     |
       | stats/habits               |
 
   Scenario: refuses a write without token (no CSRF token needed, only the Bearer token)

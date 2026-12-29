@@ -441,3 +441,31 @@ Feature: Resources are private to each user
     When method get
     Then status 200
     And match response[*].id contains priorityId
+
+  Scenario: images
+    * def uploaded = call read('classpath:karate/common/upload-image.feature') { imageKind: 'banner' }
+    * def imageId = uploaded.uploadedImageId
+    * configure headers = bob
+
+    Given path 'images'
+    When method get
+    Then status 200
+    And match response[*].id !contains imageId
+
+    Given path 'images', imageId
+    When method get
+    Then status 404
+
+    # Resetting or replacing the banner of Bob leaves the one of Alice untouched
+    Given path 'images'
+    And param kind = 'banner'
+    When method delete
+    Then status 204
+
+    * call read('classpath:karate/common/upload-image.feature') { imageKind: 'banner', imageFile: 'pixel.jpg', imageContentType: 'image/jpeg' }
+
+    * configure headers = alice
+    Given path 'images', imageId
+    When method get
+    Then status 200
+    And match header Content-Type == 'image/png'

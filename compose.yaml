@@ -28,6 +28,8 @@ services:
       db:
         condition: service_healthy
     restart: always
+    volumes:
+      - images:/data/images
     ports:
       - "127.0.0.1:18080:8080"
     environment:
@@ -36,6 +38,7 @@ services:
       DB_USER: ${COMPOSE_DB_USER}
       DB_PASSWORD: ${COMPOSE_DB_PASSWORD}
       CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:?CORS_ALLOWED_ORIGINS manquant dans .env}
+      IMAGES_DIR: /data/images
       # false (set in .env): no login, one fixed user, local use only. Missing = authentication on
       AUTH_ENABLED: ${AUTH_ENABLED:-true}
       # Must equal the "iss" claim of the tokens (the URL used by the browser) ...
@@ -97,3 +100,4 @@ services:
 
 volumes:
   db-data:
+  images:
