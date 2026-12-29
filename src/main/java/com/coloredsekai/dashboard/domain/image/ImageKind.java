@@ -3,12 +3,13 @@ package com.coloredsekai.dashboard.domain.image;
 import java.util.Locale;
 
 public enum ImageKind {
+    // The banner of the white theme, also the fallback of the other themes
     BANNER,
-    // The banner shown in dark mode
+    BANNER_SAND,
     BANNER_DARK,
     PROFILE;
 
-    // Form used by the API and the database: "banner", "banner_dark", "profile"
+    // Form used by the API and the database: "banner", "banner_sand", "banner_dark", "profile"
     public String value() {
         return name().toLowerCase(Locale.ROOT);
     }
