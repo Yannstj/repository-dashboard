@@ -71,6 +71,31 @@ Feature: Uploaded images (banner, profile photo)
     When method get
     Then status 200
 
+  Scenario: the dark mode banner is independent of the banner
+    * def banner = call read('classpath:karate/common/upload-image.feature') { imageKind: 'banner' }
+    * def darkBanner = call read('classpath:karate/common/upload-image.feature') { imageKind: 'banner_dark', imageFile: 'pixel.jpg', imageContentType: 'image/jpeg' }
+
+    Given path 'images'
+    And param kind = 'banner_dark'
+    When method get
+    Then status 200
+    And match response == [{ id: '#(darkBanner.uploadedImageId)', kind: 'banner_dark' }]
+
+    # Replacing or resetting the banner leaves the dark mode one alone
+    Given path 'images'
+    And param kind = 'banner'
+    When method delete
+    Then status 204
+
+    Given path 'images', darkBanner.uploadedImageId
+    When method get
+    Then status 200
+    And match header Content-Type == 'image/jpeg'
+
+    Given path 'images', banner.uploadedImageId
+    When method get
+    Then status 404
+
   Scenario: resetting removes the image and is idempotent
     * def uploaded = call read('classpath:karate/common/upload-image.feature') { imageKind: 'banner' }
 

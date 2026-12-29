@@ -4,9 +4,11 @@ import java.util.Locale;
 
 public enum ImageKind {
     BANNER,
+    // The banner shown in dark mode
+    BANNER_DARK,
     PROFILE;
 
-    // Form used by the API and the database: "banner", "profile"
+    // Form used by the API and the database: "banner", "banner_dark", "profile"
     public String value() {
         return name().toLowerCase(Locale.ROOT);
     }
