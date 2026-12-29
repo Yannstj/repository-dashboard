@@ -15,7 +15,7 @@ public interface CalendarEventRepository {
 
     Optional<CalendarEvent> findById(UUID id);
 
-    // Those of the requested calendar, sorted by date then title
+    // Those of the requested calendar, sorted by date, then start time (events without time last), then title
     List<CalendarEvent> findByMonth(CalendarKind kind, YearMonth month);
 
     void delete(UUID id);

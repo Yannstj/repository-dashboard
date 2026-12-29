@@ -14,7 +14,7 @@ Feature: Calendar events
     And param month = eventYear + '-05'
     When method get
     Then status 200
-    And match response == [{ id: '#(createdEvent.eventId)', calendar: 'general', date: '#(eventDate)', title: 'Dentiste', status: 'in_progress', comment: 'Apporter la carte' }]
+    And match response == [{ id: '#(createdEvent.eventId)', calendar: 'general', date: '#(eventDate)', startTime: null, endTime: null, title: 'Dentiste', status: 'in_progress', comment: 'Apporter la carte' }]
 
   Scenario: defaults to status planned and an empty comment
     Given path 'calendar-events'
@@ -27,7 +27,7 @@ Feature: Calendar events
     And param month = eventYear + '-05'
     When method get
     Then status 200
-    And match response == [{ id: '#(eventId)', calendar: 'general', date: '#(eventDate)', title: 'Sans détail', status: 'planned', comment: '' }]
+    And match response == [{ id: '#(eventId)', calendar: 'general', date: '#(eventDate)', startTime: null, endTime: null, title: 'Sans détail', status: 'planned', comment: '' }]
 
   Scenario: lists only the events of the requested month, sorted by date then title
     * call read('classpath:karate/common/create-calendar-event.feature') { eventDate: '#(eventYear + "-05-31")', eventTitle: 'Fin de mois' }
@@ -48,11 +48,11 @@ Feature: Calendar events
     Then status 200
     And match response == []
 
-  Scenario: updates the title, status and comment without changing the date
+  Scenario: updates the times, title, status and comment without changing the date
     * def createdEvent = call read('classpath:karate/common/create-calendar-event.feature') { eventDate: '#(eventDate)' }
 
     Given path 'calendar-events', createdEvent.eventId
-    And request { title: 'Dentiste annulé', status: 'not_started', comment: 'À replanifier' }
+    And request { startTime: '09:00', endTime: '09:45', title: 'Dentiste annulé', status: 'not_started', comment: 'À replanifier' }
     When method put
     Then status 204
 
@@ -60,7 +60,72 @@ Feature: Calendar events
     And param month = eventYear + '-05'
     When method get
     Then status 200
-    And match response == [{ id: '#(createdEvent.eventId)', calendar: 'general', date: '#(eventDate)', title: 'Dentiste annulé', status: 'not_started', comment: 'À replanifier' }]
+    And match response == [{ id: '#(createdEvent.eventId)', calendar: 'general', date: '#(eventDate)', startTime: '09:00', endTime: '09:45', title: 'Dentiste annulé', status: 'not_started', comment: 'À replanifier' }]
+
+  Scenario: creates an event with times and clears them with an update
+    * def createdEvent = call read('classpath:karate/common/create-calendar-event.feature') { eventDate: '#(eventDate)', eventStartTime: '14:30', eventEndTime: '15:30' }
+
+    Given path 'calendar-events'
+    And param month = eventYear + '-05'
+    When method get
+    Then status 200
+    And match response[0] contains { id: '#(createdEvent.eventId)', startTime: '14:30', endTime: '15:30' }
+
+    Given path 'calendar-events', createdEvent.eventId
+    And request { title: 'Dentiste' }
+    When method put
+    Then status 204
+
+    Given path 'calendar-events'
+    And param month = eventYear + '-05'
+    When method get
+    Then status 200
+    And match response[0] contains { id: '#(createdEvent.eventId)', startTime: null, endTime: null }
+
+  Scenario: accepts a start time without end time and keeps the minutes only
+    * def createdEvent = call read('classpath:karate/common/create-calendar-event.feature') { eventDate: '#(eventDate)', eventStartTime: '08:15:42' }
+
+    Given path 'calendar-events'
+    And param month = eventYear + '-05'
+    When method get
+    Then status 200
+    And match response[0] contains { id: '#(createdEvent.eventId)', startTime: '08:15', endTime: null }
+
+  Scenario: sorts the events of a day by start time, those without time last
+    * call read('classpath:karate/common/create-calendar-event.feature') { eventDate: '#(eventDate)', eventTitle: 'A sans heure' }
+    * call read('classpath:karate/common/create-calendar-event.feature') { eventDate: '#(eventDate)', eventTitle: 'Z tard', eventStartTime: '18:00' }
+    * call read('classpath:karate/common/create-calendar-event.feature') { eventDate: '#(eventDate)', eventTitle: 'B tôt', eventStartTime: '07:30' }
+
+    Given path 'calendar-events'
+    And param month = eventYear + '-05'
+    When method get
+    Then status 200
+    And match response[*].title == ['B tôt', 'Z tard', 'A sans heure']
+
+  Scenario: rejects an end time without start time or before the start time
+    Given path 'calendar-events'
+    And request { date: '#(eventDate)', endTime: '10:00', title: 'Sans début' }
+    When method post
+    Then status 400
+    And match response.detail == 'An end time needs a start time'
+
+    Given path 'calendar-events'
+    And request { date: '#(eventDate)', startTime: '10:00', endTime: '09:00', title: 'À l\'envers' }
+    When method post
+    Then status 400
+    And match response.detail == 'End time must not be before start time'
+
+    * def createdEvent = call read('classpath:karate/common/create-calendar-event.feature') { eventDate: '#(eventDate)' }
+    Given path 'calendar-events', createdEvent.eventId
+    And request { startTime: '10:00', endTime: '09:00', title: 'À l\'envers' }
+    When method put
+    Then status 400
+
+  Scenario: rejects a malformed time
+    Given path 'calendar-events'
+    And request { date: '#(eventDate)', startTime: 'midi', title: 'Mal formée' }
+    When method post
+    Then status 400
 
   Scenario: deletes an event
     * def createdEvent = call read('classpath:karate/common/create-calendar-event.feature') { eventDate: '#(eventDate)' }
@@ -152,7 +217,7 @@ Feature: Calendar events
     And param calendar = 'workouts'
     When method get
     Then status 200
-    And match response == [{ id: '#(workoutEvent.eventId)', calendar: 'workouts', date: '#(eventDate)', title: 'Course', status: 'planned', comment: '' }]
+    And match response == [{ id: '#(workoutEvent.eventId)', calendar: 'workouts', date: '#(eventDate)', startTime: null, endTime: null, title: 'Course', status: 'planned', comment: '' }]
 
   Scenario: keeps the calendar of an updated event
     * def workoutEvent = call read('classpath:karate/common/create-calendar-event.feature') { eventDate: '#(eventDate)', eventCalendar: 'workouts' }

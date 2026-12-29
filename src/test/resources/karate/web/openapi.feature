@@ -26,6 +26,8 @@ Feature: API documentation
         '/check-ins/{date}',
         '/calendar-events',
         '/calendar-events/{eventId}',
+        '/calendar-periods',
+        '/calendar-periods/{periodId}',
         '/master-todos',
         '/master-todos/{todoId}',
         '/planner/weeks/{weekStart}',

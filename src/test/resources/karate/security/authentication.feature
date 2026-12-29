@@ -25,6 +25,7 @@ Feature: Authentication
       | habits/entries             |
       | check-ins/2026-12-12       |
       | calendar-events            |
+      | calendar-periods           |
       | master-todos               |
       | planner/weeks/2026-12-07   |
       | journal-entries            |

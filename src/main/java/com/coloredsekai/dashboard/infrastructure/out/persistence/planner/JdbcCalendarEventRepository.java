@@ -3,6 +3,7 @@ package com.coloredsekai.dashboard.infrastructure.out.persistence.planner;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.time.YearMonth;
 import java.util.List;
 import java.util.Optional;
@@ -20,6 +21,8 @@ import com.coloredsekai.dashboard.infrastructure.security.CurrentUser;
 @Repository
 class JdbcCalendarEventRepository implements CalendarEventRepository {
 
+    private static final String COLUMNS = "id, calendar, event_date, start_time, end_time, title, status, comment";
+
     private final JdbcClient jdbc;
     private final CurrentUser currentUser;
 
@@ -31,11 +34,13 @@ class JdbcCalendarEventRepository implements CalendarEventRepository {
     @Override
     public void save(CalendarEvent event) {
         jdbc.sql("""
-                INSERT INTO calendar_events (id, calendar, event_date, title, status, comment, user_id)
-                VALUES (:id, :calendar, :date, :title, :status, :comment, :userId)
+                INSERT INTO calendar_events (id, calendar, event_date, start_time, end_time, title, status, comment, user_id)
+                VALUES (:id, :calendar, :date, :startTime, :endTime, :title, :status, :comment, :userId)
                 ON CONFLICT (id) DO UPDATE SET
                     calendar = EXCLUDED.calendar,
                     event_date = EXCLUDED.event_date,
+                    start_time = EXCLUDED.start_time,
+                    end_time = EXCLUDED.end_time,
                     title = EXCLUDED.title,
                     status = EXCLUDED.status,
                     comment = EXCLUDED.comment
@@ -45,6 +50,8 @@ class JdbcCalendarEventRepository implements CalendarEventRepository {
                 .param("id", event.id())
                 .param("calendar", event.kind().value())
                 .param("date", event.date())
+                .param("startTime", event.startTime())
+                .param("endTime", event.endTime())
                 .param("title", event.title())
                 .param("status", event.status().value())
                 .param("comment", event.comment())
@@ -53,7 +60,7 @@ class JdbcCalendarEventRepository implements CalendarEventRepository {
 
     @Override
     public Optional<CalendarEvent> findById(UUID id) {
-        return jdbc.sql("SELECT id, calendar, event_date, title, status, comment FROM calendar_events WHERE user_id = :userId AND id = :id")
+        return jdbc.sql("SELECT " + COLUMNS + " FROM calendar_events WHERE user_id = :userId AND id = :id")
                 .param("userId", currentUser.id())
                 .param("id", id)
                 .query(JdbcCalendarEventRepository::toEvent)
@@ -62,11 +69,10 @@ class JdbcCalendarEventRepository implements CalendarEventRepository {
 
     @Override
     public List<CalendarEvent> findByMonth(CalendarKind kind, YearMonth month) {
-        return jdbc.sql("""
-                SELECT id, calendar, event_date, title, status, comment
-                FROM calendar_events
+        return jdbc.sql("SELECT " + COLUMNS + """
+                 FROM calendar_events
                 WHERE user_id = :userId AND calendar = :calendar AND event_date BETWEEN :from AND :to
-                ORDER BY event_date, title
+                ORDER BY event_date, start_time NULLS LAST, title
                 """)
                 .param("userId", currentUser.id())
                 .param("calendar", kind.value())
@@ -89,6 +95,8 @@ class JdbcCalendarEventRepository implements CalendarEventRepository {
                 rs.getObject("id", UUID.class),
                 CalendarKind.fromValue(rs.getString("calendar")),
                 rs.getObject("event_date", LocalDate.class),
+                rs.getObject("start_time", LocalTime.class),
+                rs.getObject("end_time", LocalTime.class),
                 rs.getString("title"),
                 EventStatus.fromValue(rs.getString("status")),
                 rs.getString("comment"));

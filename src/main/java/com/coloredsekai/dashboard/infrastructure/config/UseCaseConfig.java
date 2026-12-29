@@ -10,6 +10,7 @@ import org.springframework.context.annotation.Configuration;
 import com.coloredsekai.dashboard.application.port.in.BookUseCase;
 import com.coloredsekai.dashboard.application.port.in.BucketListItemUseCase;
 import com.coloredsekai.dashboard.application.port.in.CalendarEventUseCase;
+import com.coloredsekai.dashboard.application.port.in.CalendarPeriodUseCase;
 import com.coloredsekai.dashboard.application.port.in.DailyCheckInUseCase;
 import com.coloredsekai.dashboard.application.port.in.GoalUseCase;
 import com.coloredsekai.dashboard.application.port.in.GroceryItemUseCase;
@@ -35,6 +36,7 @@ import com.coloredsekai.dashboard.application.port.in.WorkoutDayUseCase;
 import com.coloredsekai.dashboard.application.port.out.BookRepository;
 import com.coloredsekai.dashboard.application.port.out.BucketListItemRepository;
 import com.coloredsekai.dashboard.application.port.out.CalendarEventRepository;
+import com.coloredsekai.dashboard.application.port.out.CalendarPeriodRepository;
 import com.coloredsekai.dashboard.application.port.out.DailyCheckInRepository;
 import com.coloredsekai.dashboard.application.port.out.GoalRepository;
 import com.coloredsekai.dashboard.application.port.out.GroceryItemRepository;
@@ -72,6 +74,7 @@ import com.coloredsekai.dashboard.application.service.media.BookService;
 import com.coloredsekai.dashboard.application.service.media.MediaService;
 import com.coloredsekai.dashboard.application.service.media.ReadingListItemService;
 import com.coloredsekai.dashboard.application.service.planner.CalendarEventService;
+import com.coloredsekai.dashboard.application.service.planner.CalendarPeriodService;
 import com.coloredsekai.dashboard.application.service.planner.MasterTodoService;
 import com.coloredsekai.dashboard.application.service.planner.PlannerHighlightService;
 import com.coloredsekai.dashboard.application.service.planner.PlannerTaskService;
@@ -125,6 +128,11 @@ class UseCaseConfig {
     @Bean
     CalendarEventUseCase calendarEventUseCase(CalendarEventRepository calendarEventRepository) {
         return new CalendarEventService(calendarEventRepository);
+    }
+
+    @Bean
+    CalendarPeriodUseCase calendarPeriodUseCase(CalendarPeriodRepository calendarPeriodRepository) {
+        return new CalendarPeriodService(calendarPeriodRepository);
     }
 
     @Bean

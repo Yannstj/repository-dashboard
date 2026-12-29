@@ -391,6 +391,34 @@ Feature: Resources are private to each user
     Then status 200
     And match response[*].id contains eventId
 
+  Scenario: calendar periods
+    * def periodYear = uniqueYear()
+    * def created = call read('classpath:karate/common/create-calendar-period.feature') { periodYear: '#(periodYear)', periodLabel: 'Période secrète' }
+    * def periodId = created.periodId
+    * configure headers = bob
+
+    Given path 'calendar-periods'
+    And param month = periodYear + '-07'
+    When method get
+    Then status 200
+    And match response[*].id !contains periodId
+
+    Given path 'calendar-periods', periodId
+    And request { label: 'Piratée', color: 'blue', startDate: '#(periodYear + "-07-10")', endDate: '#(periodYear + "-07-24")' }
+    When method put
+    Then status 404
+
+    Given path 'calendar-periods', periodId
+    When method delete
+    Then status 404
+
+    * configure headers = alice
+    Given path 'calendar-periods'
+    And param month = periodYear + '-07'
+    When method get
+    Then status 200
+    And match response[*].id contains periodId
+
   Scenario: planner highlights
     * def weekStart = uniqueMonday()
     * def created = call read('classpath:karate/common/create-planner-highlight.feature') { weekStart: '#(weekStart)', highlightText: 'Priorité secrète' }
