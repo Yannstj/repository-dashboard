@@ -29,7 +29,8 @@ class JdbcMasterTodoRepository implements MasterTodoRepository {
         jdbc.sql("""
                 INSERT INTO master_todos (id, label, done, position, user_id)
                 VALUES (:id, :label, :done, :position, :userId)
-                ON CONFLICT (id) DO UPDATE SET label = EXCLUDED.label, done = EXCLUDED.done
+                ON CONFLICT (id) DO UPDATE SET label = EXCLUDED.label, done = EXCLUDED.done,
+                    position = EXCLUDED.position
                 WHERE master_todos.user_id = EXCLUDED.user_id
                 """)
                 .param("userId", currentUser.id())

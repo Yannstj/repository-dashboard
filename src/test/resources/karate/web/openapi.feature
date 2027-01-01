@@ -29,6 +29,7 @@ Feature: API documentation
         '/calendar-periods',
         '/calendar-periods/{periodId}',
         '/master-todos',
+        '/master-todos/order',
         '/master-todos/{todoId}',
         '/planner/weeks/{weekStart}',
         '/planner/tasks',

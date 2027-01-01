@@ -60,6 +60,17 @@ public class MasterTodoController {
         masterTodos.update(todoId, request.label(), request.done());
     }
 
+    @PutMapping("/order")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Operation(summary = "Reorder tasks",
+            description = "The listed tasks take the order given, in the positions they already occupy")
+    @ApiResponse(responseCode = "204", description = "Tasks reordered")
+    @ApiResponse(responseCode = "400", description = "Missing ids, invalid ID or duplicate")
+    @ApiResponse(responseCode = "404", description = "Task not found")
+    public void reorder(@Valid @RequestBody ReorderMasterTodosRequest request) {
+        masterTodos.reorder(request.ids());
+    }
+
     @DeleteMapping("/{todoId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @Operation(summary = "Delete a task")

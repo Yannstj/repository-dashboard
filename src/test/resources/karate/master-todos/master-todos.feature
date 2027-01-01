@@ -59,6 +59,56 @@ Feature: Master To Do List
     * def ownTodos = karate.jsonPath(response, "$[?(@.id=='" + firstTodo.todoId + "' || @.id=='" + secondTodo.todoId + "')]")
     And match ownTodos[*].label == ['Première modifiée', 'Seconde']
 
+  Scenario: reorders tasks to set priorities
+    * def firstTodo = call read('classpath:karate/common/create-master-todo.feature') { todoLabel: 'Première' }
+    * def secondTodo = call read('classpath:karate/common/create-master-todo.feature') { todoLabel: 'Seconde' }
+    * def thirdTodo = call read('classpath:karate/common/create-master-todo.feature') { todoLabel: 'Troisième' }
+
+    Given path 'master-todos', 'order'
+    And request { ids: ['#(thirdTodo.todoId)', '#(firstTodo.todoId)', '#(secondTodo.todoId)'] }
+    When method put
+    Then status 204
+
+    Given path 'master-todos'
+    When method get
+    Then status 200
+    * def ownTodos = karate.jsonPath(response, "$[?(@.id=='" + firstTodo.todoId + "' || @.id=='" + secondTodo.todoId + "' || @.id=='" + thirdTodo.todoId + "')]")
+    And match ownTodos[*].label == ['Troisième', 'Première', 'Seconde']
+
+  Scenario: reordering only some tasks leaves the others in place
+    * def firstTodo = call read('classpath:karate/common/create-master-todo.feature') { todoLabel: 'Première' }
+    * def middleTodo = call read('classpath:karate/common/create-master-todo.feature') { todoLabel: 'Au milieu' }
+    * def lastTodo = call read('classpath:karate/common/create-master-todo.feature') { todoLabel: 'Dernière' }
+
+    Given path 'master-todos', 'order'
+    And request { ids: ['#(lastTodo.todoId)', '#(firstTodo.todoId)'] }
+    When method put
+    Then status 204
+
+    Given path 'master-todos'
+    When method get
+    Then status 200
+    * def ownTodos = karate.jsonPath(response, "$[?(@.id=='" + firstTodo.todoId + "' || @.id=='" + middleTodo.todoId + "' || @.id=='" + lastTodo.todoId + "')]")
+    And match ownTodos[*].label == ['Dernière', 'Au milieu', 'Première']
+
+  Scenario: rejects a reorder with duplicates, a missing list or an unknown task
+    * def createdTodo = call read('classpath:karate/common/create-master-todo.feature')
+
+    Given path 'master-todos', 'order'
+    And request { ids: ['#(createdTodo.todoId)', '#(createdTodo.todoId)'] }
+    When method put
+    Then status 400
+
+    Given path 'master-todos', 'order'
+    And request {}
+    When method put
+    Then status 400
+
+    Given path 'master-todos', 'order'
+    And request { ids: ['#(createdTodo.todoId)', '#(unknownId)'] }
+    When method put
+    Then status 404
+
   Scenario: deletes a task
     * def createdTodo = call read('classpath:karate/common/create-master-todo.feature')
 

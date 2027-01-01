@@ -14,5 +14,8 @@ public interface MasterTodoUseCase {
 
     void update(UUID id, String label, boolean done);
 
+    // The listed tasks swap places among the positions they already occupy, in the given order
+    void reorder(List<UUID> ids);
+
     void delete(UUID id);
 }

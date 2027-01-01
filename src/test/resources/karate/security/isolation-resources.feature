@@ -353,6 +353,11 @@ Feature: Resources are private to each user
     When method put
     Then status 404
 
+    Given path 'master-todos', 'order'
+    And request { ids: ['#(todoId)'] }
+    When method put
+    Then status 404
+
     Given path 'master-todos', todoId
     When method delete
     Then status 404
